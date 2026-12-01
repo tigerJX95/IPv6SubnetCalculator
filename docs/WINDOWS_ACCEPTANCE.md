@@ -1,5 +1,7 @@
 ## V1.40 操作验收 / Operation checks · 2026-12-01
 
+- 打开工具方案后，在外部将名称由“计划A”改为等长的“计划B”，立即在程序中保存；应拒绝覆盖并保留外部内容，程序中的未保存输入仍可另存。提交阶段发生冲突时应留下完整恢复 JSON。 / Open a tool workspace, externally change its name from “Plan A” to the equal-length “Plan B”, and immediately save in the application. The save must reject overwriting, preserve the external contents, and leave local inputs available for Save As. A conflict during the final commit must retain a complete recovery JSON.
+
 - 在中英文、深浅主题及 100%／125%／150%／200% 缩放下，检查“导航”右侧的面板开关：展开时箭头向左，折叠时向右；按 Enter／空格可切换。选中子项应以连续整行反差底色显示，缩进区不出现独立方块；折叠栏地址工具使用双向换算箭头。折叠栏悬停提示应说明页面，地址工具按钮可打开全部工具菜单，切换后保留输入与结果。 / In both languages and themes at 100%, 125%, 150% and 200% scaling, check the panel toggle to the right of Navigation: left arrow when expanded and right arrow when collapsed; Enter and Space toggle it. Selected child rows have a continuous contrasting background without separate indentation blocks; Address Tools uses bidirectional conversion arrows. Rail tooltips identify pages, the tools menu lists every tool, and navigation preserves inputs and results.
 - 保存包含 ULA 前缀和 NAT64 方向的工具方案，修改输入后重新打开；确认恢复具体输入、清除旧结果、不重新生成 ULA；取消退出时继续保留未保存内容。 / Save a tool workspace with a ULA prefix and NAT64 direction, change inputs, and reopen it. Verify literal input restoration, cleared derived results, no ULA regeneration, and preservation of unsaved content when exit is cancelled.
 

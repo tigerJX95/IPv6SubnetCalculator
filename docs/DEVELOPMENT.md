@@ -6,6 +6,7 @@
 - 新增独立工具方案：命名并保存全部 12 项工具的输入、换算方向及当前工具，支持打开、保存和另存 JSON。恢复后清除派生结果，保留已生成的具体 ULA 前缀；支持未保存提醒、覆盖确认和保存冲突保护。
 - 地址工具页的 Ctrl+S／Ctrl+O／Ctrl+Shift+S 操作工具方案，其他页面沿用计算方案；旧计算方案和规划项目格式保持兼容，更新双语帮助及对应界面截图。
 - 优化关于页法律责任说明，按当前界面语言展示正文与参考链接，移除中文版重复的英文段落。
+- 修复 Windows 下工具方案等 JSON 文件被外部等长改写时可能漏报保存冲突的问题，避免误覆盖；提交冲突时保留完整恢复副本。
 
 ## V1.40 Sidebar navigation and tool workspaces · 2026-12-01
 
@@ -13,6 +14,7 @@
 - Add independent tool workspaces: name and save inputs, conversion directions and the current tool for all 12 tools. Open, save or save as JSON. Restoring clears derived results while preserving a generated ULA prefix, with unsaved-change reminders, overwrite confirmation and save conflict protection.
 - Ctrl+S, Ctrl+O and Ctrl+Shift+S operate tool workspaces on Address Tools and calculation plans elsewhere. Existing calculation plans and planning projects remain compatible. Refresh bilingual help and matching interface screenshots.
 - Refine the About legal notice so its body and reference labels follow the interface language, removing the duplicate English section from the Chinese document.
+- Fix missed save conflicts after equal-length external edits to tool workspaces and other JSON plans on Windows, preventing unintended overwrites and preserving a complete recovery copy when the final commit conflicts.
 
 
 [历史更新](HISTORY.md) · [Update History](HISTORY_EN.md) · [开发历史 / Development history](DEVELOPMENT_HISTORY.md)

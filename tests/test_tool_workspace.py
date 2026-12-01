@@ -85,6 +85,20 @@ class ToolWorkspaceStorageTests(unittest.TestCase):
             self.assertEqual(path.read_text(),'external')
             self.assertEqual(load_workspace(error.exception.recovery),workspace)
 
+    def test_equal_metadata_and_size_still_preserve_external_workspace(self):
+        from core.file_commit import _version
+        workspace=workspace_from_payload(payload())
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'tools.json';path.write_bytes(b'original')
+            fixed=_version(path.stat())
+            # Model Windows/coarse timestamp collisions, without sleeps or
+            # changing the original conflict test's expectations.
+            with patch('core.file_commit._version',return_value=fixed):
+                expected=capture_file(path);path.write_bytes(b'external')
+                with self.assertRaises(SaveConflict) as error:save_workspace(path,workspace,expected=expected)
+            self.assertEqual(path.read_bytes(),b'external')
+            self.assertEqual(load_workspace(error.exception.recovery),workspace)
+
 
 class ToolWorkspaceUiTests(unittest.TestCase):
     setUpClass = classmethod(fixtures.AddressRangeUiTests.setUpClass.__func__)

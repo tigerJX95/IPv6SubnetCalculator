@@ -58,6 +58,39 @@ class SaveConflictCoreTests(unittest.TestCase):
         rival=self.path.with_name('rival.txt');rival.write_text('bbbb');os.utime(rival,ns=(info.st_atime_ns,info.st_mtime_ns));os.replace(rival,self.path)
         with self.assertRaises(SaveConflict):save_text_atomic(self.path,'ours',expected=expected)
         self.assertEqual(self.path.read_text(),'bbbb')
+    def test_in_place_content_change_with_identical_metadata_keeps_both_files(self):
+        from core.file_commit import _version
+        self.path.write_bytes(b'original');fixed=_version(self.path.stat())
+        with patch('core.file_commit._version',return_value=fixed):
+            expected=capture_file(self.path);self.path.write_bytes(b'external')
+            with self.assertRaises(SaveConflict) as caught:save_text_atomic(self.path,'our complete output',expected=expected)
+        self.assertEqual(self.path.read_bytes(),b'external')
+        self.assertEqual(caught.exception.recovery.read_text(),'our complete output')
+    def test_large_existing_exports_are_not_read_for_a_snapshot(self):
+        from core.file_commit import CONTENT_SNAPSHOT_LIMIT
+        with self.path.open('wb') as stream:
+            stream.seek(CONTENT_SNAPSHOT_LIMIT);stream.write(b'x')
+        with patch('core.file_commit.os.open',side_effect=AssertionError('Do not scan a large export')):
+            snapshot=capture_file(self.path)
+        self.assertTrue(snapshot.exists);self.assertIsNone(snapshot.content_sha256)
+    def test_snapshot_rejects_substituted_file_before_reading(self):
+        import core.file_commit as module
+        self.path.write_bytes(b'original');rival=self.path.with_name('rival.txt');rival.write_bytes(b'external')
+        original_open=os.open
+        with patch.object(module.os,'open',side_effect=lambda path,flags:original_open(rival,flags)),patch.object(module.os,'read',side_effect=AssertionError('Read only the expected regular file')):
+            with self.assertRaises(SaveConflict):capture_file(self.path)
+    def test_windows_descriptor_change_time_can_differ_from_path_creation_time(self):
+        import core.file_commit as module
+        from types import SimpleNamespace
+        self.path.write_bytes(b'original');original_fstat=os.fstat
+        def descriptor_stat(fd):
+            info=original_fstat(fd)
+            values={name:getattr(info,name) for name in ('st_dev','st_ino','st_mode','st_size','st_mtime_ns','st_ctime_ns')}
+            values['st_ctime_ns']+=1_000_000
+            return SimpleNamespace(**values)
+        with patch.object(module,'_OPEN_VERSION_FIELDS',5),patch.object(module.os,'fstat',side_effect=descriptor_stat):
+            before=capture_file(self.path);after=capture_file(self.path)
+        self.assertEqual(before,after);self.assertIsNotNone(before.content_sha256)
     def test_target_removed_after_approval_is_not_recreated_silently(self):
         self.path.write_text('approved');expected=capture_file(self.path);self.path.unlink()
         with self.assertRaises(SaveConflict) as caught:save_text_atomic(self.path,'ours',expected=expected)
