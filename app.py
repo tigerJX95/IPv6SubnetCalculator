@@ -55,4 +55,10 @@ def run():
     application = create_application()
     window = MainWindow()
     window.show()
-    return application.exec()
+    try:
+        return application.exec()
+    finally:
+        # Destroy navigation items and signal receivers while Qt/Python are both alive.
+        from PyQt6.QtCore import QCoreApplication, QEvent
+        window.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)

@@ -4,27 +4,27 @@
   "images": {
     "docs/screenshots/calculation_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "f127aa0f1177b4581e9c44a7ab23f8589ed154602404e44b7759cdeaa93e08b1"
+      "sha256": "0b1e605193fa20e165a2052896cb24ab6845df781dc05d93b13eff59db05a479"
     },
     "docs/screenshots/results_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "4364d6f98ee73a8e4e568682fff9562bffa6658d7c255f26070419f7a570c28b"
+      "sha256": "db7776e7140ab644abe94de17ccb0acfbcb67754a19c7e695a290379251b5858"
     },
     "docs/screenshots/tools_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "1aaad257a90f21b15d1e62c3d1c09b504dd894f2aebbfb941197240b35d1e423"
+      "sha256": "f4e34e50f6879f6599b4a94234862cc2b3faa8d8661b401cbf6ad4039217e789"
     },
     "docs/screenshots/query_entry_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "e6e3bf49324b5ae4f210d1aae628b3108e6f543b94cb5b537af87ed6ac7c37e3"
+      "sha256": "ad01b241f136631b4bf485ecd19fda9b619cb34aafb8cccb4ed113ff8ae1c0f1"
     },
     "docs/screenshots/free_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "96e3cc88f6d0a519edc3e373ebc032514dc88d04e33f3eb9fb4cee3ac691094b"
+      "sha256": "8f46ed211d448fabf54383b60679f3e08f99d0903fd941890593d92f03c69ae4"
     },
     "docs/screenshots/allocation_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "8f55d7d64e2bb171bbb2282fccd2679a7ac103b90151cea3da4a42fef279ca58"
+      "sha256": "89bd1a975305186b6266ac0c567272fdcc3ae5b5f95c1bc712b37e5fd41f0bab"
     },
     "docs/screenshots/capacity_zh_CN_light.png": {
       "language": "zh_CN",
@@ -40,27 +40,27 @@
     },
     "docs/screenshots/calculation_en_US_light.png": {
       "language": "en_US",
-      "sha256": "3a6348be32f75cba7f572dd344fd61aef1ada355c555bf50bee21b39fdc17ca9"
+      "sha256": "1de5a710639094b3651d7ce3b76212cd50ab6465cdd21b5a3a9d479c59b74cbc"
     },
     "docs/screenshots/results_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "0f6fe0e13cabc826363c09aeebffc05bc34f4bbd2963957be1b9e2a478f60344"
+      "sha256": "8eb673ae0292a47c8184574a5dce783a789b1b2fc6af74166a281db829466774"
     },
     "docs/screenshots/tools_en_US_light.png": {
       "language": "en_US",
-      "sha256": "5d198e813f2fc2d6b4eeea7291ef2910c351fcb927327163c55a2f59527359fa"
+      "sha256": "a515690b07750ab4ec486be0470af1c7fad2ced090e5154ceaf8493d33287ec5"
     },
     "docs/screenshots/query_entry_en_US_light.png": {
       "language": "en_US",
-      "sha256": "20f8107eaffa62ee2e0fab3f2b57e8292208e1295a60540dfb6b404d54e621d5"
+      "sha256": "b3ad2b12086f4ef448d14c2805cfd98c921d03c102d0aafe9fba07c6bd61c2ed"
     },
     "docs/screenshots/free_en_US_light.png": {
       "language": "en_US",
-      "sha256": "e5dd8f01114794a34ffa47f6730343e8f020445c9735a5596b7b954399d708d2"
+      "sha256": "f35d6e7c324c18d1b9dabcf0814d6b97d7ba2874fb949c40ef57f99981f2d1c9"
     },
     "docs/screenshots/allocation_en_US_light.png": {
       "language": "en_US",
-      "sha256": "7c5b148df36e6f55fc8e8097c65c6c33303034a4156501b4471daadef3a6de4a"
+      "sha256": "82b865370c82520b49c8b7a0c7ff420c608d1a29b92d9e060329dfb10dc0577e"
     },
     "docs/screenshots/capacity_en_US_light.png": {
       "language": "en_US",
@@ -76,7 +76,7 @@
     },
     "docs/screenshots/about_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "c380dc4bf16cee248b83fb47397d31649d2813f5b5ba781598bc10854a88de97"
+      "sha256": "2989e533a6db73562a65b95ce748f689dffd0a8bea59fcd85bc0091bc621eec0"
     },
     "docs/screenshots/batch_availability_zh_CN_light.png": {
       "language": "zh_CN",
@@ -84,7 +84,7 @@
     },
     "docs/screenshots/about_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "b2257ab837482996185a7902154e940b7141149f44878fda00ba5b09b441a218"
+      "sha256": "9811069ca5a610bc465cb9d7cd239b0fddd405750a09b8ddc8487eda24594c71"
     },
     "docs/screenshots/batch_availability_zh_CN_dark.png": {
       "language": "zh_CN",
@@ -92,7 +92,7 @@
     },
     "docs/screenshots/about_en_US_light.png": {
       "language": "en_US",
-      "sha256": "555ba7210c0323a30a141012e34dbcc0e001ddb3f82f9d987d582e4d0051c1c5"
+      "sha256": "bd055bbd20e83966c654410670ac0dd90acf98032abed12d6585895a87167f63"
     },
     "docs/screenshots/batch_availability_en_US_light.png": {
       "language": "en_US",
@@ -100,7 +100,7 @@
     },
     "docs/screenshots/about_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "24df322d15696ae1325433f0baae7d75fb73ed652f96de3c0ce3d83b9e4a12c7"
+      "sha256": "7809ebee171023f0084efef33ce36673a13721c4462839a2be36166d6b31f772"
     },
     "docs/screenshots/batch_availability_en_US_dark.png": {
       "language": "en_US",
@@ -124,59 +124,59 @@
     },
     "docs/screenshots/about_usage_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "67ce7d0bba596951030ccedcca657fb8212819e065dd30abbb73ed521a710d3b"
+      "sha256": "b3cd1f5d8b5b137970d253aaa8382356abfffbf964ad8e4bfd050e8afda9d6bd"
     },
     "docs/screenshots/about_release_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "32fcde8df8eeed832d60fac309abc84307f52b047eeab8a956f4e1263d06dc2f"
+      "sha256": "978f5ddc3d277f9bcb5925b0cec04be153b1c814fe0e41dfdc55494039ab3398"
     },
     "docs/screenshots/about_legal_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "a827b87003e913b2707e0ebb86cd7926851c4e1037c19e5fbe42ec762900fbc9"
+      "sha256": "d56db7b4767ee6c78465bc8089a6b3d512aacc0f544c6049f3762b981918a276"
     },
     "docs/screenshots/about_usage_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "0a0e668219251299737cbb3ae18c661310e94211d26423db27e9db9498b1f521"
+      "sha256": "e51fe4b3e2d8d4f06f9393bbcd4ea43683bef3b5db023592b6db765dfc6f81e5"
     },
     "docs/screenshots/about_release_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "322f470895281582f1ba08205d4c725bf9e1e08ae2bcd7a65d54cbecd0750c8b"
+      "sha256": "a40fb4a2e294f5884bd742ff3ad538f198190208f3988f332548cc59fd592c3d"
     },
     "docs/screenshots/about_legal_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "4c9f44221bfda8c06446ce66b7ef7079bf1908e2df84baad49f9adcd643f0d0e"
+      "sha256": "e7b5c55187eabb0762cf84950353bc1e691b6ac7670ade06ba67763c59ed32ba"
     },
     "docs/screenshots/about_usage_en_US_light.png": {
       "language": "en_US",
-      "sha256": "31ba62387042c0ff056997d97737406092cab135633adf05597067322507459a"
+      "sha256": "ab491d1c73f85288c3775ad6cd938c462baf88e1ec4eb92749ad605f51ecf39d"
     },
     "docs/screenshots/about_release_en_US_light.png": {
       "language": "en_US",
-      "sha256": "68dbcfe6239796fd5d0c83f5a69005de2d1b8b476c7e598f95d3648e9c251097"
+      "sha256": "e7641691eebecd51aab569dd4c18517e1f0207da9e2db6bf875f00f128184639"
     },
     "docs/screenshots/about_legal_en_US_light.png": {
       "language": "en_US",
-      "sha256": "7e0047fee103fb727fc2d6403844b6653275731f825b9f4df948337fb0cd0122"
+      "sha256": "2b11d75f866b57d3c4f6fb12daac6774be424924e2a5f37dc9f4815425c1c732"
     },
     "docs/screenshots/about_usage_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "2113e1d7a0a8556ce0c467e83d40cb350a18780f3091db1e336a6e2f8e21cc49"
+      "sha256": "c60d5885d5fb3a6e6ce86c1950e3dd4b12ef8c85e950384583fe689328f6ef21"
     },
     "docs/screenshots/about_release_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "45e0a524370bda59890d9eab7bdad219155c86afda13e200219be904274a2cce"
+      "sha256": "09d604cfe59a8690d989af48c350040d201321e688a1479e8d70ef05dc4f4ea5"
     },
     "docs/screenshots/about_legal_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "d7c6df0fff63adc8d41e11d2797c3e5e5596f1c296bc10e96a7d647e070900ee"
+      "sha256": "54c2d12412d74942d1e782c29fdbbbd79a619603c5e437a2976bcfc563e6c9b2"
     },
     "docs/screenshots/tools_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "41725d9fe1f9a488ffc9c0232104d7cd41f6065f0c14b7642f6bd3e045c47e0c"
+      "sha256": "01391954b21ed866becc292f2592df827f12664fd5be5aa2604ab0bd405c9be7"
     },
     "docs/screenshots/tools_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "17f4dab737d968f1a237f01d9b5597d5533a7e58371c117f2b35d4a2c30e9db7"
+      "sha256": "92c414466ee051fd86710e1b6b964d772532f607c48ee2c85b2bbb71a843ba3b"
     },
     "docs/screenshots/batch_detail_zh_CN_light.png": {
       "language": "zh_CN",
@@ -212,19 +212,19 @@
     },
     "docs/screenshots/about_history_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "5fa60ae0ec884baff2be7ae56c1c8cbcdbfe05168b58a3a7a61308754d087e2f"
+      "sha256": "ecdfd6a7f1f888728f4b96e4530bfd8522ffe1d460fda50d0046bd9c6912c045"
     },
     "docs/screenshots/about_history_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "50aa01a3488108549001848555df5356f72004664138d65b47b977cf29299379"
+      "sha256": "545b687289947ab100f4befe429162bbd5caf219e1182654cd0b66ab712d73c8"
     },
     "docs/screenshots/about_history_en_US_light.png": {
       "language": "en_US",
-      "sha256": "ac7748790d7fb6d04b0ea9b98f4aa3d5134a8f34802caac76a7313c2232c91ff"
+      "sha256": "87a44d655b19e66ad2281214e83c7def296272aa5e112ed567d122ff06ba9128"
     },
     "docs/screenshots/about_history_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "3d78eeae2b20755dffaa48be1f80cdc6953e2ba77994f1e172d81de3ad277daf"
+      "sha256": "19d73be1b28b7f74d6e98ceb58f91140088672c9630e9f5bf96488b69b86870e"
     },
     "docs/screenshots/batch_filter_zh_CN_light.png": {
       "language": "zh_CN",
@@ -292,51 +292,51 @@
     },
     "docs/screenshots/results_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "1cea8bcfea9a09399001ea2eec10df3acdd56d21c1ac93eaf267ac74d480a25e"
+      "sha256": "571b893b86635a90da3f6b6f2c50f9e206f121e6730b745df010cf41ab78c215"
     },
     "docs/screenshots/calculation_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "19d5c27f6135f22555fa21697edc52d0e57796c5b50e6b7aeb879e2285d42026"
+      "sha256": "9812cf83d1ed5013ace816f69153aab2acb185a455640799ad31d02953a47253"
     },
     "docs/screenshots/results_en_US_light.png": {
       "language": "en_US",
-      "sha256": "3d11fd06b4c6767285e8757ededbaf5e984f4e3f81481d6e7ad2b33a19007905"
+      "sha256": "b2f41b1c34014dee396a97153c67dfff4461fd9f272743d68b0149761177371a"
     },
     "docs/screenshots/calculation_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "b33018a75acc7d612ce3b50d4e71147bd9996e394b6407d8f706971bd27310fd"
+      "sha256": "9e97bbcd14d8ceba45b1a11abb0ac8274c3ffb4c566ac90e1523f1741a78ead4"
     },
     "docs/screenshots/reverse_dns_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "39c493b075fb83fa3486c223e3ede6be5442b75adfb8f386bde44a0abb86ab7b"
+      "sha256": "0122bbabc090f88ed9a5f40a96c72c4deabd21c402b75945eb659065ef177548"
     },
     "docs/screenshots/address_offset_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "384fb07241336315047a95ea391458ef7e9fb96cba969ee8d6a67e22a7b65f3e"
+      "sha256": "ec78f2599dcbcfddb0ca0974217d566e9e941425cbb2dd843bd19f986f59e39e"
     },
     "docs/screenshots/reverse_dns_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "5a84c2519cad44c49a667888163221a8c3ba6f00846876a6913a6893eebf0c00"
+      "sha256": "07d69fb9f2dfeaa72a10663ae5ebc4df70de36dc684f617cf3ed18af09c4a261"
     },
     "docs/screenshots/address_offset_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "9f3347c19075dae9c9e2d32eac976e176e668031b7a7bc334f1f434ada8a393b"
+      "sha256": "fd5d5ebcb1ae962e5b24562398b8b5fbd575c51950b15955e3b6214e4f3310f5"
     },
     "docs/screenshots/reverse_dns_en_US_light.png": {
       "language": "en_US",
-      "sha256": "d0a8370246a4cf0ac5085f71c62cd5b89a4e335a84e518b013761269df5d89dd"
+      "sha256": "058fef0840feacd635f9b371f54629a02f8f25efb8ad7563e57687c861fdbc54"
     },
     "docs/screenshots/address_offset_en_US_light.png": {
       "language": "en_US",
-      "sha256": "b61c4f071a45ec6b269f0698740f4e6a6081094de37afb153383e5f92fa1d021"
+      "sha256": "1598f48f0a036ffeec0b2a5db9e47a136f8e6ed9efda93f25a35a970aff2d382"
     },
     "docs/screenshots/reverse_dns_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "3178e8f86df75682e4302e5d74969392ad4676daf3a51aa43a999f1983271ee2"
+      "sha256": "c2deec9fbfeb88dac79cce9297fdc0b29c4f2669263cc23c36ce3528c3f6469a"
     },
     "docs/screenshots/address_offset_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "40a88be971f72a9973c43e0ef1e361d4b2de7f524088cdcd5324cae35e25b0c1"
+      "sha256": "0d9ee4051b8b98807e035fc3274536de9f64f93a699f250e202f34f94ae9ba21"
     },
     "docs/screenshots/batch_search_zh_CN_light.png": {
       "language": "zh_CN",
@@ -388,19 +388,19 @@
     },
     "docs/screenshots/relation_cidrs_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "846a7128c757f3e4f134d9ee81f0bbb462cc1e6bcdee1c1d61b0ae05a56246a3"
+      "sha256": "f389a73821c3e0a4e7aeb0052d6a2f64f64d2860183349aa8b802e35fa01016f"
     },
     "docs/screenshots/relation_cidrs_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "c884c624f67981b5f2745396f8849ffa4df1a7f234d32e00731ef4bd315c3d77"
+      "sha256": "beeee1188334f22a243a0d2245227ba2a2328bf7c40a02de87f6498a819a0663"
     },
     "docs/screenshots/relation_cidrs_en_US_light.png": {
       "language": "en_US",
-      "sha256": "9a798fd1916e50c2b4d6d6a9cd96a22b5fc93be65883e32f1cbdcf29d47503d5"
+      "sha256": "b247aa5dd218096cb6c4a2c9a14151fd3d4833a64710d603a4fc87a275d0ea8c"
     },
     "docs/screenshots/relation_cidrs_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "da2f0c0fb18f26f4e7aa7defab64d66861bf0799470476dfddd35ead10ca7e40"
+      "sha256": "7638371497d2e8aff0f6cc09f71a635caaa42ff5b68ac940b47198e7d7b09f37"
     },
     "docs/screenshots/relation_details_zh_CN_light.png": {
       "language": "zh_CN",
@@ -420,131 +420,203 @@
     },
     "docs/screenshots/iana_registry_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "f4776c5a718434e3b12ec413e25245ecf5ceff2e9d4391f79e355119d1fbef03"
+      "sha256": "da9cc6ea97280bc7e642a7baccc209067b6df6be3c4dff7ba9239360d162a427"
     },
     "docs/screenshots/iana_registry_en_US_light.png": {
       "language": "en_US",
-      "sha256": "6f038e47484ade506c507f70bc9c9b45f42a725c4998eae79afdd6346cc05c29"
+      "sha256": "2469d61ff9e64e6b7bf7a5bb291e2b20e134745ed9700b16e04a58f0e01fdd14"
     },
     "docs/screenshots/iana_registry_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "1cbfa78931f7e2d95d3955cb17fb1cc0b34af64851736a9289a0b970a92aa2fc"
+      "sha256": "2a5a1664e56e4d06c8c17bf434b54c5a08ab06d75e58e4c4342cc8f4903e32bd"
     },
     "docs/screenshots/iana_registry_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "a4ca78290e5a6fe59a0832740f14fcce5f9d3152e5473fadda2ff4c303954cc3"
+      "sha256": "429fcb7cc8b9b203029203bf36bcce9b9ee1b061f137be4673c0c15aa3d92939"
     },
     "docs/screenshots/nat64_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "f02a8035fe03e28dc55d4fe37e22f8c60d8d84c9d49a5ca4fb9f0c688e68f5c4"
+      "sha256": "3c0992e087c898506c365e8ecda8b1da15ec20df9d711403edefed25139a6113"
     },
     "docs/screenshots/nat64_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "a5965bcf5edf5cb295564c6474bd421611ac55efba79ef4b36623c0599d4bca6"
+      "sha256": "575742eea76f1f04d81abcd5558f911c44ad9a8a788b1d3083ba7c49598a4df4"
     },
     "docs/screenshots/nat64_en_US_light.png": {
       "language": "en_US",
-      "sha256": "f81a15e05f56e556a408bc6eb3fb82ab888564cd517f7484c159c51c9be508ed"
+      "sha256": "0ab306685416fcc50166390f209da38d949a894b82049736d95ea4d1b7fa776c"
     },
     "docs/screenshots/nat64_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "1b99bd1397e2a4060b75f2754109f1fe8e91314d0f018948b3ee7e9a0739607c"
+      "sha256": "215241304c83156afd7f370747650361925ffa2f8652ceb0e0e762ae3800169e"
     },
     "docs/screenshots/prefix_demand_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "a9c3b53b83285c3741228057b2cd64bf64ce52399de84221f029c53509cce38a"
+      "sha256": "23f001317f15490bea25eccb9379023fd5631ce9f214aa253a3c132a5f163fb5"
     },
     "docs/screenshots/reverse_zones_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "0a03f7b552e62cafd07dac61a8e55792c96b784e029e2e03a7d94dd893dc1551"
+      "sha256": "9503ac01560b7b5a082b5ff8f8c930220ded28227dc663803eeb734f2df6b4f3"
     },
     "docs/screenshots/prefix_demand_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "d5f14603a1fe0963de5a7e8e3f2556719905826c4280b58d10933e8c7f807157"
+      "sha256": "8bea80da44616e03964ad8d624c66915f5fa5a8c0e6244846452c7a89266a079"
     },
     "docs/screenshots/reverse_zones_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "996b5eeeff3dab594d5f00b2631cbd034a6990e3f226b2ff6b40a1d09617a3c3"
+      "sha256": "a79bc2965271bb2e2fa3b482602424197f017b6a557500b92b814f75b26d48b5"
     },
     "docs/screenshots/prefix_demand_en_US_light.png": {
       "language": "en_US",
-      "sha256": "249d3e59d1ff1b244958bb92074963c511cb60f5cfe749bf450c60f274b7d33f"
+      "sha256": "abee4eaec372f01c954193a66fad20adda2a2ded51a1768c8c345cf530ec0af7"
     },
     "docs/screenshots/reverse_zones_en_US_light.png": {
       "language": "en_US",
-      "sha256": "33461882277c34ed3ab8a4aa8f30ece8e8040d6850ede80ef9210a9991847914"
+      "sha256": "9c5b44db6762ed04fcb232dc4b260c1ed2e5c49fb00ebab217533a814a693731"
     },
     "docs/screenshots/prefix_demand_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "787fecaa7ba11b60c31a94016ad27e0fa31f4fe2ab34c7818b18e2f4bda4d962"
+      "sha256": "afa82b8fecc50dd3b0a0af9317508fd1c1856e7bdccf29b700687e65f3d4be04"
     },
     "docs/screenshots/reverse_zones_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "4b0b24deac6d5badbc4119943b1105c2b135498a0d4ec864973d663c732bfa92"
+      "sha256": "30495e084dd3c2412fedffc352cb04dc8d3ac23bf6cfe8109409cc816f8a8865"
     },
     "docs/screenshots/site_prefixes_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "71ae5d26520d3d3f65ae80b9694cb45d65f8a7dcb4007d9aeb4284cdb1766224"
+      "sha256": "51f163b37243439466a6bf776a0e06ad71a6b717e02439298c30a4aa2247f1a4"
     },
     "docs/screenshots/pref64_discovery_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "389afa2730fc491a17ed54fb26a0dae71751875fac832ab46b7b5b56b2a282e6"
+      "sha256": "b5bb38ecb04002b12ce80919c76b22ac451050e72bef28a09b9bd357c1832a15"
     },
     "docs/screenshots/site_prefixes_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "b645720002890b13d483876a5afaaae7e1393fcbafe26ebf02abbeade6b966c7"
+      "sha256": "2ecd7c9069e30bb414a3a93ea0463ccd981111402e2c2e05dd62fd2a7d0d4454"
     },
     "docs/screenshots/pref64_discovery_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "eacf8f14cf859cc2d3c9dbbe56e55518a14070f543255e7a824d131644db25d0"
+      "sha256": "4debe3c394b5d208f6caa65e778854f3d2b3107c30d0ea23ad8d9845c73810e5"
     },
     "docs/screenshots/site_prefixes_en_US_light.png": {
       "language": "en_US",
-      "sha256": "a4071a63dcdcba7e92c4de505df8ec995b609a23007db6358eb29e1db248c1ff"
+      "sha256": "5e8cb32ecd14cf9261f0639994941606ab75fb1e6231445a921671639cd2b98c"
     },
     "docs/screenshots/pref64_discovery_en_US_light.png": {
       "language": "en_US",
-      "sha256": "8d9ac581099f3c5529747ec1c81899208e2c1bf7aaa12f86e8b4b37e7056aaab"
+      "sha256": "5bfdf083fa18af6cdc2b176efd5d7ac78f3e237810421efe62269dde4e58c62f"
     },
     "docs/screenshots/site_prefixes_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "66b88c657d351b440e0ff1c7adcc0ccea566ee6969452bcb8e5593b311394f8d"
+      "sha256": "a0d83fe2598e7c2359b7a62db5ae495a5d50d4380526dba43d44c5405ea2ffe0"
     },
     "docs/screenshots/pref64_discovery_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "51330772b5707f651667b36a94745ba769aa9a083589b36dc521f5b3674f1d26"
+      "sha256": "198fd3bc9b6eb8bea5600e18af46e0387b5a62576df8806e3a154e9c1486f8f4"
     },
     "docs/screenshots/nat64_batch_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "ca5ef045351f11338a5afdf4e7021318650ecb24d9f917535fa19b3555b2b57d"
+      "sha256": "9556c6ac0fec71cace8fdbaac27dcf5a46c897355f668f74a42d736939c5db25"
     },
     "docs/screenshots/ula_zh_CN_light.png": {
       "language": "zh_CN",
-      "sha256": "e153dbc86729115c1000f75403bba6bbc81d7a308224cec2390d225fb30c5247"
+      "sha256": "76cec00098a2cda8ac058e3ce813cb6e550cab014353efe850cd3a95b3f5c7e3"
     },
     "docs/screenshots/nat64_batch_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "189551dbd185eb133f3edde08377326f6f567e53642b4309c4dd5aa84ab70f49"
+      "sha256": "d78c63b90f0cf3f3b474efa91e7b01f37a4960abef8e7df34bcbde0bef317911"
     },
     "docs/screenshots/ula_zh_CN_dark.png": {
       "language": "zh_CN",
-      "sha256": "40915f2c84815a9248c8a3fb0872d20ec7ee5385a0a4e1467820245c3018b9b7"
+      "sha256": "b5b44d6cdedc73073f66912d6eb914b8174cd95e56227f9a06756f97f07a3f92"
     },
     "docs/screenshots/nat64_batch_en_US_light.png": {
       "language": "en_US",
-      "sha256": "c94a9d9e47f61d1d7a54ac8db8c66912dedf4939820dabd76c1bd93c5f980574"
+      "sha256": "d3838d3a9fe86791a27c09b23574aba770951388f09d58bd80d2e4a9c929dcf8"
     },
     "docs/screenshots/ula_en_US_light.png": {
       "language": "en_US",
-      "sha256": "8a8dab1a343746afd6f822cd17359a67c74009e1ea541dfad1ae27dce209377d"
+      "sha256": "a4231bfe953d576ed1c8525badc1ed47bc7b4a4d71875637166bc4bd343c0912"
     },
     "docs/screenshots/nat64_batch_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "1839bbe23e8f06fd6ca81057fe6467756427a5675b3970e2b4f68628ae35607e"
+      "sha256": "9309e2bbd1d6d6e4ad668b2c816f6c74d79c0f49750c376565808e6845f6c2af"
     },
     "docs/screenshots/ula_en_US_dark.png": {
       "language": "en_US",
-      "sha256": "f25658292827d732fc630dc88cae2f5a4ef1a556f8528dfcbeab5a74bad6e272"
+      "sha256": "c476512b5aabc2c923e797cd3311fd10d1247a90ab3f5d6b67e071cda6328737"
+    },
+    "docs/screenshots/address_range_zh_CN_light.png": {
+      "language": "zh_CN",
+      "sha256": "57d55be8531b845c3681b95fd6bc7643f6790a01acca3cddde39028e7562a5cd"
+    },
+    "docs/screenshots/navigation_zh_CN_light.png": {
+      "language": "zh_CN",
+      "sha256": "52d1dcc12967a604d5e77b5e8f104e0aac868d42e75212f72e175ea5fa48e937"
+    },
+    "docs/screenshots/tool_workspace_zh_CN_light.png": {
+      "language": "zh_CN",
+      "sha256": "343f9c623ad25169cffc4c50e9eacce93ec5494b4d899f090ecd43aa389f7dfa"
+    },
+    "docs/screenshots/address_range_zh_CN_dark.png": {
+      "language": "zh_CN",
+      "sha256": "94d8e10ed385e4d23ca442b2933f3c0374e5a1b6c118e799475116969d36b0e3"
+    },
+    "docs/screenshots/navigation_zh_CN_dark.png": {
+      "language": "zh_CN",
+      "sha256": "e3ca1bd8d49c3d85bbcf693d9f0efd90a3213d643dc0a63d4401c0e76716064d"
+    },
+    "docs/screenshots/tool_workspace_zh_CN_dark.png": {
+      "language": "zh_CN",
+      "sha256": "1f0f28953194bf6b67ac1f7b27065bf461e06d9165a04d636124212d85082abd"
+    },
+    "docs/screenshots/free_zh_CN_dark.png": {
+      "language": "zh_CN",
+      "sha256": "f08ca3fa05c88b5e5aa9878704b00567464859f596a2658d5c9354b2d3492b38"
+    },
+    "docs/screenshots/allocation_zh_CN_dark.png": {
+      "language": "zh_CN",
+      "sha256": "7680366e5a9010f117f1323b89219a612d3a2396991acde5f2c0d6a009960d1f"
+    },
+    "docs/screenshots/query_entry_zh_CN_dark.png": {
+      "language": "zh_CN",
+      "sha256": "4494ce0324c76f06ff5de1faad8f229302d516e10b636c1bd58cecb10d08956d"
+    },
+    "docs/screenshots/address_range_en_US_light.png": {
+      "language": "en_US",
+      "sha256": "ebdb4f2cc2922b374f6c90d0dac360089d7b80a1e91bdfa5a2e3b092053a5615"
+    },
+    "docs/screenshots/navigation_en_US_light.png": {
+      "language": "en_US",
+      "sha256": "8a346c56ab55be850ae151d5c2349c4f9cacfba8f3c6aba86346afdca9ddf5ee"
+    },
+    "docs/screenshots/tool_workspace_en_US_light.png": {
+      "language": "en_US",
+      "sha256": "70c1d57995fa82345a98bbe5ed64a1e315b37524b7dd70a67319ab5961bf587b"
+    },
+    "docs/screenshots/address_range_en_US_dark.png": {
+      "language": "en_US",
+      "sha256": "dbf42cfccb724609129b168b7c477e9d6c2aabab60c4dc1875d6a7f4aba6bf42"
+    },
+    "docs/screenshots/navigation_en_US_dark.png": {
+      "language": "en_US",
+      "sha256": "ffa8111fdabf2d23d649f09716f9689e776291aabaa032650da2048982070718"
+    },
+    "docs/screenshots/tool_workspace_en_US_dark.png": {
+      "language": "en_US",
+      "sha256": "2c4d0e0be41693892da5c2c2ed14bbc1efd347e71dc34926c0aa09a0e6b2baa7"
+    },
+    "docs/screenshots/free_en_US_dark.png": {
+      "language": "en_US",
+      "sha256": "f706e7ec21103b023c82da67086f673d7aff930745d10b7d663e91d5dcb25030"
+    },
+    "docs/screenshots/allocation_en_US_dark.png": {
+      "language": "en_US",
+      "sha256": "0fd626cc0e29dce5aa66fe59719ebf63ca128eec0610a41e257ef777d4eeec63"
+    },
+    "docs/screenshots/query_entry_en_US_dark.png": {
+      "language": "en_US",
+      "sha256": "fbf994a41d462d96247802469948a493700fbbe2528070bd4f75cd9027672e1f"
     }
   }
 }

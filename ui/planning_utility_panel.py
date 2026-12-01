@@ -21,7 +21,7 @@ class PlanningUtilityPanel(QGroupBox):
         super().__init__(tx('子网级反向 DNS 区域') if zones else tx('按需求反推父前缀'))
         self.clipboard, self.zones_mode, self.result = clipboard, zones, None
         layout = QGridLayout(self)
-        layout.setColumnStretch(1, 1)
+        layout.setColumnStretch(0, 1)
         fields = [('network', tx('IPv6 网段'), '2001:db8:abcd::/48',
                    tx('输入 IPv6 CIDR；主机位自动规范化，非四位对齐前缀最多拆成 8 个区域。'))] if zones else [
             ('count', tx('所需子网数量'), '300', tx('输入所需子网个数，而不是地址个数；支持精确大整数。')),

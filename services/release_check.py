@@ -270,6 +270,33 @@ class ReleaseCheck(QObject):
         self.require(ula.result is None and not ula.run() and not ula.copy_result_action.isEnabled(),
                      'ULA invalid ID retained output')
         self.checks.append('ula_subnet_id_exact_bounds_and_invalidation')
+        from ui.tool_catalog import TOOLS
+        for key,label,group,icon in TOOLS:
+            self.window.navigate(2,key)
+            self.require([name for name,panel in tools.tool_sections.items() if panel.isVisible()]==[key],
+                         'Sidebar did not show exactly one tool')
+        self.window.navigation.search.setText('NAT64')
+        self.require(len(self.window.navigation.matches)==3,'Sidebar group search failed')
+        self.window.navigation.search.clear()
+        self.checks.append('sidebar_single_tool_navigation_search_and_state_preservation')
+        from services.tool_workspace_storage import save_workspace,load_workspace
+        controller=self.window.tool_workspace_controller
+        controller.name.setText('Self-check tools')
+        tools.ula_panel.inputs['subnet_id'].setText('00ab')
+        self.window.navigate(2,'ula')
+        workspace=controller.snapshot()
+        tool_path=self.directory/'tools.json'
+        save_workspace(tool_path,workspace)
+        tools.ula_panel.inputs['subnet_id'].setText('ffff')
+        controller.apply(load_workspace(tool_path))
+        self.require(controller.snapshot()==workspace and tools.ula_panel.result is None,
+                     'Tool workspace did not restore literal inputs without results')
+        controller.name.clear()
+        controller.saved_document=controller.document()
+        self.checks.append('tool_workspace_literal_inputs_restore_and_result_invalidation')
+        tools.convert()
+        tools.analyze()
+
 
 
         from services.plan_storage import save_plan, load_plan

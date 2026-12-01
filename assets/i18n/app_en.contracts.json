@@ -715,6 +715,19 @@
     },
     {
       "context": "App",
+      "source": "IPv6 工具方案 (*.json)",
+      "source_sha256": "ebdb4754d077d9e3d778118507059ee2fc0bf8f4169e9f52be550f835a3febc2",
+      "protected_tokens": [],
+      "filter_patterns": [
+        [
+          "*.json"
+        ]
+      ],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "IPv6 或反向 DNS 名称",
       "source_sha256": "07c933d4e729f32951811c465c11735ef91aee63deb38339d097d34556251779",
       "protected_tokens": [],
@@ -1895,6 +1908,15 @@
     },
     {
       "context": "App",
+      "source": "侧边栏已切换，但无法保存偏好。",
+      "source_sha256": "17cb29095f448b15383cbd7856680b07df4fe7121ba0e69ca51d9cc5da09d95c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "保存",
       "source_sha256": "a3030bf8f16dc63c6b277564c68f78a3be5abe5f2907c51826dee7184ff793fd",
       "protected_tokens": [],
@@ -2024,6 +2046,35 @@
       "source": "保存完整工具报告为 TXT",
       "source_sha256": "b9a84cfed262f77a99f56d68d45d688a24baa327e874921347eb642463036b02",
       "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "保存工具方案",
+      "source_sha256": "830fe078df80069fb97519574c03c1fa84b101cf09bd47a0cc27495fabe65d90",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "保存工具方案 JSON，不保存派生结果",
+      "source_sha256": "373da82789da341d32787a980f9423e1cc73268c69ae8542a64e9e863a00e2f0",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "保存工具方案 JSON，不保存派生结果（Ctrl+S）",
+      "source_sha256": "59fc48df670ebd0532ca3d378d02de859736b945e55557148479c614d62a68f7",
+      "protected_tokens": [
+        "Ctrl+S"
+      ],
       "filter_patterns": [],
       "structured_lines": false,
       "opaque": false
@@ -3629,6 +3680,15 @@
     },
     {
       "context": "App",
+      "source": "地址换算",
+      "source_sha256": "29bfca37ae132f76294588c12cd69ee7abaaada4dc91a50102845901b5f7f84b",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "地址数量",
       "source_sha256": "a1250e09a648aa471422ca3ec0903eebd9a8ad7009d6d8f894fd9b9215f65209",
       "protected_tokens": [],
@@ -4387,6 +4447,15 @@
     },
     {
       "context": "App",
+      "source": "子网清单与规划",
+      "source_sha256": "8670b51990ea5156fada81c91adbf917270d9d2bcbf216995b1f03a2b022e46c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "子网清单正在处理任务，请完成或取消后再发送。",
       "source_sha256": "9cbbeeabdb3fff0c674e28aec7175c87329791fa592f07c545e33800802d410b",
       "protected_tokens": [],
@@ -4911,6 +4980,15 @@
     },
     {
       "context": "App",
+      "source": "导航",
+      "source_sha256": "e72622fe470d04bc588375b9a788202c36a9a133eba8701f2ce12ecdb8924e0d",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "将 {0:,} 个建议子网追加到当前占用清单，保留已有内容，并重新计算空闲空间。是否继续？",
       "source_sha256": "6a9dfe513d549ea27472409e24c86a42c85be8c8cedb84fc0f82263888d406fd",
       "protected_tokens": [],
@@ -4965,6 +5043,27 @@
     },
     {
       "context": "App",
+      "source": "将工具方案另存为新的 JSON 文件",
+      "source_sha256": "f5473adaf6f9b92a4c346fe3766e3bc0bc317018429b567aa3dcf4d40ec9dcdf",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "将工具方案另存为新的 JSON 文件（Ctrl+Shift+S）",
+      "source_sha256": "2350eb7a5bc8c3f563882f88a54a080b805053c1ed2134951d2e47bea6c2f2a0",
+      "protected_tokens": [
+        "Ctrl+S",
+        "Ctrl+Shift+S"
+      ],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "将所选双网段 CIDR 送入子网清单并检查；替换前确认",
       "source_sha256": "aa4865520309a3d38f35cbe7c7898e7c861dc6cb19bd135781c5f81870fb6ea9",
       "protected_tokens": [],
@@ -4976,6 +5075,15 @@
       "context": "App",
       "source": "将整理结果送回清单检查；替换已有输入前确认",
       "source_sha256": "e013e3f0bb09b31e8e8e1a2576467ed96a4b3e4322027a7cc849d5e19a7f8ec3",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "将替换全部地址工具的输入，并清除工具结果；计算方案和子网清单保持原样。是否继续？",
+      "source_sha256": "c663da004faaf2a0d6d6d40654ba81e84ec43ebf4b905fe01f3bed08898e458f",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -5001,6 +5109,15 @@
     },
     {
       "context": "App",
+      "source": "展开导航侧边栏",
+      "source_sha256": "a9b81a6189c6acf5ced8ca4a49a5cdb21c2e52e7113f881c8ee9b523e4b2f52d",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "属于历史 IPv6 过渡机制；不建议作为新建 IPv6 网络的普通互联地址资源。",
       "source_sha256": "facfc39ef2145c1235908249dde04adb43eed3de3a160c1d12e36f6ccf489939",
       "protected_tokens": [],
@@ -5012,6 +5129,195 @@
       "context": "App",
       "source": "属于唯一本地地址空间，但当前没有通用的本地自行分配机制；新建内部网络通常使用 fd00::/8。",
       "source_sha256": "2323130ab0fcc61aa5d0cd525ac9f50492b7f986e52105e54a10f0b6e4fbdf87",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案",
+      "source_sha256": "3fb21e541ad42873faf684e3875a0d3b662c85f2b5811a72032ccba40fb2a9d6",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案中的工具编号无效。",
+      "source_sha256": "99448ea979faad899b8c5176ec9c9c6256eb8d426a6c4907a0b51ca088f3e04c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案包含不支持的控制字符。",
+      "source_sha256": "3aa301560739526e1d26082eeaa18506dc09e42b84601e57f4d1099ebfdb8518",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案包含无效的 Unicode 字符。",
+      "source_sha256": "590798018283deef7b9f699570293d42b2ae8b4fef92b6f385fcefe5c1c3066c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案名称",
+      "source_sha256": "99c02c8c6733a579ba631e19922b8ade5a72665f6153cf1c1a76d4331c295e56",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案字段缺失或包含不支持的字段。",
+      "source_sha256": "e14910f41cd915e5dba3b19a79543a3db62b99a0785a51ed6e46d3d31e4c4193",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案已保存。",
+      "source_sha256": "f2749cf6ec9109d0d930b2a17fcc176a7da64818f1b38dae3bd5edf1a8781968",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案已恢复；请重新执行工具以生成结果。",
+      "source_sha256": "32c626c690dcddeb72d470e28e1dfe36d1100bbb38356e8420be3ab3c06c337a",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案操作失败",
+      "source_sha256": "16bea232f49dcd6603278d1067950fa251c1692c757f70ed18874dcea9062a49",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案操作失败：",
+      "source_sha256": "bae82e2e0b679a8f3139a416d457f14f95d232f75c3b82daa7dacab0a8304d73",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案文件：{0}{1}",
+      "source_sha256": "d0c2f95dc85f1d64afbe569b3da92fcc4d8077b117634bf997eb1977e05d7227",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案有未保存的更改，是否先保存？",
+      "source_sha256": "c2cba54c955a31cb0e55fc26b379f11ac661499c7a5facdfcfb2da60eb382a1f",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案格式版本不支持。",
+      "source_sha256": "513cc0c08701107669576fe2512dba6ddc640ee08ac0f1946931847e0bf13f20",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案的名称和输入须为文本。",
+      "source_sha256": "23892c651d52f6d9dce15a0d4d338b26e4e43bb9d7d3463a287044711697aed9",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案的名称或输入超过长度限制。",
+      "source_sha256": "b1e33efff09fdbc7c5b4d90f7c94e6c5d1d2afe54b93595ff1ffe0faa0ee8fc4",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案的工具集合不完整或不受支持。",
+      "source_sha256": "f6da0e76dd251ada977394ff7f2d8231b507db4b119028e4c6bc8bcad26c3225",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案的换算方向须为布尔值。",
+      "source_sha256": "4e2113bec29c64cf9dd9c306d87fba4354e6ff2ad9d23298794bb7e812617b04",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案的输入字段不完整或不受支持。",
+      "source_sha256": "ec624a64e3564c9f9179db57fd2d1a9abbe82af9da70a21196426565b71bddf3",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具方案超过 512 KiB，无法打开。",
+      "source_sha256": "fcfd4dda31b3ef334e1cf741c709c2154eb4d0d03a7bc95e21dae315d3c8c448",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具输入或当前工具已变化，请重新操作。",
+      "source_sha256": "74d47a55ebd3195292aee5eb4baa5926e81585be9fbbc5f7567df06c75a2feee",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "工具输入或方案文件已变化，请重新打开。",
+      "source_sha256": "46707073e56b52a5706feac665ddb54cb05df73e9282e74f737a869b164a7192",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -5464,6 +5770,15 @@
     },
     {
       "context": "App",
+      "source": "恢复工具方案",
+      "source_sha256": "4ef50f6142bd36d4576e5694e5a0316e7f687d0e70797be55b9723edab184e06",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "恢复规划项目",
       "source_sha256": "ea002fcd53cde0b73aad748ba7472970a6a633e6b8b0bf77a6953431cc00f6cc",
       "protected_tokens": [],
@@ -5521,6 +5836,35 @@
       "source": "打开",
       "source_sha256": "c771248e511fbf9328abdf31f3f2472d14940144c3ef819c3ec3bd8c2631738e",
       "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "打开工具方案",
+      "source_sha256": "aeb1fffe8647dfbadfb31b9d92fdcfe57d48d6b94b5a8e2f2970990062ea5ed2",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "打开工具方案 JSON，恢复全部工具输入与方向",
+      "source_sha256": "5f8bf51b155a6570af149f16c48d19334142a7d9ea257152ebcd84f41fbea620",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "打开工具方案 JSON，恢复全部工具输入与方向（Ctrl+O）",
+      "source_sha256": "89218a8cfe51e06aca74da7dfd7fa08eb149aa1987bfea674c956dd77b9ab93b",
+      "protected_tokens": [
+        "Ctrl+O"
+      ],
       "filter_patterns": [],
       "structured_lines": false,
       "opaque": false
@@ -5646,6 +5990,15 @@
     },
     {
       "context": "App",
+      "source": "折叠导航侧边栏",
+      "source_sha256": "74c12c07344fdc6b35dda0d85e02d1431c6a24288b7062f94926a2610158aa10",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "报告已复制。",
       "source_sha256": "5729e95f765a770fb0a6406c18034408015c790323e4cebccf331d915ef78686",
       "protected_tokens": [],
@@ -5702,6 +6055,15 @@
       "context": "App",
       "source": "按 RFC 3596 生成区域名，最多 8 个；纯清单可复制或保存为 TXT。",
       "source_sha256": "e83fbd61528914fafeb63a1fd4d68fc55aaf51a209e6ee81383e3352b2646acd",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "按中文、英文名称或工具编号搜索；Enter 打开首个匹配项。",
+      "source_sha256": "244172f0ed0a07e9ce49f24705b8d316a770fb6bedd8bd15eb30d3b994e24356",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -5873,6 +6235,24 @@
       "context": "App",
       "source": "搜索地址无效：",
       "source_sha256": "96fb19fd24826a6204e9194b207278c836c8c07cc86b973f88ddcedd67075431",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "搜索导航与工具",
+      "source_sha256": "f30eeb46710f5be44befef3ba8123f0e5f799885014745bbe310f9e68dff14bb",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "搜索工具…",
+      "source_sha256": "fb5143678d069441a52b781282c0607af83e163b7e553355bbf2de633f3f5d7d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -6212,6 +6592,15 @@
       "context": "App",
       "source": "方案名称",
       "source_sha256": "ba6745ee22a764e495ac3b243dc099c7cb99383386ea03fe9ebacbf354773f39",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "方案名称（可选）",
+      "source_sha256": "7bb12d8f86327f0039268c4bf6555195dce777af9da47f374182dd18e6ef0886",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -6608,6 +6997,15 @@
     },
     {
       "context": "App",
+      "source": "最多 80 个字符；填写名称或保存后，退出时会提醒未保存的工具输入。",
+      "source_sha256": "95d95c5f85aff09d34209fbd3b727abef04017ea75b80be955b5aa8aa8ca7d90",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "最大为 {0:,}，包含此项。",
       "source_sha256": "0b495820309fc768d6dcef8cd6029d2326ca16eb7c4b8565f28f3fabe4c3aafb",
       "protected_tokens": [],
@@ -6682,6 +7080,15 @@
       "context": "App",
       "source": "未保存",
       "source_sha256": "6a1be012c99c34e85ae2e24bbd53cec0bd47628ff67eaeb3212e4d00238acd61",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "未保存的工具方案",
+      "source_sha256": "99cefe23ca0f54da5f84602dbb3e9dbfd0b15b70a71b1e22fe95f67be359f59a",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -7352,6 +7759,15 @@
     },
     {
       "context": "App",
+      "source": "没有匹配的页面或工具。",
+      "source_sha256": "e5880c477fc40d63c6ca1f66fe580e3beaae1ee602015d544f09fa3cb7abf782",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "没有访问权限，或文件正被其他程序占用。",
       "source_sha256": "5ace51306a016ac177fedbf927c4c7e58a24d3fa0ca8b7e6b9f1270896acc7f0",
       "protected_tokens": [],
@@ -7709,6 +8125,15 @@
       "context": "App",
       "source": "版本更新",
       "source_sha256": "42e40f432b6da0e0d595e260e3136c5bd7395dfee51c7b8616e69a30f8095f48",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "独立于计算方案与规划项目；恢复后需重新执行工具。",
+      "source_sha256": "85674d56c76e0bcf6c41e6cf6b5d6e1e7120eeb0276a33b0eed7b555860ff226",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8078,6 +8503,15 @@
       "context": "App",
       "source": "确认导出范围（Enter）",
       "source_sha256": "fef7249bbb93552fec3a7763be72458bbf2041ff6344b33631193256301a6367",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "磁盘上的工具方案已变化，请重新打开或另存。",
+      "source_sha256": "bb90888b71bdf01e102980daa0bb9342316e914dbaf0d3506cd77508f264a7ad",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8877,6 +9311,15 @@
     },
     {
       "context": "App",
+      "source": "覆盖工具方案",
+      "source_sha256": "e354227614fb1bd2618a05b030950ef98dac4b26c4104afb378d262cd4a9ae41",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "覆盖差异比较",
       "source_sha256": "40b20fdd003216e34a0bb6f7c3452d215b0b305b05e5246beb98ecac2a0265cc",
       "protected_tokens": [],
@@ -8915,6 +9358,15 @@
       "context": "App",
       "source": "覆盖规划项目",
       "source_sha256": "49917cb848b7a3ba4c7cbfb0d576a56141e00365158ed8606c3f3d3a82ed15e2",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "规划与 ULA",
+      "source_sha256": "c13737567f29cd5b54f26513557ede5338b325fb91a546991f0805a338611056",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10038,6 +10490,15 @@
     },
     {
       "context": "App",
+      "source": "这不是有效的 IPv6 工具方案文件。",
+      "source_sha256": "9b35e2d8b998da96b0d879c1ef3f435e7882389cc668bc951ad2a117e7c47cd7",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "这不是有效的 IPv6 规划项目。",
       "source_sha256": "9cdc247ba948eb71fb8256779e83c527ebc132ad264361e9a9149cb7d228a80b",
       "protected_tokens": [],
@@ -10382,6 +10843,15 @@
       "context": "App",
       "source": "页码：",
       "source_sha256": "1ec9cf9daed0988905e6d93358ccdef9087320fde9cab8fc67f31e73f1f34ca6",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "页面与工具导航",
+      "source_sha256": "a68f0af697699fb9fc4f14791f5a9df8275853b01c8e1ad6dd6a86d56e72d7c8",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

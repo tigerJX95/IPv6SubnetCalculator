@@ -11,6 +11,7 @@ from core.nat64_batch import convert_nat64_batch
 from ui.input_feedback import bind_input, clear_invalid, mark_invalid
 from ui.fonts import data_font
 from ui.widgets import IconButton
+from ui.line_icons import LineIconButton
 from ui.list_output_controller import save_output
 
 
@@ -62,7 +63,7 @@ class NetworkUtilityPanel(QGroupBox):
             layout.addWidget(label, row*2+1, 0)
             layout.addWidget(field, row*2+2, 0)
         actions = QHBoxLayout()
-        self.generate_button = IconButton('free_space', tx('生成新的随机 ULA /48 前缀并定位当前 Subnet ID'))
+        self.generate_button = LineIconButton('random_prefix', tx('生成新的随机 ULA /48 前缀并定位当前 Subnet ID'))
         if ula:
             actions.addWidget(self.generate_button)
             self.generate_button.clicked.connect(self.generate)

@@ -27,11 +27,18 @@ import uuid
 from core.ipv6_core import InputError
 from core.localized_text import text as tx
 
+# Covers every supported JSON plan/project (up to 7 MiB), without scanning
+# arbitrarily large existing exports on the UI thread.
+CONTENT_SNAPSHOT_LIMIT = 8 * 1024 * 1024
+CONTENT_READ_CHUNK = 64 * 1024
+_OPEN_VERSION_FIELDS = 5 if os.name=='nt' else 6
+
 
 @dataclass(frozen=True)
 class FileSnapshot:
     path: Path
     version: tuple | None
+    content_sha256: str | None = None
 
     @property
     def exists(self):
@@ -40,6 +47,38 @@ class FileSnapshot:
 
 def _version(info):
     return (info.st_dev,info.st_ino,info.st_mode,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
+
+
+def _content_sha256(path, before):
+    flags = os.O_RDONLY | getattr(os,'O_BINARY',0) | getattr(os,'O_NOFOLLOW',0) | getattr(os,'O_NONBLOCK',0)
+    try:
+        descriptor = os.open(path,flags)
+    except OSError as exc:
+        if exc.errno in (errno.ENOENT,errno.ENOTDIR,errno.ELOOP):raise SaveConflict(path) from None
+        raise
+    try:
+        opened = os.fstat(descriptor)
+        # Windows path stat and descriptor stat can disagree on ctime's meaning.
+        before_open = _version(before)[:_OPEN_VERSION_FIELDS]
+        after_open = _version(opened)[:_OPEN_VERSION_FIELDS]
+        if not stat.S_ISREG(opened.st_mode) or after_open!=before_open:
+            raise SaveConflict(path)
+        digest = hashlib.sha256()
+        remaining = before.st_size
+        while remaining:
+            chunk = os.read(descriptor,min(CONTENT_READ_CHUNK,remaining))
+            if not chunk:raise SaveConflict(path)
+            digest.update(chunk)
+            remaining -= len(chunk)
+        if os.read(descriptor,1):raise SaveConflict(path)
+        after = os.fstat(descriptor)
+        try:current = path.lstat()
+        except FileNotFoundError:raise SaveConflict(path) from None
+        if _version(after)!=_version(opened) or _version(current)!=_version(before):
+            raise SaveConflict(path)
+        return digest.hexdigest()
+    finally:
+        os.close(descriptor)
 
 
 def capture_file(path):
@@ -51,7 +90,8 @@ def capture_file(path):
         return FileSnapshot(path,None)
     if not stat.S_ISREG(info.st_mode):
         raise InputError(tx('保存目标不是普通文件，请选择其他文件名。'))
-    return FileSnapshot(path,_version(info))
+    content = _content_sha256(path,info) if info.st_size<=CONTENT_SNAPSHOT_LIMIT else None
+    return FileSnapshot(path,_version(info),content)
 
 
 class SaveConflict(InputError):
