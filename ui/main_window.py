@@ -32,6 +32,8 @@ from ui.range_transfer_controller import RangeTransferController
 from ui.subnet_list_page import SubnetListPage
 from ui.export_controller import ExportController
 from ui.plan_controller import PlanController
+from ui.navigation_sidebar import NavigationSidebar
+from ui.tool_workspace_controller import ToolWorkspaceController
 from ui.plan_drop_controller import PlanDropController
 from ui.input_feedback import mark_invalid, clear_invalid
 from ui.about_dialog import AboutDialog
@@ -42,7 +44,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle(tx('{0} V{1}', APP_NAME, APP_VERSION))
-        self.resize(1080, 800)
+        self.resize(1280, 820)
         self.setMinimumSize(900, 620)
         self.closing_after_export = False
         self.closing_after_list_check = False
@@ -56,13 +58,13 @@ class MainWindow(QMainWindow):
         layout.setSpacing(8)
         title = QLabel(APP_NAME)
         title.setObjectName('AppTitle')
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         subtitle = QLabel(tx('离线 IPv6 子网计算、分析与轻量规划工具。'))
         subtitle.setObjectName('AppSubtitle')
-        subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        subtitle.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         heading = QHBoxLayout()
         heading.setContentsMargins(0, 0, 0, 0)
-        heading.addSpacing(126)
+
         heading.addWidget(title, 1)
         self.theme_manager = QApplication.instance().theme_manager
         self.theme_button = ThemeButton(self.theme_manager)
@@ -93,10 +95,24 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self.results_page, tx('子网结果'))
         self.tabs.addTab(self.address_tools_page, tx('地址工具'))
         self.tabs.addTab(self.subnet_list_page, tx('子网清单'))
-        layout.addWidget(self.tabs, 1)
+        self.tabs.tabBar().hide()
+        self.tabs.setObjectName('MainContent')
+        self.navigation = NavigationSidebar()
+        content = QHBoxLayout()
+        content.setSpacing(12)
+        content.addWidget(self.navigation)
+        content.addWidget(self.tabs, 1)
+        layout.addLayout(content, 1)
+        self.navigation.navigate.connect(self.navigate)
+        self.tabs.currentChanged.connect(self.sync_navigation)
+        self.address_tools_page.tool_changed.connect(lambda key:self.sync_navigation())
+        self.tool_workspace_controller = ToolWorkspaceController(self)
+        self.sync_navigation()
+        self.navigation.adapt_width(self.width())
         self.feedback = FeedbackLabel()
         layout.addWidget(self.feedback)
 
+        self.navigation.feedback.connect(self.feedback.set_message)
         self.range_transfer_controller=RangeTransferController(self)
         self.plan_controller = PlanController(self)
         self.plan_drop_controller = PlanDropController(self)
@@ -111,6 +127,29 @@ class MainWindow(QMainWindow):
         self.clipboard.feedback.connect(self.feedback.set_message)
         self.export_controller.feedback.connect(self.feedback.set_message)
         self.export_controller.busy_changed.connect(self._export_busy_changed)
+
+    def navigate(self, page, tool=''):
+        if page == 2 and tool:
+            self.address_tools_page.select_tool(tool)
+        self.tabs.setCurrentIndex(page)
+        self.sync_navigation()
+
+    def sync_navigation(self, *_):
+        self.navigation.sync(self.tabs.currentIndex(), self.address_tools_page.current_tool)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if not getattr(self, '_geometry_initialized', False):
+            self._geometry_initialized = True
+            screen = self.screen()
+            if screen is not None:
+                area = screen.availableGeometry()
+                self.resize(min(self.width(), area.width()-24), min(self.height(), area.height()-60))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, 'navigation'):
+            self.navigation.adapt_width(self.width())
 
     def show_about(self):
         if self.about_dialog is None:
@@ -183,6 +222,11 @@ class MainWindow(QMainWindow):
             event.ignore()
             return
         if not self.subnet_list_page.project_controller.confirm_discard():
+            self.closing_after_export = False
+            self.closing_after_list_check = False
+            event.ignore()
+            return
+        if not self.tool_workspace_controller.confirm_discard():
             self.closing_after_export = False
             self.closing_after_list_check = False
             event.ignore()

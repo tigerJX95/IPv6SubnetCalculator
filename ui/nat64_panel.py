@@ -20,7 +20,7 @@ class Nat64Panel(QGroupBox):
         self.clipboard = clipboard
         self.result = None
         layout = QGridLayout(self)
-        layout.setColumnStretch(1, 1)
+        layout.setColumnStretch(0, 1)
         self.mode = QComboBox()
         self.mode.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.mode.setMinimumContentsLength(12)
@@ -30,7 +30,7 @@ class Nat64Panel(QGroupBox):
         self.mode.setToolTip(tx('选择将 IPv4 嵌入指定前缀，或从 IPv6 提取 IPv4。'))
         self.direction_label = self._caption(tx('换算方向'))
         layout.addWidget(self.direction_label, 0, 0)
-        layout.addWidget(self.mode, 0, 1)
+        layout.addWidget(self.mode, 1, 0, 1, 2)
         self.inputs = {}
         for row, (key, label, value, tip) in enumerate((
             ('prefix', tx('NAT64 前缀'), '64:ff9b::/96', tx('输入对齐的 IPv6 CIDR；支持 /32、/40、/48、/56、/64 和 /96。')),
@@ -45,21 +45,21 @@ class Nat64Panel(QGroupBox):
             field.textChanged.connect(self.invalidate)
             field.returnPressed.connect(self.run)
             self.inputs[key] = field
-            layout.addWidget(self._caption(label), row, 0)
-            layout.addWidget(field, row, 1)
+            layout.addWidget(self._caption(label), row*2, 0, 1, 2)
+            layout.addWidget(field, row*2+1, 0, 1, 2 if key == 'prefix' else 1)
         self.run_button = IconButton('calculate', tx('执行 NAT64 地址换算（Enter）'))
         self.run_button.clicked.connect(self.run)
-        layout.addWidget(self.run_button, 2, 2)
+        layout.addWidget(self.run_button, 5, 1)
         self.hint = QLabel(tx('支持 RFC 6052 的六种前缀长度；仅换算地址，不配置转换服务。'))
         self.hint.setWordWrap(True)
         self.hint.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.hint.setObjectName('Reference')
-        layout.addWidget(self.hint, 3, 0, 1, 3)
+        layout.addWidget(self.hint, 6, 0, 1, 2)
         self.report = QTextBrowser()
         self.report.setFont(data_font())
         self.report.setMinimumHeight(140)
         self.report.setMaximumHeight(210)
-        layout.addWidget(self.report, 4, 0, 1, 3)
+        layout.addWidget(self.report, 7, 0, 1, 2)
         self.copy_result_action = LanguageAction(self)
         self.copy_result_action.setText(tx('复制换算结果'))
         self.copy_report_action = LanguageAction(self)

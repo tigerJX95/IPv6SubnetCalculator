@@ -188,6 +188,7 @@ class SiteDiscoveryUiTests(unittest.TestCase):
                 self.app.theme_manager.apply(theme,persist=False)
                 for _ in range(3):self.app.processEvents()
                 self.assertEqual(scroll.horizontalScrollBar().maximum(),0)
+                tools.select_panel(self.panels()[1])
                 scroll.ensureWidgetVisible(self.panels()[1])
                 self.app.processEvents()
                 self.assertGreater(scroll.verticalScrollBar().maximum(),0)

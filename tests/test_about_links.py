@@ -40,6 +40,43 @@ class AboutLinkTests(unittest.TestCase):
             self.assertTrue({PROJECT_URL,RELEASES_URL} <= self.anchors())
             if language=='en_US':self.assertNotRegex(self.dialog.information.toPlainText(),r'[\u4e00-\u9fff]')
 
+    def test_legal_notice_body_and_references_follow_interface_language(self):
+        from services.about_content import read_document
+        expected={'https://www.gnu.org/licenses/gpl-3.0.html',
+                  'https://www.riverbankcomputing.com/software/pyqt/intro',
+                  'https://doc.qt.io/qt-6/licensing.html'}
+        self.dialog.license_selector.setCurrentIndex(1)
+        original_license=self.dialog.licenses.toPlainText()
+        with patch('ui.about_dialog.QDesktopServices.openUrl',return_value=True) as open_url:
+            for language in ('zh_CN','en_US','zh_CN'):
+                self.app.language_manager.apply(language,persist=False)
+                for theme in ('light','dark'):
+                    self.app.theme_manager.apply(theme,persist=False)
+                    browser=self.dialog.legal
+                    headings=[];links={};block=browser.document().begin()
+                    while block.isValid():
+                        if block.blockFormat().headingLevel():headings.append(block.text())
+                        iterator=block.begin()
+                        while not iterator.atEnd():
+                            fragment=iterator.fragment()
+                            if fragment.isValid() and fragment.charFormat().isAnchor():
+                                href=fragment.charFormat().anchorHref()
+                                links[href]=links.get(href,'')+fragment.text()
+                            iterator+=1
+                        block=block.next()
+                    self.assertEqual(len(headings),6)
+                    self.assertEqual(set(links),expected)
+                    if language=='zh_CN':
+                        for text in headings+list(links.values()):self.assertRegex(text,r'[\u4e00-\u9fff]')
+                        self.assertNotIn('Warranty and liability',browser.toPlainText())
+                        self.assertNotIn('Purpose and deployment',browser.toPlainText())
+                    else:self.assertNotRegex(browser.toPlainText(),r'[\u4e00-\u9fff]')
+                    self.assertEqual(self.dialog.licenses.toPlainText(),original_license)
+                    self.assertEqual(original_license.strip(),read_document('LICENSE').strip())
+                    self.assertFalse(open_url.called)
+            for url in expected:self.dialog.legal.open_link(QUrl(url))
+            self.assertEqual(open_url.call_count,3)
+
     def test_no_browser_on_open_or_locale_theme_changes(self):
         with patch('ui.about_dialog.QDesktopServices.openUrl') as open_url:
             self.dialog.show()

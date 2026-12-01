@@ -209,6 +209,7 @@ class AddressRangeUiTests(unittest.TestCase):
                     self.assert_tools_fit_viewport(tools, scroll)
 
     def assert_tools_fit_viewport(self, tools, scroll):
+        tools.select_panel(self.p)
         QApplication.processEvents()
         scroll.ensureWidgetVisible(self.p)
         QApplication.processEvents()
@@ -217,7 +218,7 @@ class AddressRangeUiTests(unittest.TestCase):
             scroll.horizontalScrollBar().maximum(), 0,
             f'Tools content width: {scroll.widget().width()}, viewport: {viewport.width()}',
         )
-        for widget in (self.p.start_input, self.p.end_input, self.p.transfer_button, tools.relation_view):
+        for widget in (self.p.start_input, self.p.end_input, self.p.transfer_button):
             with self.subTest(widget=widget.objectName() or type(widget).__name__):
                 self.assertGreaterEqual(widget.mapTo(viewport, widget.rect().topLeft()).x(), 0)
                 self.assertLess(widget.mapTo(viewport, widget.rect().bottomRight()).x(), viewport.width())
@@ -238,6 +239,7 @@ class AddressRangeUiTests(unittest.TestCase):
     def test_long_relation_category_labels_cannot_expand_tools_page(self):
         tools = self.w.address_tools_page
         self.w.resize(900,620)
+        tools.select_tool('relations')
         combo = tools.relation_category
         combo.setItemText(0, 'Long CIDR category label ' * 12)
         self.w.tabs.setCurrentWidget(tools)

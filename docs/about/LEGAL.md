@@ -22,25 +22,8 @@ PyQt6、Qt 6、PyQt6-sip 等第三方组件保留各自版权和许可。本项�
 
 本页是帮助理解使用边界的说明，不替代 GNU GPL 或第三方许可证原文，不增加许可限制。说明与许可证不一致时，以适用许可证及强制性法律规定为准。
 
----
 
-## Purpose and deployment
-
-This application provides mathematical IPv6 calculations and planning assistance. Its results and address classifications do not grant address allocation rights or certify reachability, device compatibility, or deployment suitability. Review allocations, routing, security and device requirements before deployment. Handle networks only within your authority and protect plan/export files that may contain internal information.
-
-## Licenses and third-party rights
-
-Project-authored code, documentation and assets are licensed under GNU GPL version 3 or any later version. Use, modification and redistribution are permitted subject to the license, including applicable notice, corresponding-source and build-material requirements. The bundled LICENSE contains the full terms. Third-party components retain their own copyrights and licenses.
-
-## Warranty and liability
-
-The software is provided as is, without express or implied warranties to the extent permitted by applicable law. Liability for losses arising from use or inability to use the software, including data loss, misconfiguration and interruption, is governed by GNU GPL v3 sections 15–17 and applicable law, unless otherwise agreed in writing. This notice does not exclude non-excludable liability or reduce rights granted by the licenses.
-
-## Interpretation
-
-This explanatory notice does not replace the licenses or impose additional restrictions. Applicable license terms and mandatory law prevail in case of inconsistency.
-
-## 参考 / References
+## 五、参考资料
 
 - [GNU GPL v3 完整条款](https://www.gnu.org/licenses/gpl-3.0.html)（原文同时内置于“第三方许可 → 项目许可”）。
 - [PyQt 上游许可说明](https://www.riverbankcomputing.com/software/pyqt/intro)。

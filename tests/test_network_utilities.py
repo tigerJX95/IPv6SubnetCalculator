@@ -168,6 +168,7 @@ class NetworkUtilityUiTests(unittest.TestCase):
             for theme in ('light','dark'):
                 self.app.theme_manager.apply(theme,persist=False)
                 for panel in self.panels():
+                    tools.select_panel(panel)
                     panel.run()
                     scroll = tools.findChild(QScrollArea)
                     scroll.ensureWidgetVisible(panel)

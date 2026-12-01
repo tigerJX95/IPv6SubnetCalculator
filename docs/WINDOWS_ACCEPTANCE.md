@@ -1,4 +1,9 @@
-## V1.39 操作验收 / Operation checks · 2026-11-22
+## V1.40 操作验收 / Operation checks · 2026-12-01
+
+- 在中英文、深浅主题及 100%／125%／150%／200% 缩放下，检查“导航”右侧的面板开关：展开时箭头向左，折叠时向右；按 Enter／空格可切换。选中子项应以连续整行反差底色显示，缩进区不出现独立方块；折叠栏地址工具使用双向换算箭头。折叠栏悬停提示应说明页面，地址工具按钮可打开全部工具菜单，切换后保留输入与结果。 / In both languages and themes at 100%, 125%, 150% and 200% scaling, check the panel toggle to the right of Navigation: left arrow when expanded and right arrow when collapsed; Enter and Space toggle it. Selected child rows have a continuous contrasting background without separate indentation blocks; Address Tools uses bidirectional conversion arrows. Rail tooltips identify pages, the tools menu lists every tool, and navigation preserves inputs and results.
+- 保存包含 ULA 前缀和 NAT64 方向的工具方案，修改输入后重新打开；确认恢复具体输入、清除旧结果、不重新生成 ULA；取消退出时继续保留未保存内容。 / Save a tool workspace with a ULA prefix and NAT64 direction, change inputs, and reopen it. Verify literal input restoration, cleared derived results, no ULA regeneration, and preservation of unsaved content when exit is cancelled.
+
+## V1.39 操作验收 / Operation checks · 2026-11-28
 
 - 计算 `2001:1::3/128`，检查中英文任播名称、IANA 属性和复制摘要；改为 `2001::/23`，确认显示混合范围且不沿用单项登记。 / Calculate `2001:1::3/128` and check the anycast name, IANA attributes and copied summary in both languages. Change to `2001::/23` and check that the mixed range does not show single-entry attributes.
 
@@ -251,7 +256,7 @@ Verify these cases on Windows in both OS display languages where available; Linu
 - 确认新验证报告具有 regression.json、非零测试数、匹配运行标识和完整工作流。Windows 命名互斥、NTFS/exFAT 与网络目录行为仍须实机验证。 / Verify structured evidence and native Windows/filesystem behavior.
 - Qt 升级尚未完成，不将 Qt 6.11.2 自检通过记为 D01 已修复。 / Functional checks on Qt 6.11.2 do not close D01.
 
-### V1.39 规划工具 / Planning tools
+### V1.40 规划工具 / Planning tools
 
 - 在中英文及浅深色主题下，以 900×620 窗口打开地址工具，确认没有横向滚动，输入、计算和保存图标可访问。
 - 需求填 300、前缀 64、额外预留 10，确认含预留数量 330、最小父前缀 /55、对齐方案 /52；复制结果、保存报告，再修改输入，确认旧输出禁用。
@@ -259,3 +264,10 @@ Verify these cases on Windows in both OS display languages where available; Linu
 - For both languages and themes, open Address Tools at 900×620 and check that fields and action icons remain accessible without horizontal page scrolling.
 - Demand 300, prefix 64, reserve 10 must give required count 330, minimum /55 and aligned /52. Copy and save, then edit an input and confirm old output is disabled.
 - `2001:db8:abcd::/57` must produce eight /60 zones. TXT must contain only one zone name per line. Editing input must disable saving the old result.
+
+
+## V1.40 导航与工具方案 / Navigation and tool workspaces
+
+1. 在中文／英文、浅色／深色下，检查展开导航、图标栏菜单、搜索与 900×620 最小窗口；进入每项工具，确认输入可用且没有横向溢出。/ Check expanded navigation, icon menus, search and all tools at 900×620 in both languages and themes.
+2. 保存含 NAT64 提取方向及已生成 ULA 前缀的工具方案；修改后打开原文件，确认输入恢复、结果清空，计算方案和清单不变。/ Restore a workspace containing NAT64 extraction and a generated ULA prefix; verify literal inputs, cleared results and unchanged calculation/list work.
+3. 验证地址工具页快捷键、另存、取消覆盖、未保存取消退出及外部改写保护；正常退出后进程应结束。/ Check context shortcuts, Save As, canceled overwrites, canceled exits and external changes; the process should exit cleanly.

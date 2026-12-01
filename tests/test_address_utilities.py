@@ -123,6 +123,7 @@ class AddressUtilityUiTests(unittest.TestCase):
         for theme in ('light','dark'):
             self.app.theme_manager.apply(theme,persist=False)
             for panel in (self.w.address_tools_page.reverse_dns_panel,self.w.address_tools_page.offset_panel):
+                self.w.address_tools_page.select_panel(panel)
                 panel.run();scroll.ensureWidgetVisible(panel);QApplication.processEvents()
                 self.assertTrue(panel.run_button.isVisible());self.assertGreater(panel.report.height(),70)
                 self.assertLessEqual(panel.width(),scroll.viewport().width())

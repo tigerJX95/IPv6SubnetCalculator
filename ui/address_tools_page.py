@@ -56,6 +56,7 @@ def _copy_action(parent, name, label):
 class AddressToolsPage(QWidget):
     feedback = pyqtSignal(object, str)
     relation_transfer_requested = pyqtSignal(str, object)
+    tool_changed = pyqtSignal(str)
 
     def __init__(self, clipboard, parent=None):
         super().__init__(parent)
@@ -224,6 +225,17 @@ class AddressToolsPage(QWidget):
         for panel in (self.nat64_batch_panel, self.ula_panel):
             panel.feedback.connect(self.feedback)
             body.addWidget(panel)
+        self.tool_sections = {
+            'format': conversion, 'relations': networks, 'range': self.range_panel,
+            'reverse_dns': self.reverse_dns_panel, 'offset': self.offset_panel,
+            'nat64': self.nat64_panel, 'prefix_demand': self.prefix_demand_panel,
+            'reverse_zones': self.reverse_zones_panel, 'site_prefix': self.site_prefix_panel,
+            'pref64_discovery': self.pref64_discovery_panel,
+            'nat64_batch': self.nat64_batch_panel, 'ula': self.ula_panel,
+        }
+        self.current_tool = 'format'
+        self.tool_scroll = scroll
+        self.select_tool('format')
         body.addStretch()
 
         self.address_input.textChanged.connect(self._clear_formats)
@@ -239,6 +251,19 @@ class AddressToolsPage(QWidget):
         self.copy_relation_action.triggered.connect(self.copy_relation)
         for field in (self.address_input,self.network_a_input,self.network_b_input):
             bind_input(field)
+
+    def select_tool(self, key):
+        if key not in self.tool_sections:
+            raise ValueError('Unknown tool')
+        self.current_tool = key
+        for name, section in self.tool_sections.items():
+            section.setVisible(name == key)
+        self.tool_scroll.verticalScrollBar().setValue(0)
+        self.tool_changed.emit(key)
+
+    def select_panel(self, panel):
+        key = next(key for key, value in self.tool_sections.items() if value is panel)
+        self.select_tool(key)
 
     def _show_result_menu(self, menu, field, position):
         try:

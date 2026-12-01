@@ -43,12 +43,21 @@ THEMES = {
 def stylesheet(name):
     c = THEMES[name]
     arrow = resource_path(tx('assets/chevron_{0}.svg', name)).as_posix()
+    # Tree indentation is painted separately: square corners join the row highlight.
     return '''
 QWidget {{ color: {text}; background: transparent; }}
 QMainWindow, QDialog, QWidget#AppRoot {{ background: {window}; }}
 QWidget#CalculationPage, QWidget#ResultsPage, QWidget#AddressToolsPage, QWidget#SubnetListPage {{ background: {surface}; }}
 QLabel#AppTitle {{ color: {title}; font-size: {title_px}px; font-weight: 700; }}
 QLabel#AppSubtitle {{ color: {muted}; }}
+QWidget#NavigationSidebar {{ background: {tab}; border: 1px solid {border}; border-radius: 8px; }}
+QTreeWidget#NavigationTree {{ background: transparent; border: 0; outline: 0; }}
+QTreeWidget#NavigationTree::item {{ padding: 7px 3px; border-radius: 0; color: {text}; }}
+QTreeWidget#NavigationTree::item:selected {{ background: {selected}; color: {selected_text}; }}
+QTreeWidget#NavigationTree::item:hover:!selected {{ background: {hover}; }}
+QToolButton[navigationCurrent="true"] {{ background: {highlight}; }}
+QToolButton#LineIconButton:hover {{ background: {hover}; }}
+QToolButton#LineIconButton:pressed {{ background: {highlight}; }}
 QTabWidget::pane {{ border: 1px solid {border}; background: {surface}; border-radius: 8px; }}
 QTabBar::tab {{ background: {tab}; padding: 10px 26px; margin-right: 4px;
     border-top-left-radius: 7px; border-top-right-radius: 7px; color: {muted}; }}

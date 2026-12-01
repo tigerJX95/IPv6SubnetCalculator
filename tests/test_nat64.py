@@ -74,6 +74,7 @@ class Nat64UiTests(unittest.TestCase):
     tearDown = fixtures.AddressRangeUiTests.tearDown
 
     def test_conversion_enter_copy_and_changes_invalidate_results(self):
+        self.w.address_tools_page.select_tool('nat64')
         panel = self.w.address_tools_page.nat64_panel
         before = self.w.plan_controller.snapshot()
         self.assertFalse(panel.copy_result_action.isEnabled())
@@ -96,6 +97,7 @@ class Nat64UiTests(unittest.TestCase):
         self.assertEqual(self.w.plan_controller.snapshot(), before)
 
     def test_bilingual_results_hints_and_state_preserved(self):
+        self.w.address_tools_page.select_tool('nat64')
         panel = self.w.address_tools_page.nat64_panel
         self.assertTrue(panel.run())
         result = panel.result
@@ -125,6 +127,7 @@ class Nat64UiTests(unittest.TestCase):
 
     def test_nat64_wide_font_metrics_do_not_force_horizontal_tools_scroll(self):
         from PyQt6.QtWidgets import QScrollArea, QLabel
+        self.w.address_tools_page.select_tool('nat64')
         panel = self.w.address_tools_page.nat64_panel
         self.app.language_manager.apply('en_US', persist=False)
         font = panel.font()

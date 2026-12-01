@@ -4802,6 +4802,210 @@ Click a link to open your default browser; a network connection is used only whe
       <source>子网结束地址：{0}</source>
       <translation>Subnet last address: {0}</translation>
     </message>
+    <message>
+      <source>IPv6 工具方案 (*.json)</source>
+      <translation>IPv6 tool workspace (*.json)</translation>
+    </message>
+    <message>
+      <source>侧边栏已切换，但无法保存偏好。</source>
+      <translation>The sidebar was toggled, but its preference could not be saved.</translation>
+    </message>
+    <message>
+      <source>保存工具方案</source>
+      <translation>Save tool workspace</translation>
+    </message>
+    <message>
+      <source>保存工具方案 JSON，不保存派生结果</source>
+      <translation>Save the tool workspace as JSON without derived results</translation>
+    </message>
+    <message>
+      <source>地址换算</source>
+      <translation>Address conversion</translation>
+    </message>
+    <message>
+      <source>子网清单与规划</source>
+      <translation>Subnet list and planning</translation>
+    </message>
+    <message>
+      <source>导航</source>
+      <translation>Navigation</translation>
+    </message>
+    <message>
+      <source>将工具方案另存为新的 JSON 文件</source>
+      <translation>Save the tool workspace as a new JSON file</translation>
+    </message>
+    <message>
+      <source>将替换全部地址工具的输入，并清除工具结果；计算方案和子网清单保持原样。是否继续？</source>
+      <translation>Replace all address tool inputs and clear their results? The calculation plan and subnet list will be preserved.</translation>
+    </message>
+    <message>
+      <source>展开导航侧边栏</source>
+      <translation>Expand the navigation sidebar</translation>
+    </message>
+    <message>
+      <source>工具方案</source>
+      <translation>Tool workspace</translation>
+    </message>
+    <message>
+      <source>工具方案中的工具编号无效。</source>
+      <translation>The tool workspace contains an invalid tool identifier.</translation>
+    </message>
+    <message>
+      <source>工具方案包含不支持的控制字符。</source>
+      <translation>The tool workspace contains unsupported control characters.</translation>
+    </message>
+    <message>
+      <source>工具方案包含无效的 Unicode 字符。</source>
+      <translation>The tool workspace contains invalid Unicode characters.</translation>
+    </message>
+    <message>
+      <source>工具方案名称</source>
+      <translation>Tool workspace name</translation>
+    </message>
+    <message>
+      <source>工具方案字段缺失或包含不支持的字段。</source>
+      <translation>Tool workspace fields are missing or unsupported.</translation>
+    </message>
+    <message>
+      <source>工具方案已保存。</source>
+      <translation>Tool workspace saved.</translation>
+    </message>
+    <message>
+      <source>工具方案已恢复；请重新执行工具以生成结果。</source>
+      <translation>Tool workspace restored. Run the tools again to generate results.</translation>
+    </message>
+    <message>
+      <source>工具方案操作失败</source>
+      <translation>Tool workspace operation failed</translation>
+    </message>
+    <message>
+      <source>工具方案操作失败：</source>
+      <translation>Tool workspace operation failed: </translation>
+    </message>
+    <message>
+      <source>工具方案文件：{0}{1}</source>
+      <translation>Tool workspace file: {0}{1}</translation>
+    </message>
+    <message>
+      <source>工具方案有未保存的更改，是否先保存？</source>
+      <translation>The tool workspace has unsaved changes. Save them first?</translation>
+    </message>
+    <message>
+      <source>工具方案格式版本不支持。</source>
+      <translation>The tool workspace format version is not supported.</translation>
+    </message>
+    <message>
+      <source>工具方案的名称和输入须为文本。</source>
+      <translation>Tool workspace names and inputs must be text.</translation>
+    </message>
+    <message>
+      <source>工具方案的名称或输入超过长度限制。</source>
+      <translation>The tool workspace name or an input exceeds its length limit.</translation>
+    </message>
+    <message>
+      <source>工具方案的工具集合不完整或不受支持。</source>
+      <translation>The tool workspace tool set is incomplete or unsupported.</translation>
+    </message>
+    <message>
+      <source>工具方案的换算方向须为布尔值。</source>
+      <translation>The tool workspace conversion direction must be a Boolean value.</translation>
+    </message>
+    <message>
+      <source>工具方案的输入字段不完整或不受支持。</source>
+      <translation>Tool workspace input fields are incomplete or unsupported.</translation>
+    </message>
+    <message>
+      <source>工具方案超过 512 KiB，无法打开。</source>
+      <translation>The tool workspace exceeds 512 KiB and cannot be opened.</translation>
+    </message>
+    <message>
+      <source>工具输入或当前工具已变化，请重新操作。</source>
+      <translation>The tool inputs or current tool changed. Please try again.</translation>
+    </message>
+    <message>
+      <source>工具输入或方案文件已变化，请重新打开。</source>
+      <translation>The tool inputs or workspace file changed. Please open it again.</translation>
+    </message>
+    <message>
+      <source>恢复工具方案</source>
+      <translation>Restore tool workspace</translation>
+    </message>
+    <message>
+      <source>打开工具方案</source>
+      <translation>Open tool workspace</translation>
+    </message>
+    <message>
+      <source>打开工具方案 JSON，恢复全部工具输入与方向</source>
+      <translation>Open a tool workspace JSON and restore all tool inputs and directions</translation>
+    </message>
+    <message>
+      <source>折叠导航侧边栏</source>
+      <translation>Collapse the navigation sidebar</translation>
+    </message>
+    <message>
+      <source>按中文、英文名称或工具编号搜索；Enter 打开首个匹配项。</source>
+      <translation>Search by Chinese or English names or tool identifiers; press Enter to open the first match.</translation>
+    </message>
+    <message>
+      <source>搜索导航与工具</source>
+      <translation>Search navigation and tools</translation>
+    </message>
+    <message>
+      <source>搜索工具…</source>
+      <translation>Search tools…</translation>
+    </message>
+    <message>
+      <source>方案名称（可选）</source>
+      <translation>Workspace name (optional)</translation>
+    </message>
+    <message>
+      <source>最多 80 个字符；填写名称或保存后，退出时会提醒未保存的工具输入。</source>
+      <translation>Up to 80 characters. Naming or saving enables reminders for unsaved tool inputs when closing.</translation>
+    </message>
+    <message>
+      <source>未保存的工具方案</source>
+      <translation>Unsaved tool workspace</translation>
+    </message>
+    <message>
+      <source>没有匹配的页面或工具。</source>
+      <translation>No matching page or tool.</translation>
+    </message>
+    <message>
+      <source>独立于计算方案与规划项目；恢复后需重新执行工具。</source>
+      <translation>Separate from calculation plans and planning projects. Run the tools again after restoring.</translation>
+    </message>
+    <message>
+      <source>磁盘上的工具方案已变化，请重新打开或另存。</source>
+      <translation>The tool workspace on disk changed. Reopen it or save to another file.</translation>
+    </message>
+    <message>
+      <source>覆盖工具方案</source>
+      <translation>Overwrite tool workspace</translation>
+    </message>
+    <message>
+      <source>规划与 ULA</source>
+      <translation>Planning and ULA</translation>
+    </message>
+    <message>
+      <source>这不是有效的 IPv6 工具方案文件。</source>
+      <translation>This is not a valid IPv6 tool workspace file.</translation>
+    </message>
+    <message>
+      <source>页面与工具导航</source>
+      <translation>Page and tool navigation</translation>
+    </message>
+    <message>
+      <source>打开工具方案 JSON，恢复全部工具输入与方向（Ctrl+O）</source>
+      <translation>Open a tool workspace JSON and restore all inputs and directions (Ctrl+O)</translation>
+    </message>
+    <message>
+      <source>保存工具方案 JSON，不保存派生结果（Ctrl+S）</source>
+      <translation>Save the tool workspace JSON without derived results (Ctrl+S)</translation>
+    </message>
+    <message>
+      <source>将工具方案另存为新的 JSON 文件（Ctrl+Shift+S）</source>
+      <translation>Save the tool workspace as a new JSON file (Ctrl+Shift+S)</translation>
+    </message>
   </context>
   <context>
     <name>Export</name>

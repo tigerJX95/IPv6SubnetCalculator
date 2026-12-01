@@ -42,10 +42,16 @@ class PlanController:
             field.textChanged.connect(self._status)
         page.plan_notes_input.textChanged.connect(self._status)
         self.shortcuts = []
-        for sequence, callback in (('Ctrl+S', self.save), ('Ctrl+Shift+S', lambda: self.save(save_as=True)), ('Ctrl+O', self.open)):
+        for sequence, callback in (('Ctrl+S', lambda:self.route_shortcut('save')), ('Ctrl+Shift+S', lambda:self.route_shortcut('save_as')), ('Ctrl+O', lambda:self.route_shortcut('open'))):
             shortcut = QShortcut(QKeySequence(sequence), window)
             shortcut.activated.connect(callback)
             self.shortcuts.append(shortcut)
+
+    def route_shortcut(self, action):
+        target = (self.window.tool_workspace_controller
+                  if self.window.tabs.currentWidget() is self.window.address_tools_page else self)
+        if action == 'open':return target.open()
+        return target.save(save_as=action == 'save_as')
 
     def document(self):
         page = self.window.calculation_page

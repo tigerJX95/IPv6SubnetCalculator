@@ -1,5 +1,42 @@
 # User Guide
 
+## Sidebar navigation and tool search
+
+The main window uses left navigation and a right content area, replacing the former top-level page tabs. Language, theme and About controls remain at the top.
+
+| Setting or action | Description and example |
+| --- | --- |
+| Calculation / Results | Use the left entries to switch pages. Successful calculations still open Results. Pagination, selection, location and calculation plans are retained. |
+| Tool categories | Expand Address Tools and choose a tool under Address conversion, NAT64, DNS, or Planning and ULA. Only the selected tool is shown; switching preserves other tool inputs and results. |
+| Subnet list and planning | Open the existing list/planning workspace for validation, relations, free space, aggregation and allocation suggestions. |
+| Search tools | Enter part of a Chinese or English name, or a tool identifier. For example, `batch NAT64` finds Batch NAT64 conversion. Enter opens the first match. No matches leave current work intact; clearing search restores navigation. |
+| Collapse / expand button | The panel-arrow button to the right of the Navigation heading switches between full navigation and an icon rail. Selection uses a contrasting full-row background. The rail's Address Tools button uses bidirectional conversion arrows and opens the complete tool menu; hover for entry names. Manual choices are saved as preferences. |
+| Narrow windows | Navigation automatically collapses below a window width of 1,180 pixels to make room for content. It can still be expanded manually. Scroll the right area when a tool is taller than the available space. |
+
+**Example:** Search for `ULA` or `subnet lookup`, open the ULA tool and locate a Subnet ID. Switch to NAT64 and return: the prefix, ID and generated result remain. Switching language updates labels without rebuilding tools.
+
+![Sidebar navigation and a single tool](../screenshots/navigation_en_US_light.png)
+
+## Saving and restoring tool workspaces
+
+Each tool workspace stores raw inputs for all 12 address tools, the direction of both NAT64 tools, a workspace name and the current tool. Inputs can be saved as unfinished or invalid drafts within their length limits. Derived results, copy states, themes and sidebar preferences are not stored. Tool workspaces, calculation plans and planning projects are separate JSON formats, opened through their corresponding controls.
+
+| Setting or action | Description and example |
+| --- | --- |
+| Tool workspace name | Optional name above the tool content, up to 80 characters; some emoji and other supplementary characters use two positions. User names remain unchanged when switching language. |
+| Open icon / Ctrl+O | On Address Tools, select a tool workspace JSON. The file is validated before handling unsaved changes and confirming replacement. Canceling or invalid files preserve current work. |
+| Save icon / Ctrl+S | Choose a path on first save, defaulting to `IPv6Tools.json`; subsequent saves update that file. The extension must be .json. Existing files require overwrite confirmation, and external changes prevent direct overwrite. |
+| Save as icon / Ctrl+Shift+S | Save the current inputs to another JSON, for example to maintain separate lab or site workspaces. |
+| Workspace file status | Shows the current filename and an unsaved-changes marker. Naming, opening or saving enables reminders. Navigating between tools alone does not mark inputs as changed. |
+| Restored results | All derived tool results and their old copy/report actions are cleared; run the tools again. A generated ULA prefix is restored as its literal saved text, without random regeneration. |
+| Input and file limits | JSON is limited to 512 KiB. Single-line inputs retain tool-specific limits; each multiline input allows 16 KiB and 256 lines. Duplicate JSON keys, unsupported tools/fields/versions and invalid Unicode are rejected without silently truncating inputs. |
+
+**Example:** Enter a prefix and address list in Batch NAT64, name the workspace “Lab NAT64” and save. Generate a prefix in ULA and save the same workspace again. Reopening restores both tools' inputs, including that exact ULA prefix. Run each tool to produce its results.
+
+On Address Tools, Ctrl+S, Ctrl+O and Ctrl+Shift+S operate tool workspaces; other main pages retain calculation-plan shortcuts. Existing calculation plans, planning projects and Ctrl+Enter list validation remain compatible. Changed named/saved workspaces offer Save, Discard or Cancel when closing or opening another tool workspace. Cancel preserves work. Editing an input and changing it back during a file dialog also cancels saving the earlier snapshot.
+
+![A saved tool workspace](../screenshots/tool_workspace_en_US_light.png)
+
 This guide explains current operations. Version changes are listed separately on the Release Notes tab.
 
 ## View IANA registry details
@@ -10,7 +47,7 @@ In Subnet Calculation, enter `2001:1::3/128` to see its designation as a DNS-SD 
 
 - Open/save-as icons at the top of Subnet List remain accessible on the Allocation Suggestions tab.
 - Separate JSON preserves the original list (comments and blank lines included), parent network, allocation prefix, requested count and result tab. Unfinished drafts are supported.
-- Files are validated before replacement confirmation. Restoring clears derived results; run checks or planning again. This format is separate from calculation plans; Ctrl+S/Ctrl+O still operate calculation plans.
+- Files are validated before replacement confirmation. Restoring clears derived results; run checks or planning again. This format is separate from calculation plans. On Address Tools, Ctrl+S/Ctrl+O operate tool workspaces; other main pages retain calculation-plan shortcuts.
 - Reuses save conflict protection and rejects stale actions when inputs or tasks change during dialogs. Changes to saved projects are marked as unsaved.
 - Projects require manual saving. Before closing or opening another project, save, discard or cancel unsaved planning changes. Cancelled or failed saves preserve current work. Tab navigation alone does not trigger a reminder.
 
@@ -35,7 +72,7 @@ Export all subnets or an index range to TXT or Excel (XLSX). A worksheet support
 
 ## Calculation plans and drag-and-drop
 
-Save the last successful calculation, name, notes, page size, current page, range, page selection and active calculation/tool tab as JSON. Use Ctrl+S, Ctrl+Shift+S for Save As or Ctrl+O to open. Recalculate edited parameters before saving.
+Save the last successful calculation, name, notes, page size, current page, range, page selection and active main page as JSON. Use Ctrl+S, Ctrl+Shift+S for Save As or Ctrl+O to open. Recalculate edited parameters before saving.
 
 Drop one local .json plan anywhere in the main window, including inputs and tables. Validation precedes any replacement. Save, Discard or Cancel protects unsaved work; otherwise confirm replacement. The file is checked again after confirmation. Invalid files and cancellation preserve current work. Source files are not modified by importing, and no extra calculation or export action is triggered beyond restoring the saved calculation/view.
 
@@ -239,7 +276,7 @@ Occupied/free address-count columns are explicitly text cells. **Opening XLSX di
 
 For example, check `::/0` against an empty baseline and export All candidates. The free-count cell retains `340282366920938463463374607431768211456`. The earlier partly occupied example exports only original candidates 1 and 3, including both duplicates. As with CSV/TXT, cancellation, filter changes (including away and back), candidate edits or closing stop pending old output. Overwrite confirmation applies, and changes by another program preserve that program's content.
 
-Scroll down in Address Tools to find IPv6 and Reverse DNS Conversion and IPv6 Address Offset. Tools work independently and do not modify calculation plans, lists, network settings or DNS records. Press Enter in any input or click its calculation icon.
+Choose IPv6 and Reverse DNS Conversion under Address Tools → DNS, or IPv6 Address Offset under Address conversion in the sidebar. Tools work independently and do not modify calculation plans, lists, network settings or DNS records. Press Enter in any input or click its calculation icon.
 
 ## IPv6 and Reverse DNS Conversion
 
@@ -377,7 +414,7 @@ The rows are alternatives, not simultaneous allocations. Existing occupied space
 
 ## Offline Pref64 identification
 
-Open the bottom of Address Tools → Offline Pref64 identification. This analyzes collected AAAA samples offline; it does not run DNS commands or change network settings.
+Choose Address Tools → NAT64 → Offline Pref64 identification in the sidebar. This analyzes collected AAAA samples offline; it does not run DNS commands or change network settings.
 
 - **AAAA addresses**: paste one IPv6 AAAA address collected for `ipv4only.arpa` per line, without names, TTLs, command output or CIDR. Blank lines and # comments are allowed. Limits: 128 addresses, 256 physical lines and 16 KiB. An invalid line stops processing and reports its original physical line number.
 - **Calculate icon**: inspect the RFC 6052 /32, /40, /48, /56, /64 and /96 layouts for the RFC 7050 values `192.0.0.170` and `192.0.0.171`. Preserve all interpretable candidates in response order rather than selecting the first. If one marker is ambiguous, cross-check with the other; unresolved samples are excluded.
@@ -390,7 +427,7 @@ This tool reuses format rules from [RFC 7050](https://www.rfc-editor.org/rfc/rfc
 
 ## Batch NAT64 conversion
 
-Use this tool at the bottom of Address Tools. Its state is independent of single-address conversion, Pref64 identification and subnet calculations.
+Choose Batch NAT64 conversion under Address Tools → NAT64 in the sidebar. Its state is independent of single-address conversion, Pref64 identification and subnet calculations.
 
 | Setting or action | Description and example |
 | --- | --- |

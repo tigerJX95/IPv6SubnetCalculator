@@ -1,16 +1,18 @@
 # 开发说明 / Development Notes
 
-## V1.39 NAT64 批量换算与 ULA 子网定位 · 2026-11-28
+## V1.40 侧边导航与工具方案 · 2026-12-01
 
-- 新增 NAT64 批量双向换算：支持六种 RFC 6052 前缀长度，保留输入顺序、重复地址及原始行号；任一地址无效时取消整批输出，可复制纯地址清单或保存完整 TXT 报告。
-- 新增 ULA 前缀与子网定位：使用系统随机源生成 fd00::/8 内的 /48 前缀，或输入已有前缀，以 0000～ffff 的十六进制 Subnet ID 精确定位 /64 子网及地址范围。
-- 修正 NAT64 对组播 IPv4 的目标地址提示；补充两项工具的双语帮助、实际界面截图与输入变更后的输出保护。
+- 重构主窗口为可折叠的左侧导航与右侧内容区，地址工具按换算、NAT64、DNS、规划与 ULA 分组，支持中英文名称搜索；每次显示一个工具，切换保留输入与结果，小窗口自动收起导航。采用带方向箭头的面板开关，统一折叠栏的计算器、结果表格、地址双向换算和清单图标，并优化另存为与随机 ULA 图标。修复子项缩进区的独立方块，选中项以连续整行的反差底色显示。
+- 新增独立工具方案：命名并保存全部 12 项工具的输入、换算方向及当前工具，支持打开、保存和另存 JSON。恢复后清除派生结果，保留已生成的具体 ULA 前缀；支持未保存提醒、覆盖确认和保存冲突保护。
+- 地址工具页的 Ctrl+S／Ctrl+O／Ctrl+Shift+S 操作工具方案，其他页面沿用计算方案；旧计算方案和规划项目格式保持兼容，更新双语帮助及对应界面截图。
+- 优化关于页法律责任说明，按当前界面语言展示正文与参考链接，移除中文版重复的英文段落。
 
-## V1.39 Batch NAT64 conversion and ULA subnet lookup · 2026-11-28
+## V1.40 Sidebar navigation and tool workspaces · 2026-12-01
 
-- Convert batches in either NAT64 direction using all six RFC 6052 prefix lengths. Preserve input order, duplicates and original line numbers; any invalid address cancels the entire output. Copy address-only lists or save full TXT reports.
-- Generate a ULA /48 within fd00::/8 using the system random source, or enter an existing prefix. Locate an exact /64 subnet and its address range using a hexadecimal Subnet ID from 0000 to ffff.
-- Correct multicast IPv4 destination guidance in NAT64 reports. Add bilingual help, actual interface screenshots and protection against exporting results after inputs change.
+- Reorganize the main window into a collapsible left navigation sidebar and a right content area. Group tools into conversion, NAT64, DNS, planning and ULA, with Chinese/English name search. Show one tool at a time, preserve inputs and results when switching, and collapse navigation at narrow widths. Use a directional panel toggle and recognizable calculator, results table, bidirectional conversion and checklist icons, plus clearer Save As and random ULA icons. Use a continuous, contrasting full-row selection, fixing the separate block in nested items.
+- Add independent tool workspaces: name and save inputs, conversion directions and the current tool for all 12 tools. Open, save or save as JSON. Restoring clears derived results while preserving a generated ULA prefix, with unsaved-change reminders, overwrite confirmation and save conflict protection.
+- Ctrl+S, Ctrl+O and Ctrl+Shift+S operate tool workspaces on Address Tools and calculation plans elsewhere. Existing calculation plans and planning projects remain compatible. Refresh bilingual help and matching interface screenshots.
+- Refine the About legal notice so its body and reference labels follow the interface language, removing the duplicate English section from the Chinese document.
 
 
 [历史更新](HISTORY.md) · [Update History](HISTORY_EN.md) · [开发历史 / Development history](DEVELOPMENT_HISTORY.md)
@@ -26,13 +28,13 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Windows 下运行 `build.cmd`，会安装固定版本的界面依赖和 PyInstaller，生成 `dist/IPv6SubnetCalculator_V1.39.exe`。构建需要联网下载依赖；生成后的程序离线运行，不要求目标电脑安装 Python。EXE 的架构取决于所用 Python 的架构，建议使用 Windows x64 Python。
+Windows 下运行 `build.cmd`，会安装固定版本的界面依赖和 PyInstaller，生成 `dist/IPv6SubnetCalculator_V1.40.exe`。构建需要联网下载依赖；生成后的程序离线运行，不要求目标电脑安装 Python。EXE 的架构取决于所用 Python 的架构，建议使用 Windows x64 Python。
 
-On Windows, `build.cmd` installs the pinned interface dependencies and PyInstaller, then creates `dist/IPv6SubnetCalculator_V1.39.exe`. Building requires internet access to download dependencies. The resulting application works offline without Python on the target computer. Its architecture follows the Python interpreter used; Windows x64 Python is recommended.
+On Windows, `build.cmd` installs the pinned interface dependencies and PyInstaller, then creates `dist/IPv6SubnetCalculator_V1.40.exe`. Building requires internet access to download dependencies. The resulting application works offline without Python on the target computer. Its architecture follows the Python interpreter used; Windows x64 Python is recommended.
 
-可选运行 `python tools/package_release.py` 生成 `dist/IPv6SubnetCalculator_V1.39_Windows.zip`，包含 EXE、项目 `LICENSE`／`NOTICE` 及第三方许可文件。Windows 用户默认直接下载 EXE；ZIP 仅为可选归档，源码包单独提供。发布前运行 `verify.cmd` 检查本次 EXE。
+可选运行 `python tools/package_release.py` 生成 `dist/IPv6SubnetCalculator_V1.40_Windows.zip`，包含 EXE、项目 `LICENSE`／`NOTICE` 及第三方许可文件。Windows 用户默认直接下载 EXE；ZIP 仅为可选归档，源码包单独提供。发布前运行 `verify.cmd` 检查本次 EXE。
 
-Optionally run `python tools/package_release.py` to create `dist/IPv6SubnetCalculator_V1.39_Windows.zip`, containing the EXE, project LICENSE/NOTICE, and third-party license files. Publish the EXE as the default Windows download; the ZIP is optional and source is provided separately. Run `verify.cmd` before publishing to check the executable from this build.
+Optionally run `python tools/package_release.py` to create `dist/IPv6SubnetCalculator_V1.40_Windows.zip`, containing the EXE, project LICENSE/NOTICE, and third-party license files. Publish the EXE as the default Windows download; the ZIP is optional and source is provided separately. Run `verify.cmd` before publishing to check the executable from this build.
 
 ## 模块职责 / Module Responsibilities
 
@@ -101,9 +103,9 @@ Widget colors come from one stylesheet, without mixing in global `setPalette`. C
 
 Project-authored content uses `GPL-3.0-or-later`. The root `LICENSE` contains the unmodified GPLv3 text; `NOTICE` identifies the versions, scope, and lack of warranty. Third-party license files are retained separately.
 
-`build.cmd` 会将项目与第三方许可嵌入程序，并在 `dist/IPv6SubnetCalculator_V1.39_Licenses/` 输出可直接阅读的副本。该目录可作为独立许可附件保留；EXE 已嵌入许可文件。发布时提供与 EXE 对应版本的完整源码及构建材料（包括 `build.cmd`、`requirements.txt`、资源和开发说明）。源码可放在同一 Release 的源码附件中；确保该 Release 对应正确的提交和标签，不要仅链接到持续变化的主分支。
+`build.cmd` 会将项目与第三方许可嵌入程序，并在 `dist/IPv6SubnetCalculator_V1.40_Licenses/` 输出可直接阅读的副本。该目录可作为独立许可附件保留；EXE 已嵌入许可文件。发布时提供与 EXE 对应版本的完整源码及构建材料（包括 `build.cmd`、`requirements.txt`、资源和开发说明）。源码可放在同一 Release 的源码附件中；确保该 Release 对应正确的提交和标签，不要仅链接到持续变化的主分支。
 
-`build.cmd` embeds project and third-party license files in the application and also writes readable copies to `dist/IPv6SubnetCalculator_V1.39_Licenses/`. Retain that folder as an optional standalone license attachment; licenses are also embedded in the EXE. Provide the complete matching application source and build materials, including `build.cmd`, `requirements.txt`, assets, and these instructions. A source archive can accompany the same Release; use the matching commit and tag rather than linking only to a changing main branch.
+`build.cmd` embeds project and third-party license files in the application and also writes readable copies to `dist/IPv6SubnetCalculator_V1.40_Licenses/`. Retain that folder as an optional standalone license attachment; licenses are also embedded in the EXE. Provide the complete matching application source and build materials, including `build.cmd`, `requirements.txt`, assets, and these instructions. A source archive can accompany the same Release; use the matching commit and tag rather than linking only to a changing main branch.
 
 程序包含的第三方组件仍须按各自许可履行源码、版权和再分发义务。完整源码的提供范围包括适用许可证要求的依赖源码；仅附上项目的 Python 文件或上游主页链接并不自动满足所有第三方二进制分发条件。组件版本及获取入口见 `THIRD_PARTY_NOTICES.md`，发布时应保留所用版本的依赖源码及构建信息。
 
@@ -124,7 +126,7 @@ python tools/verify.py --report-dir verification
 指定打包程序可运行： / To include a packaged application:
 
 ```console
-python tools/verify.py --exe dist/IPv6SubnetCalculator_V1.39.exe --report-dir verification
+python tools/verify.py --exe dist/IPv6SubnetCalculator_V1.40.exe --report-dir verification
 ```
 
 `summary.json` 保存环境、逐阶段结果及性能数据；`SUMMARY.md` 为简要结果，`tests.log` 保存回归日志；`source.json` 和 `executable.json` 分别记录源码与打包程序检查。源码检查通过时，未提供的 EXE 仍标记为 `not_run`。只有在 Windows 上执行且 EXE 检查通过后，`windows_automated_checks` 才标记为通过；人工验证始终独立登记，见 [Windows 验证](WINDOWS_ACCEPTANCE.md)。
@@ -360,7 +362,7 @@ Excel uses standard-library OOXML generation in `core/candidate_xlsx.py`, with n
 
 Source packaging must include the repository's `.github/ISSUE_TEMPLATE/config.yml` unchanged. It is not an EXE resource; it controls the blank Issue entry.
 
-## V1.39 工具实现 / Tool implementation
+## V1.40 工具实现 / Tool implementation
 
 `core/site_prefixes.py` 以整数边界计算五个站点方案，不枚举站点；`core/pref64_discovery.py` 有界读取 AAAA 样本，复用 NAT64 布局并处理重复标记歧义。`ui/site_discovery_panel.py` 负责双语展示、输入失效及报告保存；两项功能均不发起网络请求。
 
@@ -371,8 +373,23 @@ The site comparison uses integer boundaries for five alternatives without enumer
 Builds use `requirements-build.lock`; runtime and check tools use `requirements-runtime.lock` and `requirements-ci.lock`. After changing dependency inputs, regenerate all three with uv 0.13.9 and `python tools/update_dependency_locks.py`, then validate before committing.
 
 
-## V1.39 工具实现 / Tool implementation
+## V1.40 工具实现 / Tool implementation
 
 `core/nat64_batch.py` 有界解析地址，复用六种 NAT64 布局，整批成功后才构建结果；保留重复地址与物理行号。`core/ula.py` 使用 `secrets.token_bytes(5)` 生成 40 位 Global ID，以整数移位定位 16 位 Subnet ID，保持 /48 与 /64 边界。`ui/network_utility_panel.py` 统一处理独立结果、双语展示、右键复制及保存时的快照验证。
 
 Batch NAT64 conversion bounds input, reuses all six address layouts and constructs output only after all rows succeed, preserving duplicates and physical lines. ULA generation uses five bytes from the system random source; integer operations map 16-bit Subnet IDs within /48 boundaries. Both panels retain independent results, live localization, context copying and snapshot validation during saving. Tests: `tests/test_network_utilities.py`.
+
+
+## V1.40 导航与工具方案实现 / Navigation and tool workspaces
+
+`ui/navigation_sidebar.py` 使用稳定工具编号导航，中文／英文名称共同参与搜索；窄窗口自动收起，语言与主题切换保留控件和状态。`ui/address_tools_page.py` 只展示当前工具，保留其余工具实例。`ui/tool_catalog.py` 集中定义分组与标题。`ui/line_icons.py` 使用原创线条矢量图标，面板箭头跟随展开状态切换，适配主题、禁用状态和高 DPI。
+
+Navigation uses stable tool identifiers and searches Chinese/English labels together. Narrow windows collapse automatically. Language/theme changes preserve widgets and state; the tools page shows one section while retaining the other instances.
+
+`core/tool_workspace.py` 定义独立、版本化、仅含输入的方案格式。`services/tool_workspace_storage.py` 复用有界普通文件读取和原子冲突保护。`ui/tool_workspace_controller.py` 完整校验后恢复所有工具并清除派生结果；保存／打开对话框后检查输入修订号与文件指纹，阻止旧快照写入或恢复。原始 ULA 前缀按文本存储。单行长度以 UTF-16 单元核对，避免原生输入控件截断补充平面字符。
+
+The independent versioned workspace format stores inputs only. Bounded ordinary-file reads and atomic conflict protection are reused. Restoring validates all fields before modifying widgets and clears derived results. Input revisions and file fingerprints prevent stale dialog writes/restores; ULA prefixes remain literal text. Single-line limits use UTF-16 units to prevent native editor truncation of supplementary characters.
+
+快捷键按当前主页面选择工具方案或计算方案；旧方案格式不变。窗口退出后，在 Qt/Python 仍有效时销毁导航与接收信号的控件。新增测试：`tests/test_navigation_sidebar.py`、`tests/test_tool_workspace.py`。
+
+Shortcuts dispatch to tool workspaces or calculation plans by current main page without changing old file formats. On exit, navigation and signal receivers are destroyed while Qt and Python remain alive. Tests: `tests/test_navigation_sidebar.py`, `tests/test_tool_workspace.py`.
