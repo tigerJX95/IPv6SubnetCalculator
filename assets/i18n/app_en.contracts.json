@@ -1132,6 +1132,15 @@
     },
     {
       "context": "App",
+      "source": "ULA 供内部网络使用，全球不可达。RFC 10076 将普通 ULA 的默认地址选择优先级从 3 提至 30。已知本地前缀需由主机结合网络信息识别。",
+      "source_sha256": "4d36b6c6ca866abae9da09381c38b3fb9144b45aebf22a5ad958e1e6639dac6a",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "ULA 保留分配部分",
       "source_sha256": "f1b6565bc3a79628c4983adb2759e66a8ed357732721efec8859d722ce30c25f",
       "protected_tokens": [],
@@ -1575,15 +1584,6 @@
       "context": "App",
       "source": "主机位规范化：{0}",
       "source_sha256": "4503be88773d44a835f29ed3be63c08edd3145e16bab7b98384160fdd574153a",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
-      "source": "主要用于软件接口表示 IPv4 地址，并非独立的 IPv6 网络分配前缀。",
-      "source_sha256": "883295283feca479bff37e75639a716ed8e5044e2e0093c44e11308c5b836c2b",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -5118,17 +5118,8 @@
     },
     {
       "context": "App",
-      "source": "属于历史 IPv6 过渡机制；不建议作为新建 IPv6 网络的普通互联地址资源。",
-      "source_sha256": "facfc39ef2145c1235908249dde04adb43eed3de3a160c1d12e36f6ccf489939",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
-      "source": "属于唯一本地地址空间，但当前没有通用的本地自行分配机制；新建内部网络通常使用 fd00::/8。",
-      "source_sha256": "2323130ab0fcc61aa5d0cd525ac9f50492b7f986e52105e54a10f0b6e4fbdf87",
+      "source": "属于历史 IPv6 过渡机制，不建议用于新建网络的普通互联。RFC 10076 将默认地址选择优先级从 30 降至 5，与 Teredo 相同。",
+      "source_sha256": "e7b5329afe049ba807c0ba8dc857e62c3735cd80f3f6437cc9d70593b65592b7",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -6298,15 +6289,6 @@
       "context": "App",
       "source": "数学上最小父前缀",
       "source_sha256": "b5b746f78be91a28e8a4382d58d79a144894fea2d601df8301d9bad47922f206",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
-      "source": "整个 ULA 范围适用于内部网络用途；其中 fd00::/8 可按 RFC 4193 生成本地前缀，fc00::/8 尚无通用本地自行分配机制；不作为普通公网地址路由。",
-      "source_sha256": "ca813af7e64d0b226e03e557b6f0731d3380cae718a10e153b7a1d22df74aa26",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -7602,6 +7584,15 @@
     },
     {
       "context": "App",
+      "source": "此范围属于 ULA 保留分配部分。RFC 4193 的本地自行分配和 RFC 10076 的已知本地前缀自动识别均在 fd00::/8 内定义。",
+      "source_sha256": "3b770d79539ac7cf75103632c44d2699a74af519b48386b64fffaef58226f21c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "此项包含当前候选",
       "source_sha256": "7cce2b69bbf2c36c6ac149c5e93f7d31df1f9db7e1f898ea5a247538058ead31",
       "protected_tokens": [],
@@ -8251,6 +8242,15 @@
       "context": "App",
       "source": "用于发现端口控制协议（PCP）服务，不应用作普通地址池。",
       "source_sha256": "377bb2d93317749e23a35a316ca314a5183d00894ac5df0785cdc243d3bf80df",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 对应策略项的默认地址选择优先级从 35 降至 20。",
+      "source_sha256": "e3f39fcd7ded25767cbc9678cb4382a17fb4569e61b6013f60d07f2c6104c48d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10526,8 +10526,8 @@
     },
     {
       "context": "App",
-      "source": "适合内部 IPv6 网络及 VPN 站点互联，不作为普通公网地址直接路由；建议随机生成 ULA /48 前缀。",
-      "source_sha256": "c9e661a249881d713004469c893706afd668a4c2550a0936b47387c4ed4aaaae",
+      "source": "适合内部 IPv6 网络及 VPN 站点互联，全球不可达，建议随机生成 ULA /48 前缀。支持 RFC 10076 的主机可依据接口地址或路由器通告识别已知本地前缀，并优先选择源和目的地址均匹配的 ULA 地址对。",
+      "source_sha256": "cacc9916308c2f963489cb03f26931fa40e3486b3eae1988fee5e0b38210d98e",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

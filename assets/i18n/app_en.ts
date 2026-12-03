@@ -1817,8 +1817,8 @@ Saved to: {1}</translation>
       <translation>IPv4-mapped address</translation>
     </message>
     <message>
-      <source>主要用于软件接口表示 IPv4 地址，并非独立的 IPv6 网络分配前缀。</source>
-      <translation>Primarily represents IPv4 addresses in software interfaces; it is not a separate IPv6 allocation prefix.</translation>
+      <source>用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 对应策略项的默认地址选择优先级从 35 降至 20。</source>
+      <translation>Used by software interfaces to represent IPv4 addresses. RFC 10076 lowers the default address selection precedence for the IPv4 policy entry from 35 to 20.</translation>
     </message>
     <message>
       <source>IPv4/IPv6 转换地址</source>
@@ -1901,8 +1901,8 @@ Saved to: {1}</translation>
       <translation>6to4 tunnel address</translation>
     </message>
     <message>
-      <source>属于历史 IPv6 过渡机制；不建议作为新建 IPv6 网络的普通互联地址资源。</source>
-      <translation>A legacy IPv6 transition mechanism, not recommended as an interconnection resource in new networks.</translation>
+      <source>属于历史 IPv6 过渡机制，不建议用于新建网络的普通互联。RFC 10076 将默认地址选择优先级从 30 降至 5，与 Teredo 相同。</source>
+      <translation>A legacy IPv6 transition mechanism. Avoid using it for general connectivity in new networks. RFC 10076 lowers its default address selection precedence from 30 to 5, the same as Teredo.</translation>
     </message>
     <message>
       <source>SRv6 SID 地址</source>
@@ -1917,24 +1917,24 @@ Saved to: {1}</translation>
       <translation>Unique local address space (ULA)</translation>
     </message>
     <message>
-      <source>整个 ULA 范围适用于内部网络用途；其中 fd00::/8 可按 RFC 4193 生成本地前缀，fc00::/8 尚无通用本地自行分配机制；不作为普通公网地址路由。</source>
-      <translation>ULA is for internal networks. Generate local fd00::/8 prefixes under RFC 4193; fc00::/8 has no general local self-allocation mechanism. It is not normally routed on the public Internet.</translation>
+      <source>ULA 供内部网络使用，全球不可达。RFC 10076 将普通 ULA 的默认地址选择优先级从 3 提至 30。已知本地前缀需由主机结合网络信息识别。</source>
+      <translation>ULA is intended for internal networks and is globally unreachable. RFC 10076 raises the default address selection precedence for general ULA from 3 to 30. Hosts use network information to identify known-local prefixes.</translation>
     </message>
     <message>
       <source>ULA 保留分配部分</source>
       <translation>Reserved ULA allocation portion</translation>
     </message>
     <message>
-      <source>属于唯一本地地址空间，但当前没有通用的本地自行分配机制；新建内部网络通常使用 fd00::/8。</source>
-      <translation>Part of ULA without a general local self-allocation mechanism. New internal networks normally use fd00::/8.</translation>
+      <source>此范围属于 ULA 保留分配部分。RFC 4193 的本地自行分配和 RFC 10076 的已知本地前缀自动识别均在 fd00::/8 内定义。</source>
+      <translation>This is the reserved half of ULA space. RFC 4193 local assignment and RFC 10076 automatic identification of known-local prefixes are both defined within fd00::/8.</translation>
     </message>
     <message>
       <source>唯一本地地址（ULA）</source>
       <translation>Unique local address (ULA)</translation>
     </message>
     <message>
-      <source>适合内部 IPv6 网络及 VPN 站点互联，不作为普通公网地址直接路由；建议随机生成 ULA /48 前缀。</source>
-      <translation>Suitable for internal IPv6 networks and VPN interconnection, not ordinary public routing. Randomly generate a ULA /48 prefix.</translation>
+      <source>适合内部 IPv6 网络及 VPN 站点互联，全球不可达，建议随机生成 ULA /48 前缀。支持 RFC 10076 的主机可依据接口地址或路由器通告识别已知本地前缀，并优先选择源和目的地址均匹配的 ULA 地址对。</source>
+      <translation>Suitable for internal IPv6 networks and VPN site links, with no global reachability. Generate ULA /48 prefixes randomly. Hosts supporting RFC 10076 can identify known-local prefixes from interface addresses or router advertisements and prefer ULA pairs whose source and destination both match known-local prefixes.</translation>
     </message>
     <message>
       <source>信息</source>

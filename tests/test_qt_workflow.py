@@ -893,6 +893,20 @@ class QtWorkflowTests(unittest.TestCase):
         finally:
             self.application.language_manager.apply('zh_CN', persist=False)
 
+    def test_ipv4_mapped_address_selection_guidance_switches_language_and_copies(self):
+        page = self.window.calculation_page
+        page.set_result(calculate('::ffff:192.0.2.1/128', '128', preview_limit=0))
+        try:
+            for language, precedence in (('zh_CN', '从 35 降至 20'), ('en_US', 'from 35 to 20')):
+                with self.subTest(language=language):
+                    self.application.language_manager.apply(language, persist=False)
+                    self.assertIn(precedence, page.usage_guidance.text())
+                    self.assertIn('RFC 10076', page.usage_reference.text())
+                    page.copy_summary_button.click()
+                    self.assertIn(precedence, QApplication.clipboard().text())
+        finally:
+            self.application.language_manager.apply('zh_CN', persist=False)
+
     def test_relation_detail_range_filter_and_exact_copy(self):
         cidrs = tuple(map(IPv6Network, ('::/126', '::6/127', '::8/125')))
         dialog = RelationCidrDialog('CIDR', cidrs, self.window.clipboard, self.window)
