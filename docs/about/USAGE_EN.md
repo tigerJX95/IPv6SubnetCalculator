@@ -43,6 +43,26 @@ This guide explains current operations. Version changes are listed separately on
 
 In Subnet Calculation, enter `2001:1::3/128` to see its designation as a DNS-SD Service Registration Protocol anycast address. The usage section and copied summary include the matched IANA prefix, registry date and attributes. Mixed ranges show general guidance; Not applicable and Not recorded correspond to N/A and blank entries, respectively. Neither means No. Registry attributes do not describe live connectivity. [IANA](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml)
 
+## ULA, IPv4 and 6to4 address selection
+
+RFC 10076 updates the RFC 6724 default host address selection policy. Precedence helps rank eligible address pairs. Actual selection depends on host support, configuration, and available source and destination addresses. IANA lists ULA as forwardable and globally unreachable. [RFC 6724 §2.1](https://www.rfc-editor.org/rfc/rfc6724.html#section-2.1) · [RFC 10076 §3.1](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.1) · [RFC 10076 §8](https://www.rfc-editor.org/rfc/rfc10076.html#section-8) · [IANA](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml)
+
+| Policy entry | RFC 6724 precedence | RFC 10076 precedence | Label |
+| --- | ---: | ---: | ---: |
+| Known-local ULA | — | 45 | 14 |
+| `::/0` entry typically used for global unicast addresses | 40 | 40 | 1 |
+| General ULA `fc00::/7` | 3 | 30 | 13 |
+| IPv4 policy entry `::ffff:0:0/96` | 35 | 20 | 4 |
+| 6to4 `2002::/16` | 30 | 5 | 2 |
+
+Hosts identify known-local prefixes within `fd00::/8` using interface addresses or router advertisements. RIO information takes precedence over conflicting information such as PIOs. RIOs of `/40` or longer can be added; shorter RIOs must not insert known-local entries. Eligible PIOs or interface addresses not already covered are added as `/48` prefixes, regardless of PIO flags. RIOs and PIOs in advertisements with the SNAC Router flag, and interface addresses generated from PIOs seen only in those advertisements, are excluded from this identification. When advertisements become invalid or interface addresses are removed, hosts must remove the entries if there is no covering RIO or PIO. Identification of known-local prefixes in `fc00::/8` remains undefined. The calculator identifies the ULA type from the input; determining known-local status requires host network information. [RFC 10076 §3.3](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.3)
+
+For example, an eligible `fd12:3456:7800::/40` RIO can identify a known-local prefix, whereas a `fd12:3456:7800::/39` RIO cannot. This `/40` allowance concerns host policy learning; it does not change RFC 4193's usual randomly generated `/48` ULA allocation scheme. Entering `fd12:3456:789a::1` alone cannot establish whether it is known-local to the current host.
+
+RFC 10076 also removes the optional implementation exception for Rule 5.5: hosts must remember the prefixes advertised by next-hop routers and prefer source addresses from a prefix advertised by the selected next hop, reducing source and uplink mismatches in multi-exit networks. The calculator displays address guidance and policy explanations; it does not simulate the operating system's complete source/destination selection or modify local network settings. [RFC 10076 §3.2](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.2)
+
+If both source and destination match known-local prefixes recognized by the initiating host, an eligible ULA pair can take precedence over a global unicast or IPv4 pair. If the IPv6 candidate pairs a ULA source with a global unicast destination, their labels differ. An IPv4 pair with matching labels takes precedence. [RFC 10076 §5](https://www.rfc-editor.org/rfc/rfc10076.html#section-5)
+
 ## Planning project save and restore
 
 - Open/save-as icons at the top of Subnet List remain accessible on the Allocation Suggestions tab.
