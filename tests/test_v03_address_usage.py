@@ -35,12 +35,34 @@ class UsageTests(unittest.TestCase):
         self.check('3fff::/20', '文档', '警告')
     def test_6to4(self):
         self.check('2002::/32', '6to4', '注意')
+        usage = describe_network(IPv6Network('2002::1/128'))
+        self.assertIn('RFC 10076', usage.reference)
+        self.assertIn('从 30 降至 5', usage.guidance)
+        self.assertEqual(usage.registry.attributes, '111?0')
+    def test_ipv4_mapped_address_selection(self):
+        for cidr in ('::ffff:192.0.2.1/128', '::ffff:c000:201/128'):
+            with self.subTest(cidr=cidr):
+                self.check(cidr, 'IPv4 映射', '警告')
+                usage = describe_network(IPv6Network(cidr))
+                self.assertIn('RFC 10076', usage.reference)
+                self.assertIn('从 35 降至 20', usage.guidance)
+                self.assertEqual((usage.registry.prefix, usage.registry.attributes), ('::ffff:0:0/96', '00001'))
     def test_teredo_more_specific_than_ietf(self):
         self.check('2001::/48', 'Teredo', '注意')
     def test_ula(self):
         self.check('fd12:3456:789a::/48', 'ULA', '信息')
         self.check('fc00::/8', '保留', '注意')
         self.check('fc00::/7', 'ULA', '注意')
+        for cidr, guidance in (
+                ('fd12:3456:789a::1/128', '依据接口地址或路由器通告识别'),
+                ('fc12::1/128', '自动识别均在 fd00::/8 内定义'),
+                ('fc00::/7', '从 3 提至 30')):
+            with self.subTest(cidr=cidr):
+                usage = describe_network(IPv6Network(cidr))
+                self.assertIn('RFC 10076', usage.reference)
+                self.assertIn(guidance, usage.guidance)
+                self.assertNotIn('已知本地', usage.name)
+                self.assertEqual((usage.registry.prefix, usage.registry.attributes), ('fc00::/7', '11100'))
     def test_local(self):
         self.check('fe80::/64', '链路本地', '注意')
     def test_loopback(self):
