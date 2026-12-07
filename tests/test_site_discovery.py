@@ -103,6 +103,16 @@ class Pref64DiscoveryTests(unittest.TestCase):
         result = discover_pref64('2001:db8::1\n64:ff9b::192.0.2.1')
         self.assertEqual((result.unmatched,len(result.candidates)),(2,0))
 
+    def test_invalid_96_reserved_octet_does_not_become_pref64_candidate(self):
+        samples = ('2001:db8:1234:5678:100:0:c000:aa\n'
+                   '64:ff9b::c000:aa\n'
+                   '2001:db8:1234:5678:100:0:c000:ab\n'
+                   '64:ff9b::c000:ab')
+        result = discover_pref64(samples)
+        self.assertEqual(result.prefix_text(), '64:ff9b::/96')
+        self.assertEqual(result.candidates[0].lines, (2, 4))
+        self.assertEqual((result.samples, result.unmatched, result.ambiguous), (4, 2, 0))
+
     def test_invalid_or_excessive_paste_is_rejected_as_a_whole(self):
         for text in ('', '# comment', '64:ff9b::c000:aa\nwrong', 'fe80::%eth0',
                      '64:ff9b::/96', '192.0.0.170', '\ud800', 'a'*16385,
