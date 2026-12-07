@@ -4307,6 +4307,10 @@ Click a link to open your default browser; a network connection is used only whe
       <translation>The reserved octet at bits 64 to 71 of a NAT64 address must be zero.</translation>
     </message>
     <message>
+      <source>NAT64 /96 前缀的第 64～71 位保留字节须为零。</source>
+      <translation>The reserved octet at bits 64 to 71 of a NAT64 /96 prefix must be zero.</translation>
+    </message>
+    <message>
       <source>请输入有效的 IPv4 地址。</source>
       <translation>Enter a valid IPv4 address.</translation>
     </message>
