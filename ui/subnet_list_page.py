@@ -289,6 +289,16 @@ class SubnetListPage(QWidget):
         self._busy(True)
         self.feedback.emit(tx('正在后台计算空闲空间…') if task=='free' else tx('正在后台整理 CIDR…'),'info')
 
+    def start_allocation(self, text, free):
+        self._task = 'allocation'
+        try:
+            self.service.start(text, 'allocation', free=free)
+        except Exception as exc:
+            self.planning.completed('allocation', ('error', describe_error(exc)))
+            return
+        self.planning.status('allocation').setText(tx('正在后台规划，可点击停止图标取消…'))
+        self._busy(True)
+
     def cancel(self):
         self.service.cancel()
         self.cancel_button.setEnabled(False)

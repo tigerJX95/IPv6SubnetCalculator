@@ -1,5 +1,20 @@
 # Update History
 
+[Back to home](../README_EN.md)
+
+## V1.43 Multi-size subnet allocation
+
+- Request several prefix lengths in one parent network from Subnet List → Allocation. Larger blocks are placed first, and the preview groups results by request line and shows remaining capacity.
+- Identify the request line and cause when capacity is insufficient. Complete previews support CIDR copying, TXT reports and confirmed appends.
+- Show the three latest versions in About with specific changes for each. The summaries are readable offline.
+- Select View full update history to open the project's English history in the default browser.
+- Complete the bilingual About documentation and correct tool paths, screenshot links and third-party runtime versions.
+
+## V1.42 NAT64 prefix validation · 2026-12-11
+
+- Fix single-address and batch NAT64 conversion in both directions to reject /96 prefixes with a nonzero reserved octet at bits 64–71 and show a prefix error.
+- Exclude invalid /96 candidates during offline Pref64 discovery. Valid samples in mixed input retain their original line numbers.
+
 ## V1.41 Address selection guidance · 2026-12-03
 
 - Explain the RFC 10076 host address selection policy for ULA, known-local prefixes, IPv4-mapped addresses and 6to4 in deployment guidance and copied calculation summaries.
@@ -42,10 +57,6 @@
 
 - Recognize eight additional IANA prefixes, including DNS-SD, PCP, TURN, AMT and AS112. Use the most specific entry for a single use and flag mixed ranges such as `2001::/23` that contain more-specific entries.
 - The calculation page and copied summary show the matching IANA prefix, registry date, and the source, destination, forwarding, global reachability and protocol reservation attributes. These attributes do not indicate actual network connectivity.
-
-[Back to home](../README_EN.md)
-
-Changes preceding the current version; see the home page for the latest release.
 
 ## V1.34 Filter two-network CIDRs by address range and copy matches · 2026-11-19
 

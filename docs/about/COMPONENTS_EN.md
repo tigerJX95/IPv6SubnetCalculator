@@ -2,13 +2,13 @@
 
 These components provide the interface and packaged runtime. Copyright and licenses belong to their respective upstream projects. Project-authored code and assets are covered by the project license and notice. This overview does not change third-party licenses.
 
-| Component | Version | Upstream license information |
+| Component | Version shipped with the release | Upstream license information |
 |---|---|---|
-| PyQt6 | 6.12.0 | GNU GPL v3 or Riverbank commercial license; [upstream](https://www.riverbankcomputing.com/software/pyqt/intro) |
-| Qt 6 runtime (PyQt6-Qt6) | 6.12.0 | LGPL v3 notice supplied by the installed wheel; individual modules and third-party components retain their notices; [upstream](https://www.qt.io/licensing/) |
+| PyQt6 | 6.12.1 | GNU GPL v3 or Riverbank commercial license; [upstream](https://www.riverbankcomputing.com/software/pyqt/intro) |
+| Qt 6 runtime (PyQt6-Qt6) | 6.12.1 | LGPL v3 notice supplied by the installed wheel; individual modules and third-party components retain their notices; [upstream](https://www.qt.io/licensing/) |
 | PyQt6-sip | 13.13.0 | SIP license notice supplied by the installed wheel; [upstream](https://www.riverbankcomputing.com/software/sip/) |
 
-Select the original license texts above. Actual runtime versions appear under Information. Complete notices remain bundled and are retained in THIRD_PARTY_NOTICES.md and docs/licenses/ in the source.
+Select the original license texts above. Actual runtime versions appear under Program Information. The complete notices are included with the program and in THIRD_PARTY_NOTICES.md and docs/licenses/ in the source.
 
 ## Chinese Qt Standard-Widget Catalog
 

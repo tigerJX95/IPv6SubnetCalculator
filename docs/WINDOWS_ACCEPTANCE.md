@@ -247,6 +247,8 @@ Verify these cases on Windows in both OS display languages where available; Linu
 - 生成两个候选，拒绝追加时保持全部内容；接受后保留注释并增加两条占用，重算后容量减少两个。 / Verify decline, append and recalculation.
 - 修改清单、父网段或数量，旧建议不得复制、保存或追加；超过限制时保留输入。 / Verify stale-state and limit protection.
 - 复制、保存 CIDR 和报告，切换语言后内容准确，原有计算方案不变。 / Verify outputs, language switching and calculator independence.
+- 在 Windows 125% 缩放下切换“多规格分配”，输入 `/64 4 基础设施` 和 `/56 2 站点`。以 `2001:db8:1200::/48` 为父网段、`2001:db8:1200::/56` 为占用，核对站点获得 `:100::/56`、`:200::/56`，基础设施从 `:300::/64` 起分配。 / At 125% scaling, verify largest-first placement, input-line grouping and both language/theme settings.
+- 在 `::/126` 内占用 `::/128` 和 `::2/128` 后，申请一个 `/127`。核对第 1 行提示缺少对齐子网，CIDR 复制和追加不可用，诊断报告可保存。 / Verify fragmentation diagnostics, diagnostic report saving and blocked partial output.
 
 
 ## 保存冲突修订 / Save Conflict Revision

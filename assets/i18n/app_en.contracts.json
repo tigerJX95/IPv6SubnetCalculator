@@ -94,8 +94,17 @@
     },
     {
       "context": "App",
-      "source": "**IPv6SubnetCalculator · V{0}**\n\n面向 Windows 的离线 IPv6 子网计算与地址分析工具。\n\n- **主要功能**：网络范围与容量计算、分页定位、方案保存与恢复、地址格式转换、地址范围转 CIDR、双网段关系分析、已有 CIDR 清单检查、空闲空间、等价 CIDR 整理、清单与规划文本保存、批量网段可用性、TXT／Excel 导出。\n- **项目许可**：GNU GPL v3.0 或任何后续版本（GPL-3.0-or-later）。\n- **版权**：Copyright © 2026 IPv6SubnetCalculator contributors。\n- **致谢**：感谢 PyQt6、Qt 6 和 SIP 上游项目及其贡献者。\n\n### 当前运行组件\n\n| 组件 | 实际运行版本 |\n|---|---|\n| PyQt6 | {1} |\n| Qt | {2} |\n| PyQt6-sip | {3} |\n\n许可原文、使用说明与法律责任信息可在本窗口离线查看。\n本程序提供数学计算与辅助规划信息，不会修改系统网络配置，也不验证地址的实际可达性。\n",
-      "source_sha256": "94f342bf330c8e4952de844ced010704c2763cf0db4b0ca67ad7f58f3ab82bb1",
+      "source": "**IPv6SubnetCalculator · V{0}**\n\n面向 Windows 的离线 IPv6 子网计算与地址分析工具。\n\n- **主要功能**：子网计算与分页定位、计算和工具方案、地址格式转换与偏移、地址范围转 CIDR、反向 DNS、NAT64 与 Pref64、ULA 前缀与子网定位、双网段关系与覆盖比较、CIDR 清单检查与整理、批量网段可用性、前缀与站点容量规划、空闲空间与多规格分配、TXT／CSV／Excel 导出。\n- **项目许可**：GNU GPL v3.0 或任何后续版本（GPL-3.0-or-later）。\n- **版权**：Copyright © 2026 IPv6SubnetCalculator contributors。\n- **致谢**：感谢 PyQt6、Qt 6 和 SIP 上游项目及其贡献者。\n\n### 当前运行组件\n\n| 组件 | 实际运行版本 |\n|---|---|\n| PyQt6 | {1} |\n| Qt | {2} |\n| PyQt6-sip | {3} |\n\n版本更新、使用说明、许可原文及法律责任均可在本窗口离线查看。\n本程序提供数学计算与辅助规划信息，不会修改系统网络配置，也不验证地址的实际可达性。\n",
+      "source_sha256": "b1c16fe7fc5e50cc9677130d56f80aa5845c072f51c6025c2f958e80729a6d34",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": true,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "/56 2 站点\n/64 4 基础设施",
+      "source_sha256": "2a8833d4244ad45528090a17729331000a88c8e92bbdb5cf6b3bb02ae89d3623",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": true,
@@ -654,6 +663,15 @@
       "context": "App",
       "source": "IPv6 地址：{0}",
       "source_sha256": "679f8a7cdf8981ce8662289311b247caec5289c9da9ee6eb0b187dd98ccdcc0c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "IPv6 多规格子网分配报告",
+      "source_sha256": "4645690f525822f47b051498721f3a9e030e8d62c2da6314efe0fffddb47f988",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -1780,6 +1798,15 @@
     },
     {
       "context": "App",
+      "source": "优先分配地址块较大的网段；同规格按需求行顺序取最低可用地址。",
+      "source_sha256": "f8583ddd6bf97fdf4666d7a450c840b5d952a8d7d5d614e0ed069370aad96f7e",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "位置：",
       "source_sha256": "0871f0abbd5343419df1d2d0e88462d1daec76f4a5209dd2cf623e153fc87fb3",
       "protected_tokens": [],
@@ -2687,6 +2714,15 @@
     },
     {
       "context": "App",
+      "source": "先计算空闲空间。按行输入前缀、数量和可选用途。",
+      "source_sha256": "1fd01c9e255119c1844db72f5eacce77e9bab4c73fda0cbaea18dcfa10c1ede3",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "全球单播地址范围",
       "source_sha256": "ba07f2520a76aff143cb95ca7b204af8eafdbfb56e77bba1c80c8a12ecbcce91",
       "protected_tokens": [],
@@ -3008,6 +3044,24 @@
     },
     {
       "context": "App",
+      "source": "分配前空闲地址数：{0:,}",
+      "source_sha256": "a8eb338e1e84bb283885895d2c7fc1f3ae415c58ef39454211a37ee6ab5301ef",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "分配后预计空闲地址数：{0:,}",
+      "source_sha256": "2e449e4d481d137cf3fc6bd598f47f63d119c99749964f2ae9badb35b787059e",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "分配建议",
       "source_sha256": "6802e12ade6923506ba89a35fcbdb97c317f05121e0612b424d9f1602c877c7a",
       "protected_tokens": [],
@@ -3028,6 +3082,24 @@
       "context": "App",
       "source": "分配建议报告已复制。",
       "source_sha256": "cb247549e8851116bf9358de084505d4d568c86373c5a20608797c0749a7799a",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "分配方式",
+      "source_sha256": "b9be5ad12542c514c1d5fc9e881e0773fb985fa181c89ba484b5f5e20e95aaa8",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "分配需求：",
+      "source_sha256": "4b93607cb007add503dca80bb93dffff57d619d5c4f3fe01465aee3c95cb38ea",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -3073,6 +3145,15 @@
       "context": "App",
       "source": "前者行号",
       "source_sha256": "6771e8d9b518b3a10f9f79918c66663dd41affb0764c41f8c776d675a4c4c116",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "剩余空闲地址总量不足。",
+      "source_sha256": "bb4e2d3ae54787effb7293bfed6d5fbec0bc909d48593cabce11faa03a39814f",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -3145,6 +3226,15 @@
       "context": "App",
       "source": "十进制正负整数；例如 16、-1 或 0，不支持十六进制。",
       "source_sha256": "3d921e9e65cd98143c14f78e193e5547f4a16a2e27246d02c19f66ba39f2dd69",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "单一规格",
+      "source_sha256": "eecdba7967447270945f1c43257317892a225f939a39961b1bce92774052cc6b",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -4332,6 +4422,24 @@
       "context": "App",
       "source": "复制选中的 CIDR 行",
       "source_sha256": "c81c20c96a34bb836d49ffe8c4e0fdf3a50dfc417241c04d6efa341b11850161",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "多规格分配",
+      "source_sha256": "efbcdfadb018e245d913efd9269f3deb156170b26d2d05d4cb9fac97bfe2291b",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "多规格分配需求",
+      "source_sha256": "98c55d0b817459e46a52b458e3d3273a71a9e74dff1dc375cebdb01d7df45060",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -7177,6 +7285,15 @@
     },
     {
       "context": "App",
+      "source": "本批未生成建议。",
+      "source_sha256": "74f9243c7c60b305be18e430c38ab3fe4dadfcfad911ed1971c7ba8c82c4f302",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "本次计算共有 {0:,} 个子网。",
       "source_sha256": "56292295f38861386f2d3422366b1270919f2ef028933576116f39fdd13c144c",
       "protected_tokens": [],
@@ -8123,6 +8240,15 @@
     },
     {
       "context": "App",
+      "source": "父网段：{0}｜建议 {1:,} 个子网。\n分配前空闲 {2:,} 个地址，分配后预计空闲 {3:,} 个地址。",
+      "source_sha256": "fb69ef62493be394143b7d0656cc359d4e638cd82ba1167f788b0db26cbc39fe",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": true,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "版本更新",
       "source_sha256": "42e40f432b6da0e0d595e260e3136c5bd7395dfee51c7b8616e69a30f8095f48",
       "protected_tokens": [],
@@ -8152,6 +8278,15 @@
       "context": "App",
       "source": "生成反向 DNS 区域（Enter）",
       "source_sha256": "2cb11a50899b2de9d95d99411c553705910f221d7bdb74d2fff811e96a578bdc",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "生成子网分配建议",
+      "source_sha256": "d008c061446072c0699c7bb7f50a5b460c43f48ec4eb0c8880757e80f2fb1d5d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8314,6 +8449,15 @@
       "context": "App",
       "source": "用于自动组播隧道（AMT），不应用作普通地址池。",
       "source_sha256": "8425c3126b3ea6245911e3ef56365bba63e170dbad494188fcac399f7920ae65",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "用途",
+      "source_sha256": "05b36669c4ad9a73e6a79e10ae97bdec1a313ea498fcac491e3c0fd3a1c1ab13",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8681,6 +8825,15 @@
     },
     {
       "context": "App",
+      "source": "空闲地址总量足够，但完整且对齐的子网不足。",
+      "source_sha256": "c83f010b3c48b3b17fbbb252bab3d97f875195633db6abd84ce96b7b933ac4fa",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "空闲地址数",
       "source_sha256": "05e66d94034d1945635cd590d6afa7b928372b58d3ab1616ecbb8f90fb28dcfb",
       "protected_tokens": [],
@@ -8800,6 +8953,51 @@
       "context": "App",
       "source": "第 {0} 行网段 {1} 不完全位于父网段 {2} 内，请修正后再规划。",
       "source_sha256": "975881fc50ad60a5ad1db2d9bf948be3eb3c543cda96f47a342d43dc0654daee",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "第 {0} 行请求 {1:,} 个 /{2}，当前可分配 {3:,} 个。",
+      "source_sha256": "73e20394f275ca787ff3dc1053976aed07a7aafc996f5bd753c5d0ad9ad4d687",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "第 {0} 行需求不能超过 200 个字符。",
+      "source_sha256": "d5233dd5bf98e0a10652bdcda00aee4c3e7c2607515b4f77dfaf1f28ccbe893a",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "第 {0} 行需要填写前缀和数量。",
+      "source_sha256": "584ed6772ef90852b1f113d89b6ae8e6f1e75e8a76c29b60db537e382e0542be",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "第 {0} 行：/{1} × {2:,}",
+      "source_sha256": "3101466e5761e311555994b5d5560cb655476a8ea90bf59022151ec5306d6995",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "第 {0} 行：{1}",
+      "source_sha256": "8963ba7207de27dc4d7b4d064a9c7d1c64aa295b7d8bae60db613d624ae35e50",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -9833,6 +10031,15 @@
     },
     {
       "context": "App",
+      "source": "请求总数超出 {0:,} 个子网（第 {1} 行）。",
+      "source_sha256": "a208cc0039a57556cc72a5a228c5af7b3fd72d7ae4f73c03efc43a8c3e0dcd89",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "请求数量须为 1 至 {0:,} 的整数。",
       "source_sha256": "028c78f0c43b1839f1a494130d972c615d846a7312030d04210348ed7e491f3f",
       "protected_tokens": [],
@@ -9853,6 +10060,15 @@
       "context": "App",
       "source": "请求数量：{0:,}",
       "source_sha256": "16b3cad4a923d11c158f9f2293d0da94d318f74784af7097de34ba6de0cd4932",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "请至少填写一行分配需求。",
+      "source_sha256": "f7e1949a1365be0efbf3ee41b630388feabe732a6c0c8fab6c57ac9674d66536",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10796,6 +11012,15 @@
     },
     {
       "context": "App",
+      "source": "需求行",
+      "source_sha256": "d4dce403b15a0fc2c1fe19a025da1674c96377db7decb2836729587286e16179",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "需要的子网数量：{0}",
       "source_sha256": "c59a168b6e67728373df7e5ddd34f3b5e50ab6a8dbdb13c884c3f05df180e3e1",
       "protected_tokens": [],
@@ -11014,6 +11239,15 @@
       "context": "App",
       "source": "；重复（首见第 {0} 行）",
       "source_sha256": "18ac816a08c71e2cf75cd206567c7928c949bf6b9ec802b43d356fecebeba887",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "｜用途：{0}",
+      "source_sha256": "e06d1cb11c7a5a9062c5d88310e8ed5522c0632c7625fd7e9935be15a66ea29b",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

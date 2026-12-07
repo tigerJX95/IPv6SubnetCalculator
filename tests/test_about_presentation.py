@@ -3,7 +3,8 @@
 import re
 import unittest
 from PyQt6.QtCore import Qt
-from app_info import APP_VERSION
+from PyQt6.QtGui import QTextDocument
+from app_info import APP_VERSION, resource_path
 from services.language_service import display
 from core.batch_availability import check_batch_availability
 from services.about_content import DOCUMENT_PATHS, read_document
@@ -14,6 +15,18 @@ from ui.about_dialog import AboutDialog
 class AboutPresentationTests(unittest.TestCase):
     setUpClass=classmethod(fixtures.InspectionUiTests.setUpClass.__func__)
     tearDownClass=classmethod(fixtures.InspectionUiTests.tearDownClass.__func__)
+
+    @staticmethod
+    def _release_changes(document):
+        releases = []
+        block = document.begin()
+        while block.isValid():
+            if block.blockFormat().headingLevel() == 2:
+                releases.append((block.text().split()[0], []))
+            elif releases and block.textList() is not None and block.text().strip():
+                releases[-1][1].append(block.text())
+            block = block.next()
+        return releases
 
     def test_all_documents_titles_and_language_theme_switches(self):
         d=AboutDialog()
@@ -37,15 +50,26 @@ class AboutPresentationTests(unittest.TestCase):
             d.close();d.deleteLater()
             self.app.language_manager.apply('zh_CN',persist=False)
 
-    def test_help_separate_from_current_bilingual_release_notes(self):
+    def test_help_separate_from_recent_bilingual_release_notes(self):
         d=AboutDialog()
         try:
-            for language in ('zh_CN','en_US'):
-                self.app.language_manager.apply(language,persist=False)
-                self.assertIn('V'+APP_VERSION,d.release_notes.toPlainText())
-                self.assertEqual(set(re.findall(r'V(\d+\.\d+(?:\.\d+)?)',d.release_notes.toPlainText())),{APP_VERSION})
-                self.assertNotRegex(d.usage.toPlainText(),r'V1\.11')
-                if language=='en_US':self.assertNotRegex(d.release_notes.toPlainText(),r'[\u4e00-\u9fff]')
+            for language, filename in (('zh_CN', 'HISTORY.md'), ('en_US', 'HISTORY_EN.md')):
+                with self.subTest(language=language):
+                    self.app.language_manager.apply(language, persist=False)
+                    history = QTextDocument()
+                    history.setMarkdown(resource_path(f'docs/{filename}').read_text(encoding='utf-8'))
+                    expected = self._release_changes(history)[:3]
+                    self.assertEqual(len(expected), 3)
+                    self.assertEqual(expected[0][0], f'V{APP_VERSION}')
+
+                    releases = self._release_changes(d.release_notes.document())
+                    self.assertEqual(releases, expected)
+                    for version, changes in releases:
+                        self.assertTrue(changes, f'{version} has no visible changes')
+
+                    self.assertNotRegex(d.usage.toPlainText(), r'V1\.11')
+                    if language == 'en_US':
+                        self.assertNotRegex(d.release_notes.toPlainText(), r'[\u4e00-\u9fff]')
             for path in ('docs/about/USAGE.md','docs/about/USAGE_EN.md'):
                 self.assertFalse(re.search(r'^## .*V\d',read_document(path),re.M))
         finally:
