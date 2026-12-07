@@ -20,6 +20,9 @@ def _prefix(text):
         raise InputError(tx('NAT64 前缀无效或含有非零主机位，请输入对齐的网络地址。'), field='prefix') from exc
     if network.prefixlen not in PREFIX_LENGTHS:
         raise InputError(tx('NAT64 前缀长度仅支持 32、40、48、56、64 或 96。'), field='prefix')
+    # In a /96 prefix the RFC 6052 reserved octet is part of the prefix itself.
+    if network.prefixlen == 96 and network.network_address.packed[8] != 0:
+        raise InputError(tx('NAT64 /96 前缀的第 64～71 位保留字节须为零。'), field='prefix')
     return network
 
 
