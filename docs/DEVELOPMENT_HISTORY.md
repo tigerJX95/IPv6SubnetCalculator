@@ -1,5 +1,15 @@
 # 开发历史 / Development History
 
+## V1.41 地址选择策略说明 · 2026-12-03
+
+- 在「地址类型与部署提示」及复制的计算摘要中说明 RFC 10076 对 ULA、已知本地前缀、IPv4 映射地址和 6to4 的主机地址选择策略。
+- 双语离线帮助列出新旧策略优先级及适用条件，说明已知本地前缀需要主机网络信息，并说明双栈地址选择场景和 ULA 的全球可达属性。
+
+## V1.41 Address selection guidance · 2026-12-03
+
+- Explain the RFC 10076 host address selection policy for ULA, known-local prefixes, IPv4-mapped addresses and 6to4 in deployment guidance and copied calculation summaries.
+- Document previous and updated policy precedence in bilingual offline Help, including the host information needed to identify known-local prefixes, dual-stack address selection scenarios and the global reachability of ULA.
+
 ## V1.40 侧边导航与工具方案 · 2026-12-01
 
 - 重构主窗口为可折叠的左侧导航与右侧内容区，地址工具按换算、NAT64、DNS、规划与 ULA 分组，支持中英文名称搜索；每次显示一个工具，切换保留输入与结果，小窗口自动收起导航。采用带方向箭头的面板开关，统一折叠栏的计算器、结果表格、地址双向换算和清单图标，并优化另存为与随机 ULA 图标。修复子项缩进区的独立方块，选中项以连续整行的反差底色显示。

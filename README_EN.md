@@ -1,11 +1,11 @@
 [简体中文](README.md) | **English**
 
-# 🌐 IPv6 Subnet Calculator V1.41
+# 🌐 IPv6 Subnet Calculator V1.42
 
-## V1.41 Address selection guidance · 2026-12-03
+## V1.42 NAT64 prefix validation · 2026-12-11
 
-- Explain the RFC 10076 host address selection policy for ULA, known-local prefixes, IPv4-mapped addresses and 6to4 in deployment guidance and copied calculation summaries.
-- Document previous and updated policy precedence in bilingual offline Help, including the host information needed to identify known-local prefixes, dual-stack address selection scenarios and the global reachability of ULA.
+- Fix single-address and batch NAT64 conversion in both directions to reject /96 prefixes with a nonzero reserved octet at bits 64–71 and show a prefix error.
+- Exclude invalid /96 candidates during offline Pref64 discovery. Valid samples in mixed input retain their original line numbers.
 
 [Update History](docs/HISTORY_EN.md)
 

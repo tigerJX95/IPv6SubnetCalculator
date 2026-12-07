@@ -1,15 +1,15 @@
 # 版本更新 / Release Notes
 
-## V1.41 地址选择策略说明 · 2026-12-03
+## V1.42 NAT64 前缀校验 · 2026-12-11
 
-- 在「地址类型与部署提示」及复制的计算摘要中说明 RFC 10076 对 ULA、已知本地前缀、IPv4 映射地址和 6to4 的主机地址选择策略。
-- 双语离线帮助列出新旧策略优先级及适用条件，说明已知本地前缀需要主机网络信息，并说明双栈地址选择场景和 ULA 的全球可达属性。
+- 修复 NAT64 单条及批量双向换算漏检 /96 前缀保留字节的问题。前缀第 64～71 位非零时，提示错误并阻止换算。
+- 修复 Pref64 离线识别将不合规的 /96 样本列为候选的问题。混合输入中仍会识别有效样本并保留原始行号。
 
 [历史更新](HISTORY.md)
 
-## V1.41 Address selection guidance · 2026-12-03
+## V1.42 NAT64 prefix validation · 2026-12-11
 
-- Explain the RFC 10076 host address selection policy for ULA, known-local prefixes, IPv4-mapped addresses and 6to4 in deployment guidance and copied calculation summaries.
-- Document previous and updated policy precedence in bilingual offline Help, including the host information needed to identify known-local prefixes, dual-stack address selection scenarios and the global reachability of ULA.
+- Fix single-address and batch NAT64 conversion in both directions to reject /96 prefixes with a nonzero reserved octet at bits 64–71 and show a prefix error.
+- Exclude invalid /96 candidates during offline Pref64 discovery. Valid samples in mixed input retain their original line numbers.
 
 [Update History](HISTORY_EN.md)

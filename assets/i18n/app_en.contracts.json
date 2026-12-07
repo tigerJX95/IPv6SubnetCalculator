@@ -880,6 +880,15 @@
     },
     {
       "context": "App",
+      "source": "NAT64 /96 前缀的第 64～71 位保留字节须为零。",
+      "source_sha256": "d37ffca7908d1137cc8308aee486cc4743031aa3383174c1271cf34933a42bcb",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "NAT64 前缀",
       "source_sha256": "8bc431f3221e2c2c79aa8992f64eb16c7bea4218bfe18f1706f97b8ade796cf0",
       "protected_tokens": [],

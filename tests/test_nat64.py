@@ -7,6 +7,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QStyle, QStyleOptionComboBox
 from core.nat64 import convert_nat64, PREFIX_LENGTHS
+from core.nat64_batch import convert_nat64_batch
 from core.ipv6_core import InputError
 from services.language_service import display
 from tests import test_address_range as fixtures
@@ -60,6 +61,21 @@ class Nat64CoreTests(unittest.TestCase):
         bad = IPv6Address(int(encoded.ipv6) | (1 << 56))
         with self.assertRaises(InputError):
             convert_nat64(str(bad), '2001:db8::/32', extract=True)
+
+    def test_96_prefix_reserved_octet_validation_is_shared_with_batch(self):
+        valid_prefix = '2001:db8:1234:5678:ff:abcd::/96'
+        invalid_prefix = '2001:db8:1234:5678:100:abcd::/96'
+        encoded = '2001:db8:1234:5678:ff:abcd:c000:221'
+        for convert in (convert_nat64, convert_nat64_batch):
+            for extract, address in ((False, '192.0.2.33'), (True, encoded)):
+                with self.subTest(convert=convert.__name__, extract=extract):
+                    result = convert(address, valid_prefix, extract=extract)
+                    output = result.address if convert is convert_nat64 else result.address_text()
+                    self.assertEqual(str(output), '192.0.2.33' if extract else encoded)
+                    with self.assertRaises(InputError) as error:
+                        convert(address, invalid_prefix, extract=extract)
+                    self.assertEqual(error.exception.field, 'prefix')
+                    self.assertIn('64～71', str(error.exception))
 
     def test_well_known_prefix_conversion_does_not_claim_deployment_validity(self):
         result = convert_nat64('192.0.2.33')
