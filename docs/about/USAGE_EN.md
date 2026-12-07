@@ -401,7 +401,7 @@ Use an address range such as `::3 - ::8` to filter by two inclusive endpoints. C
 
 In Address Tools, select the conversion direction, enter an aligned NAT64 prefix and one address, then click the calculation icon or press Enter. Prefix lengths /32, /40, /48, /56, /64 and /96 are supported. Right-click the result to copy the converted address or full report. Editing either input or changing direction clears the old result.
 
-Example: enter prefix `64:ff9b::/96` and IPv4 `192.0.2.33`; the result is `64:ff9b::c000:221`. To extract, select the reverse direction and enter that IPv6 address with the same prefix; the result is `192.0.2.33`. This documentation address is for conversion examples; do not deploy it using the well-known prefix. A nonzero reserved octet is rejected; a nonzero suffix is ignored with a warning according to RFC 6052. This tool does not configure NAT64 or DNS64 or check network connectivity.
+Example: enter prefix `64:ff9b::/96` and IPv4 `192.0.2.33`; the result is `64:ff9b::c000:221`. To extract, select the reverse direction and enter that IPv6 address with the same prefix; the result is `192.0.2.33`. This documentation address is for conversion examples; do not deploy it using the well-known prefix. The reserved octet at bits 64 to 71 must be zero. In a /96 layout this octet is part of the prefix, which is checked before conversion. RFC 6052 permits extraction with a warning when the reserved suffix is nonzero. This tool does not configure NAT64 or DNS64 or check network connectivity.
 
 ## Parent prefix from demand
 
@@ -437,7 +437,7 @@ The rows are alternatives, not simultaneous allocations. Existing occupied space
 Choose Address Tools → NAT64 → Offline Pref64 identification in the sidebar. This analyzes collected AAAA samples offline; it does not run DNS commands or change network settings.
 
 - **AAAA addresses**: paste one IPv6 AAAA address collected for `ipv4only.arpa` per line, without names, TTLs, command output or CIDR. Blank lines and # comments are allowed. Limits: 128 addresses, 256 physical lines and 16 KiB. An invalid line stops processing and reports its original physical line number.
-- **Calculate icon**: inspect the RFC 6052 /32, /40, /48, /56, /64 and /96 layouts for the RFC 7050 values `192.0.0.170` and `192.0.0.171`. Preserve all interpretable candidates in response order rather than selecting the first. If one marker is ambiguous, cross-check with the other; unresolved samples are excluded.
+- **Calculate icon**: inspect the RFC 6052 /32, /40, /48, /56, /64 and /96 layouts for the RFC 7050 values `192.0.0.170` and `192.0.0.171`. Preserve the candidates in response order. If one marker is ambiguous, cross-check with the other and exclude unresolved samples. Samples with a nonzero reserved octet count as unmatched.
 - **Report**: see each candidate, single/two-address evidence, original line numbers and unmatched/ambiguous totals. A single known IPv4 address can still yield a candidate, clearly labeled as single-address evidence. Nonzero suffixes are noted separately.
 - **Right-click Copy the Pref64 prefix candidate list**: copy one prefix per line. Disabled when there are no candidates; the complete report can still be copied or saved as TXT. Editing input disables old output immediately.
 
@@ -452,7 +452,7 @@ Choose Batch NAT64 conversion under Address Tools → NAT64 in the sidebar. Its 
 | Setting or action | Description and example |
 | --- | --- |
 | Conversion direction | Defaults to embedding IPv4 into IPv6; alternatively extract IPv4 from IPv6. Changing direction immediately clears previous output. |
-| NAT64 prefix | An aligned IPv6 CIDR with /32, /40, /48, /56, /64 or /96. The default is `64:ff9b::/96`. |
+| NAT64 prefix | An aligned IPv6 CIDR with /32, /40, /48, /56, /64 or /96. The default is `64:ff9b::/96`. A custom /96 prefix must have a zero reserved octet. |
 | Address list | One address per line for the chosen direction; at most 128 addresses, 16 KiB and 256 physical lines. Blank lines and # comments are allowed. Domains, CIDRs, zone identifiers and command output are rejected. Input order and duplicates are preserved. |
 | Run icon | Validate the entire list; errors identify the physical line. Any invalid address cancels all output. Extraction checks prefix membership and the reserved byte; reports flag nonzero suffixes. |
 | Result context menu | Copy the converted address-only list or the full report, including direction, prefix, original lines and per-address guidance. |
