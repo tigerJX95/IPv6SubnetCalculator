@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 IPv6SubnetCalculator contributors
 """Visible HTTPS links, no implicit navigation and no duplicate close controls."""
+import re
 import unittest
 from unittest.mock import patch
 from PyQt6.QtCore import QUrl, Qt
 from PyQt6.QtWidgets import QPushButton
 from PyQt6.QtTest import QTest
 from ui.about_dialog import AboutDialog
-from services.about_content import PROJECT_URL, RELEASES_URL
+from services.about_content import PROJECT_URL, RELEASES_URL, read_document
 from tests import test_list_inspection as fixtures
 
 
@@ -23,8 +24,8 @@ class AboutLinkTests(unittest.TestCase):
         self.dialog.close();self.dialog.deleteLater()
         self.app.language_manager.apply('zh_CN',persist=False)
 
-    def anchors(self):
-        links=set();block=self.dialog.information.document().begin()
+    def anchors(self, browser):
+        links=set();block=browser.document().begin()
         while block.isValid():
             iterator=block.begin()
             while not iterator.atEnd():
@@ -37,11 +38,10 @@ class AboutLinkTests(unittest.TestCase):
     def test_bilingual_real_hyperlinks_survive_language_switch(self):
         for language in ('zh_CN','en_US'):
             self.app.language_manager.apply(language,persist=False)
-            self.assertTrue({PROJECT_URL,RELEASES_URL} <= self.anchors())
+            self.assertTrue({PROJECT_URL,RELEASES_URL} <= self.anchors(self.dialog.information))
             if language=='en_US':self.assertNotRegex(self.dialog.information.toPlainText(),r'[\u4e00-\u9fff]')
 
     def test_legal_notice_body_and_references_follow_interface_language(self):
-        from services.about_content import read_document
         expected={'https://www.gnu.org/licenses/gpl-3.0.html',
                   'https://www.riverbankcomputing.com/software/pyqt/intro',
                   'https://doc.qt.io/qt-6/licensing.html'}
@@ -84,6 +84,34 @@ class AboutLinkTests(unittest.TestCase):
             self.app.theme_manager.apply('dark',persist=False)
             self.assertFalse(open_url.called)
 
+    def test_help_renders_each_section_and_links_to_screenshots(self):
+        browser = self.dialog.usage
+        for language, suffix in (('zh_CN', ''), ('en_US', '_EN')):
+            with self.subTest(language=language):
+                self.app.language_manager.apply(language, persist=False)
+                source = read_document(f'docs/about/USAGE{suffix}.md')
+                headings = re.findall(r'^#{1,6} (.+)$', source, re.M)
+                sections = []
+                block = browser.document().begin()
+                while block.isValid():
+                    if block.blockFormat().headingLevel():
+                        sections.append((block.text(), []))
+                    elif sections and block.text().strip():
+                        sections[-1][1].append(block.text())
+                    block = block.next()
+                self.assertEqual([title for title, _ in sections], headings)
+                for title, paragraphs in sections[1:]:
+                    self.assertTrue(paragraphs, title)
+                self.assertNotIn('\ufffc', browser.toPlainText())
+                expected = {f'{PROJECT_URL}/blob/main/docs/screenshots/{name}_{language}_light.png'
+                            for name in ('navigation', 'tool_workspace', 'nat64_batch', 'ula')}
+                with patch('ui.about_dialog.QDesktopServices.openUrl', return_value=True) as open_url:
+                    self.assertTrue(expected <= self.anchors(browser))
+                    open_url.assert_not_called()
+                    for url in sorted(expected):
+                        browser.anchorClicked.emit(QUrl(url))
+                    self.assertEqual(open_url.call_count, len(expected))
+
     def test_click_opens_only_https_and_handles_failure(self):
         with patch('ui.about_dialog.QDesktopServices.openUrl',return_value=True) as open_url:
             self.dialog.information.anchorClicked.emit(QUrl(PROJECT_URL))
@@ -100,26 +128,16 @@ class AboutLinkTests(unittest.TestCase):
         self.dialog.show();QTest.keyClick(self.dialog,Qt.Key.Key_Escape)
         self.assertFalse(self.dialog.isVisible())
 
-    def test_bilingual_history_and_return_are_offline_and_allowlisted(self):
-        import re
-        from app_info import APP_VERSION
-        browser=self.dialog.release_notes
-        with patch('ui.about_dialog.QDesktopServices.openUrl') as open_url:
-            for language in ('zh_CN','en_US'):
+    def test_bilingual_history_links_open_project_history_only_on_click(self):
+        browser = self.dialog.release_notes
+        for language, filename in (('zh_CN', 'HISTORY.md'), ('en_US', 'HISTORY_EN.md')):
+            with self.subTest(language=language), patch('ui.about_dialog.QDesktopServices.openUrl', return_value=True) as open_url:
                 self.app.language_manager.apply(language,persist=False)
-                self.assertEqual(set(re.findall(r'V(\d+\.\d+(?:\.\d+)?)',browser.toPlainText())),{APP_VERSION})
-                browser.open_link(QUrl('HISTORY.md'))
-                self.assertIn('V1.19',browser.toPlainText())
-                self.assertNotIn('V'+APP_VERSION,browser.toPlainText())
-                if language=='en_US':self.assertNotRegex(browser.toPlainText(),r'[\u4e00-\u9fff]')
-                original=browser.toPlainText()
-                for target in ('../HISTORY.md','HISTORY_EN.md','file:///etc/passwd','HISTORY.md?x=1','HISTORY.md#x'):
-                    browser.open_link(QUrl(target))
-                    self.assertEqual(browser.toPlainText(),original)
-                browser.open_link(QUrl('RELEASE_NOTES.md'))
-                self.assertEqual(set(re.findall(r'V(\d+\.\d+(?:\.\d+)?)',browser.toPlainText())),{APP_VERSION})
-            self.assertFalse(open_url.called)
-        browser.open_link(QUrl('HISTORY.md'))
-        self.app.language_manager.apply('en_US',persist=False)
-        self.assertIn('Update History',browser.toPlainText())
-        self.assertNotRegex(browser.toPlainText(),r'[\u4e00-\u9fff]')
+                url = f'{PROJECT_URL}/blob/main/docs/{filename}'
+                self.assertEqual(self.anchors(browser), {url})
+                original = browser.toPlainText()
+                browser.anchorClicked.emit(QUrl('HISTORY.md'))
+                open_url.assert_not_called()
+                browser.anchorClicked.emit(QUrl(url))
+                open_url.assert_called_once_with(QUrl(url))
+                self.assertEqual(browser.toPlainText(), original)

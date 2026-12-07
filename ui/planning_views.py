@@ -130,9 +130,14 @@ class PlanningViews:
         if output is not None:output.refresh()
 
     def status(self, task):
+        if task == 'allocation':
+            return self.allocation.status
         return self.free_status if task=='free' else self.aggregate_status
 
     def completed(self, task, outcome):
+        if task == 'allocation':
+            self.allocation.completed(outcome)
+            return
         kind,result=outcome
         if kind!='ok':
             if kind!='cancel':

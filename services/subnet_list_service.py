@@ -20,6 +20,7 @@ from core.localized_text import text as tx, join_text as jt
 from threading import Event
 from services.input_files import read_input_file
 from PyQt6.QtCore import QObject, QThread, pyqtSignal
+from core.subnet_allocation import suggest_mixed_subnets
 from core.subnet_planning import free_space, aggregate_cidrs
 from core.ipv6_core import InputError
 from core.subnet_list import MAX_LIST_BYTES, validate_list_text, analyze_subnet_list, ListCheckCancelled
@@ -36,10 +37,11 @@ def load_subnet_list(path):
 
 
 class _ListThread(QThread):
-    def __init__(self, text, parent=None, *, task='relations', parent_network=''):
+    def __init__(self, text, parent=None, *, task='relations', parent_network='', free=None):
         super().__init__(parent)
         self.text = text
         self.task, self.parent_network = task, parent_network
+        self.free = free
         self.stop_event = Event()
         self.outcome = None
 
@@ -51,6 +53,8 @@ class _ListThread(QThread):
                 result=free_space(self.text,self.parent_network,stop=self.stop_event)
             elif self.task=='aggregate':
                 result=aggregate_cidrs(self.text,stop=self.stop_event)
+            elif self.task=='allocation':
+                result = suggest_mixed_subnets(self.free, self.text, stop=self.stop_event)
             else:
                 raise InputError(tx('未知的清单任务。'))
             self.outcome = ('ok',result)
@@ -72,10 +76,10 @@ class SubnetListService(QObject):
     def busy(self):
         return self._thread is not None
 
-    def start(self, text, task='relations', parent_network=''):
+    def start(self, text, task='relations', parent_network='', *, free=None):
         if self.busy:
             raise RuntimeError(tx('清单检查正在进行。'))
-        thread = _ListThread(text, self, task=task, parent_network=parent_network)
+        thread = _ListThread(text, self, task=task, parent_network=parent_network, free=free)
         self._thread = thread
         thread.finished.connect(self._finish)
         try:

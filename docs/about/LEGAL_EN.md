@@ -2,15 +2,21 @@
 
 ## Purpose and deployment
 
-This application provides mathematical IPv6 calculations and planning assistance. Its results and address classifications do not grant address allocation rights or certify reachability, device compatibility, or deployment suitability. Review allocations, routing, security and device requirements before deployment. Handle networks only within your authority and protect plan/export files that may contain internal information.
+This application provides mathematical IPv6 calculations, results organization and planning assistance. Its results and address classifications do not grant address allocation rights or certify reachability, device compatibility, or deployment suitability.
+
+Review allocations, routing, security and device requirements before deployment. Handle network and address information within your authority, and protect plan and export files that may contain internal information. Confirm the destination file before overwriting it.
 
 ## Licenses and third-party rights
 
-Project-authored code, documentation and assets are licensed under GNU GPL version 3 or any later version. Use, modification and redistribution are permitted subject to the license, including applicable notice, corresponding-source and build-material requirements. The bundled LICENSE contains the full terms. Third-party components retain their own copyrights and licenses.
+Project-authored code, documentation and assets are licensed under GNU GPL version 3 or any later version (GPL-3.0-or-later). Use, study, modification and redistribution are permitted subject to the license, including applicable notice, corresponding-source and build-material requirements. The bundled LICENSE contains the full terms.
+
+Third-party components such as PyQt6, Qt 6 and PyQt6-sip retain their own copyrights and licenses. Open Third-Party Licenses for the component overview and original license texts.
 
 ## Warranty and liability
 
-The software is provided as is, without express or implied warranties to the extent permitted by applicable law. Liability for losses arising from use or inability to use the software, including data loss, misconfiguration and interruption, is governed by GNU GPL v3 sections 15–17 and applicable law, unless otherwise agreed in writing. This notice does not exclude non-excludable liability or reduce rights granted by the licenses.
+The software is provided as is. To the extent permitted by applicable law, the copyright holders and contributors make no express or implied warranty of merchantability, fitness for a particular purpose, completeness of results or continued availability.
+
+Unless otherwise agreed in writing, liability for direct or indirect losses arising from use, misuse or inability to use the software, including data loss, misconfiguration and interruption, is governed by GNU GPL v3 sections 15–17 and applicable law. This notice does not exclude or limit liability where the law prohibits doing so, or reduce rights granted by the licenses.
 
 ## Interpretation
 

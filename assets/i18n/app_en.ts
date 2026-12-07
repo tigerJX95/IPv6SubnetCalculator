@@ -2527,7 +2527,7 @@ File: </translation>
 
 面向 Windows 的离线 IPv6 子网计算与地址分析工具。
 
-- **主要功能**：网络范围与容量计算、分页定位、方案保存与恢复、地址格式转换、地址范围转 CIDR、双网段关系分析、已有 CIDR 清单检查、空闲空间、等价 CIDR 整理、清单与规划文本保存、批量网段可用性、TXT／Excel 导出。
+- **主要功能**：子网计算与分页定位、计算和工具方案、地址格式转换与偏移、地址范围转 CIDR、反向 DNS、NAT64 与 Pref64、ULA 前缀与子网定位、双网段关系与覆盖比较、CIDR 清单检查与整理、批量网段可用性、前缀与站点容量规划、空闲空间与多规格分配、TXT／CSV／Excel 导出。
 - **项目许可**：GNU GPL v3.0 或任何后续版本（GPL-3.0-or-later）。
 - **版权**：Copyright © 2026 IPv6SubnetCalculator contributors。
 - **致谢**：感谢 PyQt6、Qt 6 和 SIP 上游项目及其贡献者。
@@ -2540,14 +2540,14 @@ File: </translation>
 | Qt | {2} |
 | PyQt6-sip | {3} |
 
-许可原文、使用说明与法律责任信息可在本窗口离线查看。
+版本更新、使用说明、许可原文及法律责任均可在本窗口离线查看。
 本程序提供数学计算与辅助规划信息，不会修改系统网络配置，也不验证地址的实际可达性。
 </source>
       <translation>**IPv6SubnetCalculator · V{0}**
 
 An offline IPv6 subnet calculator and address-analysis tool for Windows.
 
-- **Features**: network ranges and capacities, pagination and location, calculation plans, address formats, address-range conversion, two-network relationships, CIDR list validation, free space, equivalent aggregation, list/planning text saves, batch network availability and TXT/Excel export.
+- **Features**: subnet calculation and paged lookup, calculation plans and tool workspaces, address formats, offsets and range-to-CIDR conversion, reverse DNS, NAT64 and Pref64, ULA prefixes and subnet lookup, network relationships and coverage comparison, CIDR validation and aggregation, batch network availability, parent and site prefix planning, free space and multi-size allocation, and TXT/CSV/Excel reports and exports.
 - **Project license**: GNU GPL v3.0 or any later version (GPL-3.0-or-later).
 - **Copyright**: Copyright © 2026 IPv6SubnetCalculator contributors.
 - **Acknowledgments**: PyQt6, Qt 6, SIP and their contributors.
@@ -2560,7 +2560,7 @@ An offline IPv6 subnet calculator and address-analysis tool for Windows.
 | Qt | {2} |
 | PyQt6-sip | {3} |
 
-License originals, the user guide and legal information are available here offline.
+Release notes, the user guide, original licenses and legal information are available here offline.
 This application provides mathematical results and planning assistance. It does not change system network configuration or verify reachability.
 </translation>
     </message>
@@ -5009,6 +5009,114 @@ Click a link to open your default browser; a network connection is used only whe
     <message>
       <source>将工具方案另存为新的 JSON 文件（Ctrl+Shift+S）</source>
       <translation>Save the tool workspace as a new JSON file (Ctrl+Shift+S)</translation>
+    </message>
+    <message>
+      <source>第 {0} 行：/{1} × {2:,}</source>
+      <translation>Line {0}: /{1} × {2:,}</translation>
+    </message>
+    <message>
+      <source>｜用途：{0}</source>
+      <translation> | Purpose: {0}</translation>
+    </message>
+    <message>
+      <source>剩余空闲地址总量不足。</source>
+      <translation>There are too few remaining free addresses.</translation>
+    </message>
+    <message>
+      <source>空闲地址总量足够，但完整且对齐的子网不足。</source>
+      <translation>There are enough free addresses, but too few complete aligned subnets.</translation>
+    </message>
+    <message>
+      <source>第 {0} 行请求 {1:,} 个 /{2}，当前可分配 {3:,} 个。</source>
+      <translation>Line {0} requests {1:,} /{2} subnets. {3:,} can be allocated.</translation>
+    </message>
+    <message>
+      <source>IPv6 多规格子网分配报告</source>
+      <translation>IPv6 Multi-size Subnet Allocation Report</translation>
+    </message>
+    <message>
+      <source>分配前空闲地址数：{0:,}</source>
+      <translation>Free addresses before allocation: {0:,}</translation>
+    </message>
+    <message>
+      <source>分配后预计空闲地址数：{0:,}</source>
+      <translation>Projected free addresses after allocation: {0:,}</translation>
+    </message>
+    <message>
+      <source>分配需求：</source>
+      <translation>Allocation requests:</translation>
+    </message>
+    <message>
+      <source>本批未生成建议。</source>
+      <translation>No suggestions were generated for this batch.</translation>
+    </message>
+    <message>
+      <source>优先分配地址块较大的网段；同规格按需求行顺序取最低可用地址。</source>
+      <translation>Larger blocks are allocated first. For the same prefix length, requests receive the lowest available addresses in line order.</translation>
+    </message>
+    <message>
+      <source>第 {0} 行需求不能超过 200 个字符。</source>
+      <translation>The request on line {0} can contain up to 200 characters.</translation>
+    </message>
+    <message>
+      <source>第 {0} 行需要填写前缀和数量。</source>
+      <translation>Enter a prefix and count on line {0}.</translation>
+    </message>
+    <message>
+      <source>第 {0} 行：{1}</source>
+      <translation>Line {0}: {1}</translation>
+    </message>
+    <message>
+      <source>请求总数超出 {0:,} 个子网（第 {1} 行）。</source>
+      <translation>The total request exceeds {0:,} subnets at line {1}.</translation>
+    </message>
+    <message>
+      <source>请至少填写一行分配需求。</source>
+      <translation>Enter at least one allocation request.</translation>
+    </message>
+    <message>
+      <source>分配方式</source>
+      <translation>Allocation mode</translation>
+    </message>
+    <message>
+      <source>生成子网分配建议</source>
+      <translation>Generate subnet allocation suggestions</translation>
+    </message>
+    <message>
+      <source>单一规格</source>
+      <translation>Single prefix size</translation>
+    </message>
+    <message>
+      <source>多规格分配</source>
+      <translation>Multi-size allocation</translation>
+    </message>
+    <message>
+      <source>多规格分配需求</source>
+      <translation>Multi-size allocation requests</translation>
+    </message>
+    <message>
+      <source>/56 2 站点
+/64 4 基础设施</source>
+      <translation>/56 2 Sites
+/64 4 Infrastructure</translation>
+    </message>
+    <message>
+      <source>需求行</source>
+      <translation>Request line</translation>
+    </message>
+    <message>
+      <source>用途</source>
+      <translation>Purpose</translation>
+    </message>
+    <message>
+      <source>先计算空闲空间。按行输入前缀、数量和可选用途。</source>
+      <translation>Calculate Free Space. Enter a prefix, count and optional purpose per line.</translation>
+    </message>
+    <message>
+      <source>父网段：{0}｜建议 {1:,} 个子网。
+分配前空闲 {2:,} 个地址，分配后预计空闲 {3:,} 个地址。</source>
+      <translation>Parent network: {0} | {1:,} subnet suggestions.
+Free addresses: {2:,} before allocation, {3:,} projected after allocation.</translation>
     </message>
   </context>
   <context>

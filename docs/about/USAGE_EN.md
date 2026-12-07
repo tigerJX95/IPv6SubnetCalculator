@@ -15,7 +15,7 @@ The main window uses left navigation and a right content area, replacing the for
 
 **Example:** Search for `ULA` or `subnet lookup`, open the ULA tool and locate a Subnet ID. Switch to NAT64 and return: the prefix, ID and generated result remain. Switching language updates labels without rebuilding tools.
 
-![Sidebar navigation and a single tool](../screenshots/navigation_en_US_light.png)
+[View the sidebar navigation screenshot in your browser](https://github.com/tigerJX95/IPv6SubnetCalculator/blob/main/docs/screenshots/navigation_en_US_light.png)
 
 ## Saving and restoring tool workspaces
 
@@ -35,7 +35,7 @@ Each tool workspace stores raw inputs for all 12 address tools, the direction of
 
 On Address Tools, Ctrl+S, Ctrl+O and Ctrl+Shift+S operate tool workspaces; other main pages retain calculation-plan shortcuts. Existing calculation plans, planning projects and Ctrl+Enter list validation remain compatible. Changed named/saved workspaces offer Save, Discard or Cancel when closing or opening another tool workspace. Cancel preserves work. Editing an input and changing it back during a file dialog also cancels saving the earlier snapshot.
 
-![A saved tool workspace](../screenshots/tool_workspace_en_US_light.png)
+[View the tool workspace screenshot in your browser](https://github.com/tigerJX95/IPv6SubnetCalculator/blob/main/docs/screenshots/tool_workspace_en_US_light.png)
 
 This guide explains current operations. Version changes are listed separately on the Release Notes tab.
 
@@ -66,7 +66,7 @@ If both source and destination match known-local prefixes recognized by the init
 ## Planning project save and restore
 
 - Open/save-as icons at the top of Subnet List remain accessible on the Allocation Suggestions tab.
-- Separate JSON preserves the original list (comments and blank lines included), parent network, allocation prefix, requested count and result tab. Unfinished drafts are supported.
+- Separate JSON preserves the original list (comments and blank lines included), parent network, single-size target prefix and count, and result tab. Multi-size requests are kept for the current session. Unfinished project drafts are supported.
 - Files are validated before replacement confirmation. Restoring clears derived results; run checks or planning again. This format is separate from calculation plans. On Address Tools, Ctrl+S/Ctrl+O operate tool workspaces; other main pages retain calculation-plan shortcuts.
 - Reuses save conflict protection and rejects stale actions when inputs or tasks change during dialogs. Changes to saved projects are marked as unsaved.
 - Projects require manual saving. Before closing or opening another project, save, discard or cancel unsaved planning changes. Cancelled or failed saves preserve current work. Tab navigation alone does not trigger a reminder.
@@ -82,13 +82,13 @@ The summary contains the network range, subnet count, addresses per subnet and a
 
 Results load one page at a time, with 25, 50, 100 or 200 records. Page indices and address counts retain integer precision even for the full IPv6 space. Use the navigation icons or enter a page number.
 
-Choose a location mode: IPv6 address, subnet index, address range or index range. Ranges include both endpoints. Location selects the first matching row and preserves range highlighting across pages. Clear highlighting and Clear selection are separate actions. Ctrl+click and Shift+click select records; Ctrl+A selects the current page, Ctrl+C copies and Esc clears manual selection. Double-click or press Enter for subnet details.
+Choose a location mode: IPv6 address, subnet index, address range or index range. Ranges include both endpoints. Location selects the first matching row and preserves range highlighting across pages. Clear highlighting and Clear selection are separate actions. Ctrl+click and Shift+click select records; Ctrl+A selects the current page, Ctrl+C copies and Esc clears manual selection. Turning pages or changing the page size clears manual selections. Switching work areas through the sidebar preserves them. Double-click or press Enter for subnet details.
 
 ## Copy and export
 
 Copy selected subnets, the entire page, a bounded index range, exact statistics or the calculation summary using the relevant icons. Tooltips explain each action. Range copying is limited to 5,000 records per operation; export larger sets.
 
-Export all subnets or an index range to TXT or Excel (XLSX). A worksheet supports 1,048,575 data rows plus its header; use TXT above this limit. Review size estimates and available space before very large exports. Cancelling removes incomplete temporary files and preserves an existing destination. Excel headers and the worksheet name use the interface language at export start. English output uses “No.”, “IPv6 Subnet” and the worksheet name “IPv6 Subnets”; Chinese output retains its original Chinese labels. Switching languages during export does not change that file. TXT contains one CIDR per line. Addresses, selected ranges and exact index values are unchanged.
+Export all subnets or an index range to TXT or Excel (XLSX). A worksheet supports 1,048,575 data rows plus its header. Use TXT above this limit. Review size estimates and available space before very large exports. Cancelling removes incomplete temporary files and preserves an existing destination. When the export range includes an index with more than 15 digits, the index column is saved as text. Excel headers and the worksheet name use the interface language at export start. English output uses “No.”, “IPv6 Subnet” and the worksheet name “IPv6 Subnets”; Chinese output retains its Chinese labels. Switching languages during export does not change that file. TXT contains one CIDR per line. Addresses, selected ranges and exact index values are unchanged.
 
 ## Calculation plans and drag-and-drop
 
@@ -160,6 +160,21 @@ Calculate the parent and occupied list in Free Space, then open Allocation. Ente
 
 Suggestions are not reserved. Copy CIDRs or a report, or save TXT. Confirm the append icon to retain existing content and comments, append candidates as occupied networks and recalculate free space. Record, byte and physical-line limits reject the append without changing input. Changes to the list, parent or request parameters invalidate old suggestions. Calculation plans and network device configuration are unaffected.
 
+### Multi-size allocation
+
+Calculate Free Space, open Allocation and select Multi-size allocation. Enter a prefix, count and optional purpose on each line, separated by spaces or tabs. This example requests four infrastructure subnets and two site subnets.
+
+```text
+/64 4 Infrastructure
+/56 2 Sites
+```
+
+Each line can have up to 200 characters. Blank lines and comments starting with `#` are accepted. A batch can request up to 5,000 subnets. Use the calculation icon to start, or cancel while it runs. Larger blocks are placed first. Requests of the same size receive the lowest free addresses in line order. The preview retains each request line and purpose, and shows free addresses before and after allocation.
+
+For parent `2001:db8:1200::/48` and occupied network `2001:db8:1200::/56`, this example places the sites at `2001:db8:1200:100::/56` and `2001:db8:1200:200::/56`. The four infrastructure blocks start at `2001:db8:1200:300::/64`.
+
+If a request cannot fit, the result identifies the line and shows whether total free addresses or aligned subnets were insufficient. CIDR output and confirmed appends require a complete batch. The diagnostic report remains available. Multi-size requests are session input. The planning project JSON stores the list, parent and single-size settings.
+
 
 ## List lookup and coverage comparison
 
@@ -203,7 +218,7 @@ Candidates are independent and do not reserve space for each other. Duplicates a
 
 ## About and Project Website
 
-Use the upper-right information icon or F1. Program Information provides clickable project home and release-download links, opened only on click in the system browser. The other tabs provide offline help, original component licenses and legal information. Close with the title-bar close button or Esc; select text to copy. Language/theme changes do not open a browser.
+Use the upper-right information icon or F1. Read the user guide, the three latest versions' changes, original component licenses and legal information offline. Program Information links to the project homepage and release downloads. Release Notes links to the full history. These links and the screenshots linked in this guide open in the system browser when selected. Close with the title-bar close button or Esc. Select text to copy it.
 
 
 ## Batch candidate status output
@@ -230,6 +245,8 @@ Changing candidate number, editing batch input or closing inspection clears old 
 
 Use the Previous candidate details / Next candidate details icons in the fixed bottom navigation bar to browse in the same window and synchronize the batch-page index. The corresponding button is disabled at either boundary. Switching retains the free/occupied CIDR category, clears the old report and computes details for the current candidate. Duplicate candidates remain separate items, and switching during a save rejects the old output. For example, with `::3/126`, `::4/126`, `::3/126`, Next moves from item 1 to item 2 and then item 3, preserving the distinct physical lines of the duplicate entries.
 
+First and Last move to either end of the list. Enter an index from 1 through the candidate count and press Enter or click Go. The total count appears on the right. Invalid or out-of-range input is marked while the current report remains visible.
+
 ## Import batch candidates
 
 The folder icon below Batch Availability input imports UTF-8 TXT/CIDR (BOM allowed) or planning-project JSON. JSON imports list text only, without restoring the parent network, allocation parameters, result tab or baseline. Comments, blank lines and duplicates are retained. Click Check after import to generate results.
@@ -241,8 +258,6 @@ Example: import a TXT containing `# candidates`, `::3/126` and `::4/126`. The ba
 Only ordinary files are imported. Devices and pipes are rejected; retry after writing finishes if a file changes or is replaced during reading. Ordinary files on network shares may still be delayed by networking or filesystem behavior; this policy does not provide network access timeouts.
 
 The planning JSON container is limited to 7 MiB to allow JSON escaping; its imported list still has the 1 MiB UTF-8 text limit.
-
-The bottom bar uses the same icon style as Subnet Results. First/Last moves to either boundary. Enter an index from 1 through the candidate count, then press Enter or click Go. For example, `3` opens item 3; the total count appears on the right. Invalid or out-of-range input is marked without changing the report. The bar stays below the report and does not scroll with it.
 
 ## Browse candidate details by status
 
@@ -276,7 +291,7 @@ The existing detail report copy/save controls include both baseline availability
 
 ## Export the Current Range as CSV
 
-After a batch candidate check in Subnet List → Query → Batch Candidates, open candidate details, choose Browse, then Report → Save current range as CSV. The default filename is `IPv6_BatchRange_<category>.csv`. A missing extension is completed with `.csv`; other extensions are rejected. Empty ranges disable output.
+After a batch candidate check in Subnet List → Query → Batch Availability, open candidate details, choose Browse, then Report → Save current range as CSV. The default filename is `IPv6_BatchRange_<category>.csv`. A missing extension is completed with `.csv`; other extensions are rejected. Empty ranges disable output.
 
 Each candidate becomes one data record. Columns are: candidate index, original line, original input, normalized network, availability, occupied addresses, free addresses, overlapping candidate records (all candidates), and host bits normalized. Indices start at 1; physical lines include comments and blank lines. Input order and duplicates are retained. Overlap counts still refer to all candidates, including those outside the filter. No summary row is added.
 
@@ -296,9 +311,9 @@ Occupied/free address-count columns are explicitly text cells. **Opening XLSX di
 
 For example, check `::/0` against an empty baseline and export All candidates. The free-count cell retains `340282366920938463463374607431768211456`. The earlier partly occupied example exports only original candidates 1 and 3, including both duplicates. As with CSV/TXT, cancellation, filter changes (including away and back), candidate edits or closing stop pending old output. Overwrite confirmation applies, and changes by another program preserve that program's content.
 
-Choose IPv6 and Reverse DNS Conversion under Address Tools → DNS, or IPv6 Address Offset under Address conversion in the sidebar. Tools work independently and do not modify calculation plans, lists, network settings or DNS records. Press Enter in any input or click its calculation icon.
-
 ## IPv6 and Reverse DNS Conversion
+
+Choose IPv6 and Reverse DNS Conversion under Address Tools → DNS in the sidebar.
 
 | Setting / action | Meaning | Example |
 |---|---|---|
@@ -314,6 +329,8 @@ This converts addresses and names only. It does not look up hostnames, contact D
 
 
 ## IPv6 Address Offset
+
+Choose IPv6 Address Offset under Address Tools → Address conversion in the sidebar.
 
 | Setting / action | Meaning | Example |
 |---|---|---|
@@ -399,19 +416,19 @@ Use an address range such as `::3 - ::8` to filter by two inclusive endpoints. C
 
 ## NAT64 address conversion
 
-In Address Tools, select the conversion direction, enter an aligned NAT64 prefix and one address, then click the calculation icon or press Enter. Prefix lengths /32, /40, /48, /56, /64 and /96 are supported. Right-click the result to copy the converted address or full report. Editing either input or changing direction clears the old result.
+Choose NAT64 address conversion under Address Tools → NAT64. Select the conversion direction, enter an aligned NAT64 prefix and one address, then click the calculation icon or press Enter. Prefix lengths /32, /40, /48, /56, /64 and /96 are supported. Right-click the result to copy the converted address or full report. Editing either input or changing direction clears the old result.
 
 Example: enter prefix `64:ff9b::/96` and IPv4 `192.0.2.33`; the result is `64:ff9b::c000:221`. To extract, select the reverse direction and enter that IPv6 address with the same prefix; the result is `192.0.2.33`. This documentation address is for conversion examples; do not deploy it using the well-known prefix. The reserved octet at bits 64 to 71 must be zero. In a /96 layout this octet is part of the prefix, which is checked before conversion. RFC 6052 permits extraction with a warning when the reserved suffix is nonzero. This tool does not configure NAT64 or DNS64 or check network connectivity.
 
 ## Parent prefix from demand
 
-Open Address Tools → Parent prefix from demand. Enter the required **subnet count** (not address count), the prefix of each subnet (0–128, default 64), and extra reserve (an integer percentage 0–100, default 0). Extra reserve is added to the original demand and rounded up. Click the calculation icon or press Enter. Right-click to copy the minimum prefix or complete report; use Save to write the report as TXT. Editing any field clears old output.
+Open Address Tools → Planning and ULA → Parent prefix from demand. Enter the required **subnet count** (not address count), the prefix of each subnet (0–128, default 64), and extra reserve (an integer percentage 0–100, default 0). Extra reserve is added to the original demand and rounded up. Click the calculation icon or press Enter. Right-click to copy the minimum prefix or complete report; use Save to write the report as TXT. Editing any field clears old output.
 
 Example: 300 subnets of /64 with 10% extra reserve require 330 subnets. The minimum parent is /55 (512 /64 subnets; 182 spare after reserve). The optional nibble-aligned /52 holds 4,096 /64 subnets. Alignment is an alternative, not a mandatory allocation rule. These results do not select a network address or allocate resources.
 
 ## Subnet reverse DNS zones
 
-Enter an IPv6 CIDR in Address Tools → Subnet reverse DNS zones. Host bits are normalized to the network. Aligned prefixes generate one `ip6.arpa` zone; other prefixes split exactly into at most eight zones at the next nibble boundary. Right-click to copy the pure zone list or full report; Save writes the pure list as UTF-8 TXT, one name per line. Input changes invalidate both copying and saving.
+Open Address Tools → DNS → Subnet reverse DNS zones and enter an IPv6 CIDR. Host bits are normalized to the network. Aligned prefixes generate one `ip6.arpa` zone; other prefixes split exactly into at most eight zones at the next nibble boundary. Right-click to copy the pure zone list or full report; Save writes the pure list as UTF-8 TXT, one name per line. Input changes invalidate both copying and saving.
 
 Example: `2001:db8:abcd::/48` produces `d.c.b.a.8.b.d.0.1.0.0.2.ip6.arpa`; `2001:db8:abcd::/57` produces eight /60 zones without extending coverage. `/0` produces `ip6.arpa`; `/128` produces the full 32-label reverse name. This is zone-name planning, not DNS delegation, DNS querying or PTR creation. See [RFC 3596](https://www.rfc-editor.org/rfc/rfc3596.html).
 
@@ -421,7 +438,7 @@ The non-global IPv4 deployment warning follows **RFC 6052 Section 3.1**. As chec
 
 ## Site prefix comparison
 
-Open Address Tools → Site prefix comparison.
+Open Address Tools → Planning and ULA → Site prefix comparison.
 
 - **Parent network**: an IPv6 CIDR, default `2001:db8:abcd::/48`. Host bits are normalized. Use allocated space for actual planning; documentation addresses are examples only.
 - **Requested site count**: default 16; a decimal integer from 1 to 2^128, at most 39 digits. This counts sites, not addresses per site.
@@ -460,11 +477,11 @@ Choose Batch NAT64 conversion under Address Tools → NAT64 in the sidebar. Its 
 
 **Example:** With `64:ff9b::/96`, enter `192.0.2.33` and `198.51.100.7` on separate lines. The results are `64:ff9b::c000:221` and `64:ff9b::c633:6407`. Switch to extraction and paste both IPv6 addresses to recover the original list. These IPv4 examples are documentation addresses, so the report retains deployment restrictions. Format conversion does not prove NAT64 reachability.
 
-![Batch NAT64 conversion](../screenshots/nat64_batch_en_US_light.png)
+[View the Batch NAT64 screenshot in your browser](https://github.com/tigerJX95/IPv6SubnetCalculator/blob/main/docs/screenshots/nat64_batch_en_US_light.png)
 
 ## ULA prefixes and subnet lookup
 
-This tool uses the locally assigned address structure in [RFC 4193](https://www.rfc-editor.org/rfc/rfc4193.html): the fd prefix, 40-bit Global ID, 16-bit Subnet ID and 64-bit interface ID.
+Choose ULA prefixes and subnet lookup under Address Tools → Planning and ULA. This tool uses the locally assigned address structure in [RFC 4193](https://www.rfc-editor.org/rfc/rfc4193.html): the fd prefix, 40-bit Global ID, 16-bit Subnet ID and 64-bit interface ID.
 
 | Setting or action | Description and example |
 | --- | --- |
@@ -479,4 +496,4 @@ This tool uses the locally assigned address structure in [RFC 4193](https://www.
 
 Random generation provides probabilistic uniqueness without central registration or a guarantee against conflicts. Use Subnet List or two-network analysis to check overlap before merging sites. ULA does not imply Internet reachability or replace a firewall.
 
-![ULA prefixes and subnet lookup](../screenshots/ula_en_US_light.png)
+[View the ULA subnet lookup screenshot in your browser](https://github.com/tigerJX95/IPv6SubnetCalculator/blob/main/docs/screenshots/ula_en_US_light.png)

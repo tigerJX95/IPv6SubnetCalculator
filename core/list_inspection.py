@@ -6,7 +6,7 @@ from ipaddress import IPv6Address, IPv6Network
 from core.localized_text import text as tx, join_text as jt
 from core.ipv6_core import validate_ipv6_address, InputError
 from core.subnet_planning import _records, _union, _cidrs
-from core.subnet_list import MAX_LIST_RECORDS
+from core.subnet_list import MAX_LIST_RECORDS, _check_stop
 
 
 @dataclass(frozen=True)
@@ -35,11 +35,12 @@ def coverage_cidrs(ranges):
     return CidrOutput(tuple(details), count)
 
 
-def difference(first, second):
+def difference(first, second, *, stop=None):
     """Subtract sorted disjoint inclusive intervals in linear time."""
     result = []
     j = 0
     for start, end in first:
+        _check_stop(stop)
         while j < len(second) and second[j][1] < start:
             j += 1
         cursor, k = start, j

@@ -695,6 +695,23 @@ class ReleaseCheck(QObject):
                 self.require(allocation.result is suggested and page.editor.toPlainText()=='::/127\n::2/127','Language switch changed allocation state')
                 self.application.language_manager.apply('zh_CN',persist=False)
                 self.checks.append('aligned_allocation_exact_capacity_bilingual_snapshot')
+                self.phase = 'planning_mixed_allocation'
+                allocation.mode.setCurrentIndex(1)
+                allocation.demand_input.setPlainText('/128 2 Hosts\n/126 1 Site')
+                allocation.generate()
+            elif self.phase == 'planning_mixed_allocation':
+                from services.language_service import display
+                allocation = page.planning.allocation
+                self.require(kind == 'ok' and allocation.result is result, 'Mixed allocation did not complete')
+                self.require(result.cidr_text() == '::8/128\n::9/128\n::4/126', 'Mixed allocation order or alignment mismatch')
+                self.require(result.remaining_addresses == 6, 'Mixed allocation capacity mismatch')
+                self.application.language_manager.apply('en_US', persist=False)
+                self.require('IPv6 Multi-size Subnet Allocation Report' in display(result.as_text()), 'English mixed allocation report missing')
+                self.application.language_manager.apply('zh_CN', persist=False)
+                allocation.demand_input.clear()
+                self.require(allocation.result is None and not allocation.append_button.isEnabled(), 'Stale mixed allocation output retained')
+                allocation.mode.setCurrentIndex(0)
+                self.checks.append('mixed_allocation_order_capacity_and_output_invalidation')
                 self.phase = 'planning_aggregate'
                 page.start_planning('aggregate')
             elif self.phase == 'planning_aggregate':

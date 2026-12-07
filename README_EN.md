@@ -1,11 +1,14 @@
 [简体中文](README.md) | **English**
 
-# 🌐 IPv6 Subnet Calculator V1.42
+# 🌐 IPv6 Subnet Calculator V1.43
 
-## V1.42 NAT64 prefix validation · 2026-12-11
+## V1.43 Multi-size subnet allocation
 
-- Fix single-address and batch NAT64 conversion in both directions to reject /96 prefixes with a nonzero reserved octet at bits 64–71 and show a prefix error.
-- Exclude invalid /96 candidates during offline Pref64 discovery. Valid samples in mixed input retain their original line numbers.
+- Request several prefix lengths in one parent network from Subnet List → Allocation. Larger blocks are placed first, and the preview groups results by request line and shows remaining capacity.
+- Identify the request line and cause when capacity is insufficient. Complete previews support CIDR copying, TXT reports and confirmed appends.
+- Show the three latest versions in About with specific changes for each. The summaries are readable offline.
+- Select View full update history to open the project's English history in the default browser.
+- Complete the bilingual About documentation and correct tool paths, screenshot links and third-party runtime versions.
 
 [Update History](docs/HISTORY_EN.md)
 
@@ -82,6 +85,7 @@ IPv6SubnetCalculator is an offline IPv6 subnet calculator for Windows. It analyz
 
 ## 🧩 Subnet Allocation Suggestions
 
+- **Multi-size allocation**: Choose Multi-size allocation and enter a prefix, count and optional purpose on each line. Larger blocks are placed first. The results retain request lines and purposes, with up to 5,000 suggestions per batch.
 - **Capacity by prefix**: Calculate the parent network and occupied list in Subnet List → Free Space, then open Allocation and enter a target prefix and requested count. Capacity counts complete, aligned CIDR blocks rather than dividing total free addresses by block size.
 - **Bounded suggestions**: Generate 1–5,000 candidate CIDRs in ascending address order. Requests exceeding capacity produce no partial suggestions. Exact integer counts support the full IPv6 space without enumerating addresses.
 - **Copy and save**: Icons copy suggested CIDRs or a capacity report, or save TXT files. Reports use the interface language at save time.

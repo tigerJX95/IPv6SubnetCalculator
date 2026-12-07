@@ -16,15 +16,27 @@
 # along with IPv6SubnetCalculator. If not, see <https://www.gnu.org/licenses/>.
 
 """关于窗口文档边界、错误提示及打包资源指纹。"""
+import re
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from app_info import resource_path
 from services.about_content import read_document, program_information, HELP_DOCUMENT, LEGAL_DOCUMENT
 from services.build_info import source_digest
 
 
 class AboutContentTests(unittest.TestCase):
+    def test_component_overviews_show_the_packaged_runtime_versions(self):
+        requirements = resource_path('requirements.txt').read_text(encoding='utf-8')
+        expected = re.findall(r'^PyQt6(?:-Qt6|-sip)?==([\d.]+)$', requirements, re.M)
+        self.assertEqual(len(expected), 3)
+        for filename in ('COMPONENTS.md', 'COMPONENTS_EN.md'):
+            with self.subTest(filename=filename):
+                overview = read_document(f'docs/about/{filename}')
+                versions = re.findall(r'^\|[^|]+\|\s+([\d.]+)\s+\|', overview, re.M)
+                self.assertEqual(versions, expected)
+
     def test_runtime_sip_distribution_is_not_generator_version(self):
         from importlib.metadata import version
         self.assertIn('| PyQt6-sip | '+version('PyQt6-sip')+' |', program_information())

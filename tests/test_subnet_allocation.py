@@ -26,8 +26,10 @@ from PyQt6.QtWidgets import QApplication
 from PyQt6.QtTest import QTest
 from app import create_application
 from core.subnet_planning import free_space
-from core.subnet_allocation import suggest_subnets
+from core.subnet_allocation import suggest_subnets, suggest_mixed_subnets
 from core.ipv6_core import InputError
+from core.subnet_list import ListCheckCancelled
+from threading import Event
 from ui.main_window import MainWindow
 from ui.standard_dialogs import QMessageBox
 from services.language_service import display
@@ -96,6 +98,44 @@ class AllocationCoreTests(unittest.TestCase):
                 result=suggest_subnets(free,prefix,min(5,len(starts)) or 1)
                 self.assertEqual(result.capacity,len(starts),(case,prefix))
                 self.assertEqual([int(x.network_address) for x in result.cidrs],starts[:min(5,len(starts))])
+
+
+    def test_mixed_order_groups_and_existing_occupancy(self):
+        free = free_space('2001:db8:1200::/56', '2001:db8:1200::/48')
+        result = suggest_mixed_subnets(free, '# Requests\n/64 3 Infrastructure\n/56 2 Sites\n64 1 Management')
+        self.assertEqual([group.demand.line for group in result.groups], [2, 3, 4])
+        self.assertEqual(result.cidr_text().splitlines(), [
+            '2001:db8:1200:300::/64', '2001:db8:1200:301::/64', '2001:db8:1200:302::/64',
+            '2001:db8:1200:100::/56', '2001:db8:1200:200::/56', '2001:db8:1200:303::/64',
+        ])
+        self.assertEqual(result.remaining_addresses, free.free_addresses - 2**73 - 4 * 2**64)
+        self.assertIn('用途：Management', result.as_text())
+
+    def test_mixed_aligned_capacity_and_total_shortage_produce_no_partial_output(self):
+        free = free_space('::8/128\n::a/128\n::c/128\n::e/128', '::/124')
+        for text, explanation in (('125 1\n127 1', '完整且对齐'), ('125 1\n127 3', '总量不足')):
+            with self.subTest(text=text):
+                result = suggest_mixed_subnets(free, text)
+                self.assertEqual(result.shortage.demand.line, 2)
+                self.assertEqual(result.shortage.capacity, 0)
+                self.assertEqual(result.shortage.available_addresses, 4)
+                self.assertIn(explanation, result.as_text())
+                self.assertEqual(result.groups, ())
+                self.assertEqual(result.cidr_text(), '')
+
+    def test_mixed_bounds_and_cancellation(self):
+        free = free_space('', '::/0')
+        result = suggest_mixed_subnets(free, '128 5000')
+        self.assertEqual(len(result.cidrs), 5000)
+        self.assertEqual(result.remaining_addresses, 2**128 - 5000)
+        for text, message in (('# only comment', '至少填写'), ('64 5000\n128 1', '第 2 行'),
+                              ('\n129 2', '第 2 行'), ('64 0', '第 1 行'), ('64', '第 1 行')):
+            with self.subTest(text=text), self.assertRaisesRegex(InputError, message):
+                suggest_mixed_subnets(free, text)
+        stop = Event()
+        stop.set()
+        with self.assertRaises(ListCheckCancelled):
+            suggest_mixed_subnets(free, '128 5000', stop=stop)
 
 
 class AllocationUiTests(unittest.TestCase):
@@ -237,3 +277,78 @@ class AllocationUiTests(unittest.TestCase):
                 self.v.count_input.setText('3');return str(path),''
             with patch('ui.list_output_controller.QFileDialog.getSaveFileName',side_effect=choose):self.page.output_controller.save_allocation()
             self.assertFalse(path.exists())
+
+    def test_mixed_background_report_mode_switch_and_confirmed_append(self):
+        original = self.page.editor.toPlainText()
+        self.w.resize(900, 620)
+        self.w.tabs.setCurrentWidget(self.page)
+        self.page.result_tabs.setCurrentWidget(self.v)
+        self.v.mode.setCurrentIndex(1)
+        self.assertTrue(self.v.demand_input.isVisible())
+        self.assertFalse(self.v.count_input.isVisible())
+        self.v.demand_input.setPlainText('/64 1 Management\n/56 1 Site')
+        self.v.generate()
+        self.assertTrue(self.page.service.busy)
+        self.assertTrue(self.page.cancel_button.isVisible())
+        self.wait_idle()
+        result = self.v.result
+        self.assertEqual(self.page.editor.toPlainText(), original)
+        self.assertEqual(self.v.multi_model.rows[0][2:], (1, 'Management'))
+        self.assertEqual(self.v.multi_model.rows[1][2:], (2, 'Site'))
+        self.assertTrue(self.v.append_button.isEnabled())
+        self.app.language_manager.apply('en_US', persist=False)
+        self.assertIs(self.v.result, result)
+        self.assertIn('Management', display(result.as_text()))
+        self.assertNotRegex(display(result.as_text()), r'[\u4e00-\u9fff]')
+        for theme in ('light', 'dark'):
+            self.app.theme_manager.apply(theme, persist=False)
+            QApplication.processEvents()
+            self.assertTrue(self.v.append_button.isVisible())
+            self.assertGreater(self.v.multi_table.viewport().height(), 35)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'mixed.txt'
+            with patch('ui.list_output_controller.QFileDialog.getSaveFileName', return_value=(str(path), '')):
+                self.page.output_controller.save_allocation(report=True)
+            self.assertIn('Management', path.read_text(encoding='utf-8'))
+        self.v.mode.setCurrentIndex(0)
+        self.assertIsNone(self.v.result)
+        self.assertTrue(self.v.count_input.isVisible())
+        self.v.mode.setCurrentIndex(1)
+        self.v.generate()
+        self.wait_idle()
+        with patch('ui.allocation_view.QMessageBox.question', return_value=QMessageBox.StandardButton.Yes):
+            self.v.append()
+        self.wait_idle()
+        self.assertEqual(self.page.editor.toPlainText(), original + str(result.cidr_text()) + '\n')
+        self.assertEqual(self.p.free_result.free_addresses, result.remaining_addresses)
+        self.assertIsNone(self.v.result)
+
+    def test_mixed_cancel_shortage_and_stale_confirmation(self):
+        self.v.mode.setCurrentIndex(1)
+        demands = '64 1 Management\n56 1 Site'
+        self.v.demand_input.setPlainText(demands)
+        self.v.generate()
+        self.page.cancel()
+        self.wait_idle()
+        self.assertEqual(self.v.demand_input.toPlainText(), demands)
+        self.assertIsNone(self.v.result)
+        self.v.demand_input.setPlainText('48 1')
+        self.v.generate()
+        self.wait_idle()
+        self.assertIsNotNone(self.v.result.shortage)
+        self.assertFalse(self.v.append_button.isEnabled())
+        self.assertFalse(self.page.output_controller.actions['allocation_cidrs'].isEnabled())
+        self.assertTrue(self.page.output_controller.actions['allocation_report'].isEnabled())
+        self.v.demand_input.setPlainText(demands)
+        self.v.generate()
+        self.wait_idle()
+        original = self.page.editor.toPlainText()
+
+        def revise(*args):
+            self.v.demand_input.setPlainText('64 2')
+            return QMessageBox.StandardButton.Yes
+
+        with patch('ui.allocation_view.QMessageBox.question', side_effect=revise):
+            self.v.append()
+        self.assertEqual(self.page.editor.toPlainText(), original)
+        self.assertIsNone(self.v.result)
