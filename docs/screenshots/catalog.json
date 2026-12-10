@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.38",
+  "version": "1.44",
   "images": {
     "docs/screenshots/calculation_zh_CN_light.png": {
       "language": "zh_CN",
@@ -617,6 +617,14 @@
     "docs/screenshots/query_entry_en_US_dark.png": {
       "language": "en_US",
       "sha256": "fbf994a41d462d96247802469948a493700fbbe2528070bd4f75cd9027672e1f"
+    },
+    "docs/screenshots/site_assignments_zh_CN_light.png": {
+      "language": "zh_CN",
+      "sha256": "22d8e22c79321dfb91543c56389ea3d68e62a190b785479e69b39afe9314ee7b"
+    },
+    "docs/screenshots/site_assignments_en_US_dark.png": {
+      "language": "en_US",
+      "sha256": "011882ce241b428bf2153597e2db93b542b6585b4c2fba08eb471f550eb39994"
     }
   }
 }

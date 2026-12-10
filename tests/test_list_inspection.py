@@ -7,11 +7,13 @@ from pathlib import Path
 from ipaddress import IPv6Address, summarize_address_range
 from unittest.mock import patch
 from PyQt6.QtCore import QSettings, QCoreApplication, QEvent
-from PyQt6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QApplication, QTabWidget
 from app import create_application
 from core.ipv6_core import InputError
 from core.list_inspection import lookup_address, compare_coverage, size
 from core.planning_project import PlanningProject
+from core.project_review import review_projects
+from core.localized_text import text as tx
 from services.project_storage import save_project
 from ui.main_window import MainWindow
 from ui.list_inspection_dialog import ListInspectionDialog
@@ -19,6 +21,34 @@ from ui.standard_dialogs import QMessageBox
 
 
 class InspectionCoreTests(unittest.TestCase):
+    def test_project_review_distinguishes_split_entries_from_coverage(self):
+        first = PlanningProject('2001:db8::/56', '2001:db8::1/48', '056', '001')
+        second = PlanningProject('2001:DB8:0:80::/57\n2001:db8::/57', '2001:0db8::/48', '/57', '2')
+        result = review_projects(first, second)
+        self.assertEqual(tuple(map(str, result.added)), ('2001:db8::/57', '2001:db8:0:80::/57'))
+        self.assertEqual(tuple(map(str, result.removed)), ('2001:db8::/56',))
+        self.assertEqual((result.coverage.added, result.coverage.removed), ((), ()))
+        self.assertEqual(result.changes, ('目标前缀：/56 → /57', '请求数量：1 → 2'))
+        report = result.as_text('before.json', 'after.json')
+        self.assertIn('地址覆盖汇总', report)
+        self.assertIn('覆盖相同：是', report)
+
+    def test_project_review_normalizes_reordered_entries_and_handles_drafts(self):
+        first = PlanningProject('::3/127\n::5/128', '', '/064', '0002', 2)
+        second = PlanningProject('# moved\n::5/128\n::2/127\n::5/128', 'draft', '64', '2', 4)
+        result = review_projects(first, second)
+        self.assertEqual((result.added, result.removed, result.unchanged), ((), (), 2))
+        self.assertEqual(result.changes, ('父网段：未填写 → draft',))
+        self.assertEqual(size(result.coverage.common), 3)
+        third = PlanningProject('::5/128\n::6/128', 'draft', '64', '2')
+        result = review_projects(second, third)
+        self.assertEqual((size(result.coverage.added), size(result.coverage.removed)), (1, 2))
+        invalid = PlanningProject('# draft\ninvalid', '', '', '')
+        with self.assertRaisesRegex(InputError, '对比项目.*第 2 行'):
+            review_projects(first, invalid)
+        with self.assertRaisesRegex(InputError, '基准项目.*第 2 行'):
+            review_projects(invalid, first)
+
     def test_lookup_longest_prefix_and_original_line_numbers(self):
         result = lookup_address('# comment\n\n::/0\n::/64\n::1/128\n::1/128', '::1')
         self.assertEqual([r.line for r in result.matches], [5, 6, 4, 3])
@@ -108,6 +138,45 @@ class InspectionUiTests(unittest.TestCase):
         self.w.close(); self.w.deleteLater()
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         QApplication.processEvents()
+
+    def test_project_review_open_compare_save_and_reject_stale_report(self):
+        panel = self.d.project_review
+        tabs = self.d.findChild(QTabWidget)
+        self.assertEqual(tabs.tabText(tabs.indexOf(panel)), '规划项目变更复核')
+        tabs.setCurrentWidget(panel)
+        self.assertFalse(panel.run_button.isEnabled())
+        before = self.page.project_controller.snapshot()
+        first = Path(self.tmp.name)/'review-before.json'
+        second = Path(self.tmp.name)/'review-after.json'
+        error = Path(self.tmp.name)/'review-invalid.json'
+        save_project(first, PlanningProject('::/127', '::/0', '127', '1'))
+        save_project(second, PlanningProject('::/128\n::1/128', '::/0', '128', '2'))
+        error.write_text('{', encoding='utf-8')
+        for side, path in [('baseline', first), ('candidate', second)]:
+            with patch('ui.project_review_panel.QFileDialog.getOpenFileName', return_value=(str(path), '')):
+                self.assertTrue(panel.open_project(side, tx('选择基准项目')))
+        self.assertTrue(panel.run())
+        self.app.language_manager.apply('en_US', persist=False)
+        self.assertIn('Identical coverage: Yes', panel.report.toPlainText())
+        self.assertIn('Added: 2. Removed: 1. Unchanged: 0.', panel.report.toPlainText())
+        with patch.object(self.page.clipboard, 'copy_text', return_value=True) as copied:
+            panel.copy()
+        self.assertEqual(copied.call_args.args[0], panel.result)
+        with patch('ui.list_output_controller.QFileDialog.getSaveFileName', return_value=(str(self.path), '')):
+            panel.save()
+        self.assertIn(second.name, self.path.read_text(encoding='utf-8'))
+        self.path.unlink()
+
+        def change_project(*_args, **_kwargs):
+            with patch('ui.project_review_panel.QFileDialog.getOpenFileName', return_value=(str(error), '')):
+                self.assertFalse(panel.open_project('candidate', tx('选择对比项目')))
+            return str(self.path), ''
+        with patch('ui.list_output_controller.QFileDialog.getSaveFileName', side_effect=change_project):
+            panel.save()
+        self.assertFalse(self.path.exists())
+        self.assertFalse(panel.run_button.isEnabled())
+        self.assertFalse(panel.copy_button.isEnabled())
+        self.assertEqual(self.page.project_controller.snapshot(), before)
 
     def test_lookup_and_comparison_do_not_modify_project(self):
         before = self.page.project_controller.snapshot()

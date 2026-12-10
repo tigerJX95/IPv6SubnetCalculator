@@ -1,14 +1,13 @@
 [简体中文](README.md) | **English**
 
-# 🌐 IPv6 Subnet Calculator V1.43
+# 🌐 IPv6 Subnet Calculator V1.44
 
-## V1.43 Multi-size subnet allocation
+## V1.44 Site prefix assignment and project review · 2026-12-10
 
-- Request several prefix lengths in one parent network from Subnet List → Allocation. Larger blocks are placed first, and the preview groups results by request line and shows remaining capacity.
-- Identify the request line and cause when capacity is insufficient. Complete previews support CIDR copying, TXT reports and confirmed appends.
-- Show the three latest versions in About with specific changes for each. The summaries are readable offline.
-- Select View full update history to open the project's English history in the default browser.
-- Complete the bilingual About documentation and correct tool paths, screenshot links and third-party runtime versions.
+- Added Project change review to the Subnet List lookup window. Compare two planning project JSON files to see changes to the parent network, target prefix and requested count, along with added or removed CIDR entries and changes in address coverage. Copy the report or save it as TXT.
+- After comparing site prefixes under Address Tools → Planning and ULA, select a prefix length and enter site names or IDs. The table assigns aligned free prefixes in input order, using occupied ranges copied from Subnet List.
+- See the remaining capacity or the exact shortfall. Copy the table or save a TXT report. Plain CIDRs can also be copied or saved separately for reimport.
+- Correct the V1.42 date to 2026-12-07 in both languages in the update history and the app. The sidebar defaults to expanded, remembers manual choices and can still collapse automatically in narrow windows.
 
 [Update History](docs/HISTORY_EN.md)
 
@@ -150,11 +149,13 @@ Existing files require overwrite confirmation. If another program changes the de
 
 ![Site prefix comparison](docs/screenshots/site_prefixes_en_US_light.png)
 
+![Site prefix assignment table](docs/screenshots/site_assignments_en_US_dark.png)
+
 ![Offline Pref64 identification](docs/screenshots/pref64_discovery_en_US_light.png)
 
 ## 📦 Download and Usage
 
-Download `IPv6SubnetCalculator_V1.40.exe` directly from Assets on GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest). Run the downloaded executable; no additional runtime setup is required. Enter a network and target prefix, then click the calculation icon; the application switches to Results when complete.
+Download `IPv6SubnetCalculator_V1.44.exe` directly from Assets on GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest). Run the downloaded executable; no additional runtime setup is required. Enter a network and target prefix, then click the calculation icon; the application switches to Results when complete.
 
 Press F1 or use the top-bar information icon for built-in help, license texts and legal notices.
 

@@ -109,25 +109,40 @@ class CoverageComparison:
             raise ValueError('Unknown coverage category')
         return coverage_cidrs(getattr(self, category))
 
-    def as_text(self):
-        lines = [tx('IPv6 清单覆盖差异报告'),
-                 tx('基准：当前清单快照；对比：输入或导入的清单。'),
-                 tx('基准覆盖地址数：{0:,}', size(self.baseline)),
-                 tx('对比覆盖地址数：{0:,}', size(self.candidate)),
-                 tx('新增地址数：{0:,}', size(self.added)),
-                 tx('移除地址数：{0:,}', size(self.removed)),
-                 tx('共同覆盖地址数：{0:,}', size(self.common)),
-                 tx('覆盖相同：{0}', tx('是') if not self.added and not self.removed else tx('否')),
-                 tx('重复、包含或等价 CIDR 拆分不计为覆盖变化；以下范围均包含首末地址。')]
+    def summary_lines(self):
+        return [
+            tx('基准覆盖地址数：{0:,}', size(self.baseline)),
+            tx('对比覆盖地址数：{0:,}', size(self.candidate)),
+            tx('新增地址数：{0:,}', size(self.added)),
+            tx('移除地址数：{0:,}', size(self.removed)),
+            tx('共同覆盖地址数：{0:,}', size(self.common)),
+            tx('覆盖相同：{0}', tx('是') if not self.added and not self.removed else tx('否')),
+        ]
+
+    def range_details(self):
+        lines = [tx('重复、包含或等价 CIDR 拆分不计为覆盖变化；以下范围均包含首末地址。')]
         for heading, ranges in [(tx('新增覆盖范围：'), self.added),
                                 (tx('移除覆盖范围：'), self.removed),
                                 (tx('共同覆盖范围：'), self.common)]:
             lines.extend(['', heading, *range_lines(ranges)])
-        return jt('\n', lines)
+        return lines
+
+    def as_text(self):
+        return jt('\n', [
+            tx('IPv6 清单覆盖差异报告'),
+            tx('基准：当前清单快照；对比：输入或导入的清单。'),
+            *self.summary_lines(), *self.range_details(),
+        ])
 
 
 def compare_coverage(baseline, candidate):
-    first = _union(_records(baseline, None, allow_empty=True), None)
-    second = _union(_records(candidate, None, allow_empty=True), None)
+    first = _records(baseline, None, allow_empty=True)
+    second = _records(candidate, None, allow_empty=True)
+    return compare_record_coverage(first, second)
+
+
+def compare_record_coverage(baseline, candidate):
+    first = _union(baseline, None)
+    second = _union(candidate, None)
     added, removed = difference(second, first), difference(first, second)
     return CoverageComparison(first, second, added, removed, difference(first, removed))

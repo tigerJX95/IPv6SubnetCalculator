@@ -58,7 +58,7 @@ class AddressToolsPage(QWidget):
     relation_transfer_requested = pyqtSignal(str, object)
     tool_changed = pyqtSignal(str)
 
-    def __init__(self, clipboard, parent=None):
+    def __init__(self, clipboard, parent=None, *, occupied_text=None):
         super().__init__(parent)
         self.setObjectName('AddressToolsPage')
         self.clipboard = clipboard
@@ -215,7 +215,7 @@ class AddressToolsPage(QWidget):
         for panel in (self.prefix_demand_panel, self.reverse_zones_panel):
             panel.feedback.connect(self.feedback)
             body.addWidget(panel)
-        self.site_prefix_panel = SiteDiscoveryPanel(clipboard)
+        self.site_prefix_panel = SiteDiscoveryPanel(clipboard, occupied_text=occupied_text)
         self.pref64_discovery_panel = SiteDiscoveryPanel(clipboard, discovery=True)
         for panel in (self.site_prefix_panel, self.pref64_discovery_panel):
             panel.feedback.connect(self.feedback)

@@ -17,6 +17,7 @@ from ui.localized_widgets import QDialog, QLabel, QLineEdit, QPlainTextEdit, QTe
 from ui.widgets import IconButton
 from ui.fonts import data_font
 from ui.input_feedback import bind_input, mark_invalid, clear_invalid
+from ui.project_review_panel import ProjectReviewPanel
 
 
 class InspectionPanel(QWidget):
@@ -786,6 +787,8 @@ class ListInspectionDialog(QDialog):
         tabs.addTab(self.availability, tx('网段可用性'))
         self.batch_availability = BatchAvailabilityPanel(page, source)
         tabs.addTab(self.batch_availability, tx('批量可用性'))
+        self.project_review = ProjectReviewPanel(page)
+        tabs.addTab(self.project_review, tx('规划项目变更复核'))
         # Keep translated tabs reachable at the minimum window width.
         tabs.setUsesScrollButtons(True)
         layout.addWidget(tabs)
