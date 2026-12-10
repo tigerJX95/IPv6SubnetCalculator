@@ -1,21 +1,19 @@
 # 版本更新 / Release Notes
 
-## V1.43 多规格子网分配
+## V1.44 站点前缀分配与规划项目复核 · 2026-12-10
 
-- 在「子网清单 → 分配建议」新增多规格分配。同一父网段可混合申请多种前缀，优先安排较大的地址块，并按需求行显示预览和剩余容量。
-- 容量不足时指出对应需求行和原因。完整预览支持复制 CIDR、保存 TXT 报告和确认追加。
-- 「版本更新」只展示最近三个版本，每版列出具体改动，摘要可离线查看。
-- 点击「查看完整更新历史」可在默认浏览器中打开项目的中文历史文档。
-- 补齐关于窗口的双语说明，订正使用入口、截图链接以及第三方运行库版本。
+- 在子网清单的查询窗口新增「规划项目变更复核」。选择两份规划项目 JSON，可一次检查父网段、目标前缀和请求数量的变化、CIDR 条目增减及地址覆盖差异。支持复制和保存 TXT 报告。
+- 在「地址工具 → 规划与 ULA → 站点前缀方案对比」完成比较后，可选择前缀长度，按站点名称或编号生成分配表。自动带入当前子网清单的占用记录，按输入顺序分配对齐的空闲前缀。
+- 显示剩余容量，容量不足时报告缺口。分配表可复制或保存为 TXT，纯 CIDR 清单也可单独复制、保存并重新导入。
+- 将 V1.42 在中英文更新历史及软件内的日期订正为 2026-12-07。明确侧栏默认展开，记住手动选择，窄窗口仍可自动收起。
 
 [历史更新](HISTORY.md)
 
-## V1.43 Multi-size subnet allocation
+## V1.44 Site prefix assignment and project review · 2026-12-10
 
-- Request several prefix lengths in one parent network from Subnet List → Allocation. Larger blocks are placed first, and the preview groups results by request line and shows remaining capacity.
-- Identify the request line and cause when capacity is insufficient. Complete previews support CIDR copying, TXT reports and confirmed appends.
-- Show the three latest versions in About with specific changes for each. The summaries are readable offline.
-- Select View full update history to open the project's English history in the default browser.
-- Complete the bilingual About documentation and correct tool paths, screenshot links and third-party runtime versions.
+- Added Project change review to the Subnet List lookup window. Compare two planning project JSON files to see changes to the parent network, target prefix and requested count, along with added or removed CIDR entries and changes in address coverage. Copy the report or save it as TXT.
+- After comparing site prefixes under Address Tools → Planning and ULA, select a prefix length and enter site names or IDs. The table assigns aligned free prefixes in input order, using occupied ranges copied from Subnet List.
+- See the remaining capacity or the exact shortfall. Copy the table or save a TXT report. Plain CIDRs can also be copied or saved separately for reimport.
+- Correct the V1.42 date to 2026-12-07 in both languages in the update history and the app. The sidebar defaults to expanded, remembers manual choices and can still collapse automatically in narrow windows.
 
 [Update History](HISTORY_EN.md)

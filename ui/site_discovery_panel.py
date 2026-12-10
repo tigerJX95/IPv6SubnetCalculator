@@ -10,6 +10,7 @@ from core.ipv6_core import InputError
 from core.localized_text import text as tx
 from ui.input_feedback import bind_input, clear_invalid, mark_invalid
 from ui.widgets import IconButton
+from ui.site_assignment_dialog import SiteAssignmentDialog
 from ui.fonts import data_font
 from ui.list_output_controller import save_output
 
@@ -17,7 +18,7 @@ from ui.list_output_controller import save_output
 class SiteDiscoveryPanel(QGroupBox):
     feedback = pyqtSignal(object, str)
 
-    def __init__(self, clipboard, *, discovery=False):
+    def __init__(self, clipboard, *, discovery=False, occupied_text=None):
         super().__init__(tx('Pref64 离线识别') if discovery else tx('站点前缀方案对比'))
         self.clipboard, self.discovery, self.result = clipboard, discovery, None
         layout = QGridLayout(self)
@@ -53,6 +54,11 @@ class SiteDiscoveryPanel(QGroupBox):
         self.save_button = IconButton('save_plan', tx('保存完整工具报告为 TXT'))
         actions.addWidget(self.run_button)
         actions.addWidget(self.save_button)
+        if not discovery:
+            self.occupied_text = occupied_text
+            self.assignment_button = IconButton('free_space', tx('打开站点前缀分配表'))
+            self.assignment_button.clicked.connect(self.open_assignment)
+            actions.addWidget(self.assignment_button)
         actions.addStretch()
         layout.addLayout(actions, len(fields)*2, 0)
         self.hint = QLabel(tx('离线分析 RFC 7050 格式候选；不查询 DNS、不检查服务真实性。') if discovery
@@ -81,6 +87,8 @@ class SiteDiscoveryPanel(QGroupBox):
     def invalidate(self, *_args):
         self.result = None
         self.report.setPlainText('')
+        if not self.discovery:
+            self.assignment_button.setEnabled(False)
         for item in (self.save_button, self.copy_report_action, self.copy_prefixes_action):
             item.setEnabled(False)
         for field in self.inputs.values():
@@ -99,10 +107,22 @@ class SiteDiscoveryPanel(QGroupBox):
             return False
         self.report.setPlainText(self.result.as_text())
         self.save_button.setEnabled(True)
+        if not self.discovery:
+            self.assignment_button.setEnabled(any(option.capacity for option in self.result.options))
         self.copy_report_action.setEnabled(True)
         self.copy_prefixes_action.setEnabled(self.discovery and bool(self.result.candidates))
         self.feedback.emit(tx('地址工具处理完成。'), 'success')
         return True
+
+    def open_assignment(self):
+        if self.result is None or not self.assignment_button.isEnabled():
+            return
+        occupied = self.occupied_text() if self.occupied_text else ''
+        dialog = SiteAssignmentDialog(self, self.result, occupied, self.clipboard)
+        try:
+            dialog.exec()
+        finally:
+            dialog.deleteLater()
 
     def copy_report(self):
         if self.result is not None:

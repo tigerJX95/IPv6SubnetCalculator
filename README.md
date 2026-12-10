@@ -1,14 +1,13 @@
 **简体中文** | [English](README_EN.md)
 
-# 🌐 IPv6 子网计算器 V1.43
+# 🌐 IPv6 子网计算器 V1.44
 
-## V1.43 多规格子网分配
+## V1.44 站点前缀分配与规划项目复核 · 2026-12-10
 
-- 在「子网清单 → 分配建议」新增多规格分配。同一父网段可混合申请多种前缀，优先安排较大的地址块，并按需求行显示预览和剩余容量。
-- 容量不足时指出对应需求行和原因。完整预览支持复制 CIDR、保存 TXT 报告和确认追加。
-- 「版本更新」只展示最近三个版本，每版列出具体改动，摘要可离线查看。
-- 点击「查看完整更新历史」可在默认浏览器中打开项目的中文历史文档。
-- 补齐关于窗口的双语说明，订正使用入口、截图链接以及第三方运行库版本。
+- 在子网清单的查询窗口新增「规划项目变更复核」。选择两份规划项目 JSON，可一次检查父网段、目标前缀和请求数量的变化、CIDR 条目增减及地址覆盖差异。支持复制和保存 TXT 报告。
+- 在「地址工具 → 规划与 ULA → 站点前缀方案对比」完成比较后，可选择前缀长度，按站点名称或编号生成分配表。自动带入当前子网清单的占用记录，按输入顺序分配对齐的空闲前缀。
+- 显示剩余容量，容量不足时报告缺口。分配表可复制或保存为 TXT，纯 CIDR 清单也可单独复制、保存并重新导入。
+- 将 V1.42 在中英文更新历史及软件内的日期订正为 2026-12-07。明确侧栏默认展开，记住手动选择，窄窗口仍可自动收起。
 
 [历史更新](docs/HISTORY.md)
 
@@ -146,11 +145,13 @@ IPv6SubnetCalculator 是一款适用于 Windows 的离线 IPv6 子网计算工�
 
 ![站点前缀方案对比](docs/screenshots/site_prefixes_zh_CN_light.png)
 
+![站点前缀分配表](docs/screenshots/site_assignments_zh_CN_light.png)
+
 ![Pref64 离线识别](docs/screenshots/pref64_discovery_zh_CN_light.png)
 
 ## 📦 下载与使用
 
-从 GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest) 的 Assets 中直接下载 `IPv6SubnetCalculator_V1.40.exe`，下载后即可运行，无需另行配置运行环境。输入 IPv6 网络地址与目标前缀，点击计算图标；完成后自动切换到结果页。
+从 GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest) 的 Assets 中直接下载 `IPv6SubnetCalculator_V1.44.exe`，下载后即可运行，无需另行配置运行环境。输入 IPv6 网络地址与目标前缀，点击计算图标；完成后自动切换到结果页。
 
 按 F1 或点击顶部“ⓘ”可查看内置帮助、许可原文与法律责任说明。
 

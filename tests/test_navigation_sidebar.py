@@ -43,6 +43,31 @@ class NavigationSidebarTests(unittest.TestCase):
     setUp = fixtures.AddressRangeUiTests.setUp
     tearDown = fixtures.AddressRangeUiTests.tearDown
 
+    def test_fresh_sidebar_expands_by_default_and_remembers_manual_collapse(self):
+        from ui.navigation_sidebar import NavigationSidebar
+        settings = self.w.navigation.settings
+        key = 'navigation/collapsed'
+        had_key = settings.contains(key)
+        saved = settings.value(key, False, type=bool)
+        settings.remove(key)
+        try:
+            first = NavigationSidebar(self.w)
+            first.adapt_width(1280)
+            self.assertFalse(first.collapsed)
+            first.adapt_width(1000)
+            self.assertTrue(first.collapsed)
+            first.adapt_width(1280)
+            self.assertFalse(first.collapsed)
+            first.toggle.click()
+            restored = NavigationSidebar(self.w)
+            restored.adapt_width(1280)
+            self.assertTrue(restored.collapsed)
+        finally:
+            if had_key:
+                settings.setValue(key, saved)
+            else:
+                settings.remove(key)
+
     def test_all_tools_have_one_visible_section_and_keep_results_on_navigation(self):
         p=self.w.address_tools_page
         p.ula_panel.run();retained=p.ula_panel.result

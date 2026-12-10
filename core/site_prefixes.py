@@ -7,6 +7,8 @@ from core.address_usage import describe_network
 from core.ipv6_core import InputError
 from core.localized_text import text as tx, join_text as jt
 from core.prefix_demand import _integer
+from core.subnet_allocation import AllocationResult, suggest_subnets
+from core.subnet_list import MAX_LIST_RECORDS, validate_list_text
 
 SITE_PREFIXES = (48, 52, 56, 60, 64)
 
@@ -64,3 +66,45 @@ def compare_site_prefixes(network, count='16'):
             last = IPv6Network((int(parent.network_address)+(required-1)*(1 << (128-prefix)), prefix))
         options.append(SiteOption(prefix, capacity, 1 << (64-prefix), first, last))
     return SiteComparison(parent, required, tuple(options))
+
+
+def parse_site_names(text):
+    """Keep the user's site order and reject ambiguous rows before allocation."""
+    names = {}
+    limit = tx('站点清单最多包含 {0:,} 个名称或编号。', MAX_LIST_RECORDS)
+    for line, name in validate_list_text(text, allow_empty=True, limit_message=limit):
+        if len(name) > 128:
+            raise InputError(tx('第 {0} 行的站点名称超过 128 个字符。', line))
+        if not name.isprintable():
+            raise InputError(tx('第 {0} 行的站点名称含不可显示的字符。', line))
+        if name in names:
+            raise InputError(tx('第 {0} 行与第 {1} 行的站点名称重复。', line, names[name]))
+        names[name] = line
+    if not names:
+        raise InputError(tx('请每行输入一个站点名称或编号，最多 {0:,} 个。', MAX_LIST_RECORDS))
+    return tuple(names)
+
+
+@dataclass(frozen=True)
+class SiteAssignment:
+    allocation: AllocationResult
+    rows: tuple[tuple[str, str], ...]
+
+    def table_text(self):
+        return jt('\n', [tx('站点名称或编号') + '\tCIDR',
+                          *(name + '\t' + cidr for name, cidr in self.rows)])
+
+    def as_text(self):
+        return jt('\n', [
+            tx('站点前缀分配表'), tx('父网段：{0}', self.allocation.free.parent),
+            tx('目标前缀：/{0}', self.allocation.prefix),
+            tx('站点数：{0:,}，剩余可分配前缀：{1:,}', len(self.rows), self.allocation.capacity - len(self.rows)),
+            '', self.table_text()])
+
+
+def assign_site_prefixes(free, prefix, names):
+    allocation = suggest_subnets(free, prefix, len(names))
+    if not allocation.sufficient:
+        raise InputError(tx('需要 {0:,} 个站点前缀，可分配 {1:,} 个，还缺 {2:,} 个。',
+                            len(names), allocation.capacity, len(names) - allocation.capacity))
+    return SiteAssignment(allocation, tuple(zip(names, map(str, allocation.cidrs))))

@@ -103,7 +103,7 @@ class ListAnalysis:
         return jt('\n', lines)
 
 
-def validate_list_text(text, *, allow_empty=False):
+def validate_list_text(text, *, allow_empty=False, limit_message=None):
     if not isinstance(text, str):
         raise InputError(tx('清单内容必须是文本。'))
     try:
@@ -122,7 +122,7 @@ def validate_list_text(text, *, allow_empty=False):
     if not entries and not allow_empty:
         raise InputError(tx('请输入每行一个 IPv6 CIDR；空行和以 # 开头的注释会被忽略。'))
     if len(entries) > MAX_LIST_RECORDS:
-        raise InputError(tx('每次最多检查 {0:,} 条网段，请拆分清单。', MAX_LIST_RECORDS))
+        raise InputError(limit_message or tx('每次最多检查 {0:,} 条网段，请拆分清单。', MAX_LIST_RECORDS))
     return entries
 
 

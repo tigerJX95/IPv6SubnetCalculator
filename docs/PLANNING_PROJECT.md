@@ -13,3 +13,9 @@
 Exact fields only; no duplicate keys, NUL, invalid Unicode, nonfinite JSON constants or unsupported versions. File input is capped at 7 MiB to allow JSON escaping of the bounded source text. CIDR correctness is checked when running analysis, not when saving a draft. Derived results are never persisted or trusted. Calculation JSON v1 remains compatible and separate.
 
 仅保存输入；恢复后重新运行清单检查、空闲空间计算及分配建议。使用顶部图标手动保存，关闭或打开其他项目时，如有未保存更改，可选择保存、放弃或取消；取消或保存失败会保留当前工作。文件写入沿用 V1.10 冲突保护与恢复文件机制。
+
+## 规划项目变更复核 / Project change review
+
+在「子网清单 → 查询 → 规划项目变更复核」选择变更前和变更后的两份 JSON。报告对照规划参数、规范化 CIDR 条目和实际地址覆盖。可复制或保存 TXT，当前工作清单和项目文件保持原样。
+
+Under Subnet List → Lookup → Project change review, choose the before and after JSON files. The report compares planning parameters, normalized CIDR entries and address coverage. Copy it or save a TXT report. Both source files and the current workspace retain their contents.

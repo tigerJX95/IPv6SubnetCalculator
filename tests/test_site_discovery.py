@@ -8,13 +8,33 @@ import unittest
 from unittest.mock import patch
 from PyQt6.QtWidgets import QScrollArea
 from core.ipv6_core import InputError
-from core.site_prefixes import compare_site_prefixes
+from core.site_prefixes import compare_site_prefixes, parse_site_names, assign_site_prefixes
+from core.subnet_planning import free_space
+from core.subnet_list import parse_subnet_records
+from ui.site_assignment_dialog import SiteAssignmentDialog
 from core.pref64_discovery import discover_pref64
 from core.nat64 import convert_nat64, PREFIX_LENGTHS
 from tests import test_address_range as fixtures
 
 
 class SiteComparisonTests(unittest.TestCase):
+    def test_site_assignments_skip_partial_occupancy_and_reimport(self):
+        free = free_space('2001:db8::1/64', '2001:db8::/52')
+        names = parse_site_names('West Wing\n# district offices\n\n01')
+        result = assign_site_prefixes(free, 56, names)
+        self.assertEqual(result.rows, (('West Wing', '2001:db8:0:100::/56'), ('01', '2001:db8:0:200::/56')))
+        self.assertEqual(tuple(r.network for r in parse_subnet_records(result.allocation.cidr_text())),
+                         result.allocation.cidrs)
+        with self.assertRaisesRegex(InputError, '还缺 1 个'):
+            assign_site_prefixes(free, 56, [str(i) for i in range(16)])
+
+    def test_site_names_limits_duplicates_and_original_line_numbers(self):
+        for value, message in [('# notes', '请每行'), ('A\n# skip\nA', '第 3 行与第 1 行'),
+                               ('A\tB', '不可显示'), ('X' * 129, '128'),
+                               ('\n'.join(map(str, range(5001))), '5,000')]:
+            with self.subTest(value=value[:12]), self.assertRaisesRegex(InputError, message):
+                parse_site_names(value)
+
     def test_48_pool_16_sites_compares_all_options_and_range(self):
         result = compare_site_prefixes('2001:db8:abcd::1/48', '16')
         self.assertEqual(str(result.network), '2001:db8:abcd::/48')
@@ -130,6 +150,56 @@ class SiteDiscoveryUiTests(unittest.TestCase):
 
     def panels(self):
         return self.w.address_tools_page.site_prefix_panel, self.w.address_tools_page.pref64_discovery_panel
+
+    def test_site_table_uses_current_list_and_invalidates_old_exports(self):
+        panel = self.panels()[0]
+        self.w.subnet_list_page.editor.setPlainText('2001:db8:abcd::/56')
+        self.assertFalse(panel.assignment_button.isEnabled())
+        self.assertTrue(panel.run())
+        self.assertTrue(panel.assignment_button.isEnabled())
+
+        def exercise(dialog):
+            self.assertEqual(dialog.occupied.toPlainText(), self.w.subnet_list_page.editor.toPlainText())
+            dialog.names.setPlainText('A\nB')
+            dialog.prefix.setCurrentIndex(dialog.prefix.findData(56))
+            dialog.generate.click()
+            fixtures.AddressRangeUiTests.wait(self, lambda: not dialog.service.busy)
+            self.assertEqual(dialog.model.rows[0], ('A', '2001:db8:abcd:100::/56'))
+            dialog.copy_cidrs.click()
+            self.assertEqual(self.app.clipboard().text().splitlines()[0], '2001:db8:abcd:100::/56')
+            self.app.language_manager.apply('en_US', persist=False)
+            dialog.copy_table.click()
+            self.assertTrue(self.app.clipboard().text().startswith('Site name or ID\tCIDR\nA\t'))
+            with tempfile.TemporaryDirectory() as folder:
+                dest = Path(folder) / 'sites.txt'
+                with patch('ui.list_output_controller.QFileDialog.getSaveFileName', return_value=(str(dest), '')):
+                    dialog.save_table_action.trigger()
+                self.assertIn('B\t2001:db8:abcd:200::/56', dest.read_text(encoding='utf-8'))
+                cidrs = Path(folder) / 'cidrs.txt'
+                with patch('ui.list_output_controller.QFileDialog.getSaveFileName', return_value=(str(cidrs), '')):
+                    dialog.save_cidrs_action.trigger()
+                self.assertEqual(tuple(r.network for r in parse_subnet_records(cidrs.read_text(encoding='utf-8'))),
+                                 dialog.result.allocation.cidrs)
+            dialog.occupied.setPlainText('2001:db8:abcd::/48')
+            self.assertFalse(dialog.save.isEnabled())
+            dialog.generate.click()
+            fixtures.AddressRangeUiTests.wait(self, lambda: not dialog.service.busy)
+            self.assertIn('shortfall of 2', dialog.status.text())
+            self.assertEqual(dialog.model.rowCount(), 0)
+            self.assertFalse(dialog.copy_cidrs.isEnabled())
+            dialog.occupied.clear()
+            dialog.generate.click()
+            dialog.names.setPlainText('C')
+            fixtures.AddressRangeUiTests.wait(self, lambda: not dialog.service.busy)
+            self.assertIsNone(dialog.result)
+
+        with patch.object(SiteAssignmentDialog, 'exec', exercise):
+            panel.open_assignment()
+        self.assertEqual(self.w.subnet_list_page.editor.toPlainText(), '2001:db8:abcd::/56')
+        panel.inputs['network'].setText('2001:db8::/128')
+        self.assertFalse(panel.assignment_button.isEnabled())
+        self.assertTrue(panel.run())
+        self.assertFalse(panel.assignment_button.isEnabled())
 
     def test_results_independent_and_edits_immediately_invalidate_output(self):
         before = self.w.plan_controller.snapshot()

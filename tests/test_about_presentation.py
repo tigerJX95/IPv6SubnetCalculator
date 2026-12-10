@@ -22,11 +22,18 @@ class AboutPresentationTests(unittest.TestCase):
         block = document.begin()
         while block.isValid():
             if block.blockFormat().headingLevel() == 2:
-                releases.append((block.text().split()[0], []))
+                releases.append((block.text(), []))
             elif releases and block.textList() is not None and block.text().strip():
                 releases[-1][1].append(block.text())
             block = block.next()
         return releases
+
+    def test_v142_history_matches_published_release_date(self):
+        for filename in ('docs/HISTORY.md', 'docs/HISTORY_EN.md', 'docs/DEVELOPMENT_HISTORY.md'):
+            headings = [line for line in resource_path(filename).read_text(encoding='utf-8').splitlines()
+                        if line.startswith('## V1.42 ')]
+            self.assertTrue(headings, filename)
+            self.assertTrue(all(line.endswith('2026-12-07') for line in headings), filename)
 
     def test_all_documents_titles_and_language_theme_switches(self):
         d=AboutDialog()
@@ -60,7 +67,7 @@ class AboutPresentationTests(unittest.TestCase):
                     history.setMarkdown(resource_path(f'docs/{filename}').read_text(encoding='utf-8'))
                     expected = self._release_changes(history)[:3]
                     self.assertEqual(len(expected), 3)
-                    self.assertEqual(expected[0][0], f'V{APP_VERSION}')
+                    self.assertEqual(expected[0][0].split()[0], f'V{APP_VERSION}')
 
                     releases = self._release_changes(d.release_notes.document())
                     self.assertEqual(releases, expected)

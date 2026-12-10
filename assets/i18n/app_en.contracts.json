@@ -1312,6 +1312,15 @@
     },
     {
       "context": "App",
+      "source": "{0}的清单无法比较：{1}",
+      "source_sha256": "71997d101a305a5429ff3f099de47d1944874a1d68c606110949e359f86aab2c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "{0}须为不超过 {1} 个字符的文本。",
       "source_sha256": "d863761738ad2da15b459cffb800dad3c60cb79a8d100695ec271076d55eae72",
       "protected_tokens": [],
@@ -1359,6 +1368,15 @@
       "context": "App",
       "source": "{0}：{1}",
       "source_sha256": "838f6df66524dcf810c1056180ab63c7034c74732071a871560344b2b9444166",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "{0}：{1} → {2}",
+      "source_sha256": "af466eed48edffc374775f902a788e4c235219c0b0667d01f465c0f6702e3910",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -2272,6 +2290,15 @@
       "context": "App",
       "source": "保存空闲 CIDR 或完整规划报告为 TXT",
       "source_sha256": "04bd0aa694569336274844829b3a7f347f92c53521fa077b3a8edbacde2ebec4",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "保存站点前缀分配表为 TXT",
+      "source_sha256": "efa1f756f7c833ffed850c98d34e71181f2b6564a6a32365aa9a7771d09e7a33",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -3896,6 +3923,15 @@
     },
     {
       "context": "App",
+      "source": "地址覆盖汇总",
+      "source_sha256": "b681aeabb866c5396dea1177c02e9ea784d964f58780f0458607b73d74423d0e",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "基于打开窗口时的当前清单快照；关闭窗口后可修改原清单。",
       "source_sha256": "ef95231dc62cc805d73f23f9ba49ffd2b285fa33cbae9db346315186cd27f902",
       "protected_tokens": [],
@@ -3925,6 +3961,24 @@
       "context": "App",
       "source": "基准覆盖地址数：{0:,}",
       "source_sha256": "da63f8329a9520131be8472c0bd3ca54545f6bd99b3b003785be4f82bfa62e7d",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "基准项目",
+      "source_sha256": "d180af06ba48662827879e01ce729cc022971fa96611ff84cda7f1a02e060db2",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "基准项目：{0}",
+      "source_sha256": "88837fc0cc20e313671c656762307f0d19970993cec5bbd4a4e265af76c321a1",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -4355,6 +4409,15 @@
     },
     {
       "context": "App",
+      "source": "复制站点前缀分配表",
+      "source_sha256": "e505561103603273c0490796cf288e0361c8348d1ea8cc90010722861adc772f",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "复制筛选结果中的全部 CIDR",
       "source_sha256": "4cd6c7d7cd0604de7b345e252c077c11ca71bf80f2bc6646b507f0e469271b42",
       "protected_tokens": [],
@@ -4366,6 +4429,15 @@
       "context": "App",
       "source": "复制筛选范围内实际命中的 CIDR",
       "source_sha256": "b42fe6d360182aa32fd451fa2e4d47076b93a26045689cfd0f484e425eed7a95",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "复制纯 CIDR 清单",
+      "source_sha256": "8b2c6016fe069ef36a4bac0f42228a64e5bb3b2e6859174e2f02b289f613b0ce",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -4861,6 +4933,24 @@
     },
     {
       "context": "App",
+      "source": "对比项目",
+      "source_sha256": "58b5ccc7a1876acbbda566cd3aaaeba790d58a852cf4889528baa9d616f231ad",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "对比项目：{0}",
+      "source_sha256": "b82680e18640648b6d62d5bc68bab8857160767cefa2fb29ac834570df5cf97f",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "导入 IPv6 CIDR 清单",
       "source_sha256": "84b0f2814ecd17a6b8a87c6ac5eef8918e61026cf9637a8ae0cdf3c0b0dd1adb",
       "protected_tokens": [],
@@ -5226,6 +5316,15 @@
     },
     {
       "context": "App",
+      "source": "尚未选择文件",
+      "source_sha256": "a96f374e86bc73e44c510a6aa023a8f18bc2e1d81e59b31ec45bc0d25bffe09f",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "展开导航侧边栏",
       "source_sha256": "a9b81a6189c6acf5ced8ca4a49a5cdb21c2e52e7113f881c8ee9b523e4b2f52d",
       "protected_tokens": [],
@@ -5462,6 +5561,15 @@
       "context": "App",
       "source": "已切换到简体中文。",
       "source_sha256": "0a8366462220b86eeba1e921458a9cfd9e64ba7d9df499b77473ba4f2080be2c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "已占用的 CIDR（来自子网清单，可在此调整）",
+      "source_sha256": "4c07903152b7040fc2d8baf263b1362951fbaa19e52b73c87e53fbe319232fe8",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -5981,6 +6089,15 @@
       "context": "App",
       "source": "打开方案",
       "source_sha256": "520eef7974df4d423d3e005da8994bcce1fc95cb65cd94b5a96c56fea077265d",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "打开站点前缀分配表",
+      "source_sha256": "1cfbe9c94d75d99a70a27c0e8baf6ceadcd6b14fb27136f6d2e6f2572547a5e6",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -6617,6 +6734,24 @@
     },
     {
       "context": "App",
+      "source": "新增 CIDR 条目：",
+      "source_sha256": "efb84d056dcdd9a7167c2af1241a8d0ea4530cb026f5edff92be1ad68e56bf40",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "新增 {0:,} 条，移除 {1:,} 条，相同 {2:,} 条。",
+      "source_sha256": "d1c1e30cf39b028246e990da8466b994215151b6a354e5ee4e41af0990a56580",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "新增地址数：{0:,}",
       "source_sha256": "0b41b3b532ec604c299353173c3e75872a0bf218eeb522de685eafa081944b88",
       "protected_tokens": [],
@@ -6961,6 +7096,15 @@
     },
     {
       "context": "App",
+      "source": "无法打开所选规划项目：{0}",
+      "source_sha256": "2cce6e4d655a1d038263193b34b2726a2e2f111d9c587b1fcfe5fa5b2d6edc65",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "无法打开系统浏览器，请复制链接后手动打开：",
       "source_sha256": "ad21c9fdac7ab3eb155394cb76dbdf18cf7ad139a9633574d2875c9e5483641d",
       "protected_tokens": [],
@@ -7213,6 +7357,15 @@
     },
     {
       "context": "App",
+      "source": "未填写",
+      "source_sha256": "7f05190592e57c0eac54c960fc09e6093d941570651d9bd889cf7632eee11247",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "未归入本工具内置的常见可部署地址类别；不应据此将其当作已分配的全球单播地址。部署前请核对 IANA 和适用标准。",
       "source_sha256": "908d6c6ec4f2e0b8323093467974f0251871b3a5fc64ad64aa4508681a317245",
       "protected_tokens": [],
@@ -7353,6 +7506,15 @@
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": true,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "条目比较忽略顺序、重复项和注释。",
+      "source_sha256": "f4aebfbc408b47c94c3119ba830eab5695e91dde6bd676b691ea396d727eb291",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
       "opaque": false
     },
     {
@@ -7683,6 +7845,15 @@
     },
     {
       "context": "App",
+      "source": "正在检查占用网段…",
+      "source_sha256": "050eab217f1208b4ed7d75bca3b1086027e76fdbe4aff1b65354977e0e5d886d",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "正在检查清单，可取消；不会修改计算方案或原始文件。",
       "source_sha256": "a1c8d7d036d9c32f499273d1b30000593647f28becc82c2ebea005dd4fce00bd",
       "protected_tokens": [],
@@ -7860,6 +8031,15 @@
       "context": "App",
       "source": "比较覆盖差异",
       "source_sha256": "2369fad39dd3cc4522c1e8353f3d67f77f45efd2546e8b85a7d8c77b2d635492",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "比较规划项目",
+      "source_sha256": "1cbd10c48ea1b77ab28c1a41506de4582145a5c3df68f7aaee6baa2019eb3f6d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8303,6 +8483,15 @@
     },
     {
       "context": "App",
+      "source": "生成站点前缀分配表",
+      "source_sha256": "2aa8337458716fa9f443c34767a701cde2b91a49d29721a74f2f8cb301da1b49",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "用于 AS112 DNS 服务，不应用作普通地址池。",
       "source_sha256": "290163bea62b853b7ad8ae98f84a062045fe05ac18c9866d5e02829380ee266a",
       "protected_tokens": [],
@@ -8485,6 +8674,15 @@
       "context": "App",
       "source": "目标位置为只读，请选择可写目录。",
       "source_sha256": "c514420699b6d3c50a6ebfffd382aa751896704cc6802a08966662d26afd81fc",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "目标前缀",
+      "source_sha256": "b0a97d00a2bb1920a56fbebe1d2be1e3306c32b2ad9eb42a9f6a87e89ef6118d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8735,6 +8933,15 @@
     },
     {
       "context": "App",
+      "source": "移除 CIDR 条目：",
+      "source_sha256": "c8ed8b9abfd9a761470ac859399d0383fad7079e8347ec9b66154caf0fbce5fe",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "移除地址数：{0:,}",
       "source_sha256": "3fefacc5dbea52e33541ef07fe71accbb725097d7ab52a287069049007931575",
       "protected_tokens": [],
@@ -8888,6 +9095,15 @@
     },
     {
       "context": "App",
+      "source": "站点前缀分配表",
+      "source_sha256": "fc603fb3db3aa985e6b60c1af4fe88b4c05ffc0fec3dcce322ae150e563c8624",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "站点前缀方案对比",
       "source_sha256": "a53248c0f8fc72425a973d5e939f624c5e63791f965029b02d785d8feb7d3de8",
       "protected_tokens": [],
@@ -8897,8 +9113,44 @@
     },
     {
       "context": "App",
+      "source": "站点名称或编号",
+      "source_sha256": "b64be27b99a52b51141ed4f77a622431baa8cc42e0f2d0c27bb02becc96423cd",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "站点名称或编号（每行一个，按输入顺序分配）",
+      "source_sha256": "8ea114b3213bd68c5efce0eb41f9c529840c1b52d2da461857dd2dae618b3e97",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "站点数量须为 1～2^128 的十进制整数，最多 39 位数字。",
       "source_sha256": "ddc7c56c0d58bb5fe8a12c92f8ff6edc18f441b8213d3370c2eaf633bae44269",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "站点数：{0:,}，剩余可分配前缀：{1:,}",
+      "source_sha256": "423fb76c29ff504a4fd0aeedf814b8888817de14d98bac8921697e69e7b97cfc",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "站点清单最多包含 {0:,} 个名称或编号。",
+      "source_sha256": "f064c00c1f3ab3e9581dd766e431339dcff46468040eacaea560d9c4c74d24a4",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8933,6 +9185,15 @@
     },
     {
       "context": "App",
+      "source": "第 {0} 行与第 {1} 行的站点名称重复。",
+      "source_sha256": "b2b21f93f288555826ead69642462f8cde8fabdf4cccb04f7289619da707e392",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "第 {0} 行存在错误。规划要求所有网段有效，请先修正清单。",
       "source_sha256": "e962fc80b735b8de68ea9e32ff4f8fedccbb94acd5ea978e5771900a9126ce33",
       "protected_tokens": [],
@@ -8944,6 +9205,24 @@
       "context": "App",
       "source": "第 {0} 行换算失败：{1}",
       "source_sha256": "a8380c34dd979dcc77e71d2da84b882697c69bf2d4207535fdce26d949795750",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "第 {0} 行的站点名称含不可显示的字符。",
+      "source_sha256": "4a05bffe61f9f7e3bd3480c9281f30f34dfe1a33c04aa78f5bee424f3906c033",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "第 {0} 行的站点名称超过 128 个字符。",
+      "source_sha256": "8533fd1a3b7bb7121b369168d30e45d37596c3d4b7c6e203cbd885b383476068",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -9590,6 +9869,15 @@
     },
     {
       "context": "App",
+      "source": "规划参数变化",
+      "source_sha256": "ced563e23d01b4f2a30b1f044edcca5dcdfd602a2069d42917f4fb93f0651cc0",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "规划报告已复制。",
       "source_sha256": "44632bef65fa3a508b078ac67a5d300b6a8931f85f828287a0712d06aab997cc",
       "protected_tokens": [],
@@ -9610,6 +9898,24 @@
       "context": "App",
       "source": "规划项目包含无效字段。",
       "source_sha256": "273c845940ef5db2b6f6d64fe1f3ddbd45b6afb39f2f9b265f6276b477370c47",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "规划项目变更复核",
+      "source_sha256": "f2a7a0a334569767ef7e652452805137a6390d70cb9ce003431c29d0d9d9141f",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "规划项目变更复核报告",
+      "source_sha256": "607b8dec970645323fcebe8feb9bf0a17eef90ed318124886195f1c68502a160",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -9682,6 +9988,15 @@
       "context": "App",
       "source": "规范化 CIDR",
       "source_sha256": "11bba0c98a09c610b7f70590e77f7c3a81dde7c91215d7026a875d806c3de73f",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "规范化 CIDR 条目变化",
+      "source_sha256": "6de3308b5dd4890f65c27432facb723e2156bb40075f4dbc30d363c6570c720d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10031,8 +10346,26 @@
     },
     {
       "context": "App",
+      "source": "请每行输入一个站点名称或编号，最多 {0:,} 个。",
+      "source_sha256": "842c394bd20e7115b92595ffb1f9f914b67df623447c3090ed2d32a5312522ac",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "请求总数超出 {0:,} 个子网（第 {1} 行）。",
       "source_sha256": "a208cc0039a57556cc72a5a228c5af7b3fd72d7ae4f73c03efc43a8c3e0dcd89",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "请求数量",
+      "source_sha256": "6ca7c8316117589257778e8989d114559ff6af1e6bf2b144aeb902df3110d38d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10769,6 +11102,15 @@
     },
     {
       "context": "App",
+      "source": "选择变更前后的两份规划项目 JSON，复核规划参数、CIDR 条目和地址覆盖。",
+      "source_sha256": "85c794c49847ac2c3d948d2a6568d70df8f7663580cc1cf3434d46a68cf45ac2",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "选择地址集合或间隔，输出精确覆盖该类别的 CIDR。",
       "source_sha256": "7c690e6f49ab9dc9251406448fe6d34018ce05bc2f3c47a8d4a46e4404a9a3c2",
       "protected_tokens": [],
@@ -10778,8 +11120,26 @@
     },
     {
       "context": "App",
+      "source": "选择基准项目",
+      "source_sha256": "29ae3317ed845ead72f30a00d354ae098ec9cd0794c62b0ec176f6387e1f66b4",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "选择子网导出范围",
       "source_sha256": "690e2d9307f85befad4ae6b6d4b08ffca96a758568a99e9746b529df824507db",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "选择对比项目",
+      "source_sha256": "7d499a382b93bc8d3a258fa13b5e0f1f4b8bc41dd905bd3053e66b684126a141",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -11014,6 +11374,15 @@
       "context": "App",
       "source": "需求行",
       "source_sha256": "d4dce403b15a0fc2c1fe19a025da1674c96377db7decb2836729587286e16179",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "需要 {0:,} 个站点前缀，可分配 {1:,} 个，还缺 {2:,} 个。",
+      "source_sha256": "62f931e07a7c498121353b4064fafa919d998707ba0b8af5ee164b9072ca7161",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

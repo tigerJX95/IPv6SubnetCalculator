@@ -10,7 +10,7 @@ The main window uses left navigation and a right content area, replacing the for
 | Tool categories | Expand Address Tools and choose a tool under Address conversion, NAT64, DNS, or Planning and ULA. Only the selected tool is shown; switching preserves other tool inputs and results. |
 | Subnet list and planning | Open the existing list/planning workspace for validation, relations, free space, aggregation and allocation suggestions. |
 | Search tools | Enter part of a Chinese or English name, or a tool identifier. For example, `batch NAT64` finds Batch NAT64 conversion. Enter opens the first match. No matches leave current work intact; clearing search restores navigation. |
-| Collapse / expand button | The panel-arrow button to the right of the Navigation heading switches between full navigation and an icon rail. Selection uses a contrasting full-row background. The rail's Address Tools button uses bidirectional conversion arrows and opens the complete tool menu; hover for entry names. Manual choices are saved as preferences. |
+| Collapse / expand button | The panel-arrow button to the right of the Navigation heading switches between full navigation and an icon rail. Selection uses a contrasting full-row background. The rail's Address Tools button uses bidirectional conversion arrows and opens the complete tool menu; hover for entry names. The sidebar defaults to expanded. Manual choices are saved as preferences. |
 | Narrow windows | Navigation automatically collapses below a window width of 1,180 pixels to make room for content. It can still be expanded manually. Scroll the right area when a tool is taller than the available space. |
 
 **Example:** Search for `ULA` or `subnet lookup`, open the ULA tool and locate a Subnet ID. Switch to NAT64 and return: the prefix, ID and generated result remain. Switching language updates labels without rebuilding tools.
@@ -183,6 +183,12 @@ If a request cannot fit, the result identifies the line and shows whether total 
 - Open both tools from the lookup icon at the top of Subnet List. They use a snapshot from when the window opened and support copying and conflict-safe TXT report saving. Editing inputs clears old results.
 - Each list retains the 5,000-record, 1 MiB and 20,000-line limits. Empty lists support all-added or all-removed comparisons. Correct invalid records before querying or comparing.
 
+
+## Project change review
+
+Open the lookup button at the top of Subnet List and select Project change review. Choose the baseline JSON from before the change and the comparison JSON from after it, then select Compare planning projects. The report shows changes in the parent network, target prefix and requested count, additions and removals of normalized CIDR entries, and counts and ranges for added, removed and common address coverage.
+
+Splitting one `/56` into two `/57` entries reports two additions and one removal while showing identical address coverage. Changes limited to list order, duplicates or comments leave normalized entries unchanged. Unfinished planning inputs can be reviewed. For invalid list entries, the report identifies the project and line numbers. Correct the file and select it again. Copy the report or save it as TXT.
 
 ## Candidate Network Availability
 
@@ -448,6 +454,10 @@ Open Address Tools → Planning and ULA → Site prefix comparison.
 Example: parent `2001:db8:abcd::/48`, 16 sites. A /48 option holds only one site and cannot meet demand. A /52 option holds exactly 16 sites, with 4,096 /64 subnets per site, from `2001:db8:abcd::/52` to `2001:db8:abcd:f000::/52`. A /56 option holds 256 sites and leaves 240 after this request.
 
 The rows are alternatives, not simultaneous allocations. Existing occupied space is not deducted; use Subnet List to check conflicts. [RFC 6177](https://www.rfc-editor.org/rfc/rfc6177.html) does not require every site to use /48. The recent [end-site prefix assignment draft -02](https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-prefix-to-end-sites-02), dated 2026-11-15, remains work in progress and is not imposed as a software rule.
+
+After comparing, choose **Open site prefix assignment table** and select a prefix length. Enter one unique site name or ID per line, up to 5,000 sites and 128 characters per name. Blank lines and lines starting with `#` are ignored. The number of named sites determines the request. Occupied CIDRs are copied from the current Subnet List and can be edited in the dialog. Generate the table to assign the lowest aligned free prefixes in site order. A shortage shows the exact number missing. Regenerate after editing an input.
+
+Copy the table or plain CIDRs. The Save menu exports a UTF-8 TXT report or a CIDR-only file that can be imported directly into Subnet List. The dialog keeps the original subnet list intact. Save any results you need before closing it.
 
 ## Offline Pref64 identification
 

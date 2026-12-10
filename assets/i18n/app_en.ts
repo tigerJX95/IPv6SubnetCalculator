@@ -5118,6 +5118,170 @@ Click a link to open your default browser; a network connection is used only whe
       <translation>Parent network: {0} | {1:,} subnet suggestions.
 Free addresses: {2:,} before allocation, {3:,} projected after allocation.</translation>
     </message>
+    <message>
+      <source>第 {0} 行的站点名称含不可显示的字符。</source>
+      <translation>The site name on line {0} contains a nonprinting character.</translation>
+    </message>
+    <message>
+      <source>第 {0} 行与第 {1} 行的站点名称重复。</source>
+      <translation>The site name on line {0} duplicates the name on line {1}.</translation>
+    </message>
+    <message>
+      <source>请每行输入一个站点名称或编号，最多 {0:,} 个。</source>
+      <translation>Enter one site name or ID per line, up to {0:,} sites.</translation>
+    </message>
+    <message>
+      <source>站点前缀分配表</source>
+      <translation>Site prefix assignment table</translation>
+    </message>
+    <message>
+      <source>站点数：{0:,}，剩余可分配前缀：{1:,}</source>
+      <translation>Sites: {0:,}. Available prefixes remaining: {1:,}.</translation>
+    </message>
+    <message>
+      <source>站点名称或编号</source>
+      <translation>Site name or ID</translation>
+    </message>
+    <message>
+      <source>需要 {0:,} 个站点前缀，可分配 {1:,} 个，还缺 {2:,} 个。</source>
+      <translation>Requested {0:,} site prefixes. Only {1:,} fit, leaving a shortfall of {2:,}.</translation>
+    </message>
+    <message>
+      <source>目标前缀</source>
+      <translation>Target prefix</translation>
+    </message>
+    <message>
+      <source>站点名称或编号（每行一个，按输入顺序分配）</source>
+      <translation>Site names or IDs (one per line, allocated in input order)</translation>
+    </message>
+    <message>
+      <source>已占用的 CIDR（来自子网清单，可在此调整）</source>
+      <translation>Occupied CIDRs (copied from Subnet List, editable here)</translation>
+    </message>
+    <message>
+      <source>生成站点前缀分配表</source>
+      <translation>Generate site prefix assignment table</translation>
+    </message>
+    <message>
+      <source>复制站点前缀分配表</source>
+      <translation>Copy site prefix assignment table</translation>
+    </message>
+    <message>
+      <source>复制纯 CIDR 清单</source>
+      <translation>Copy CIDRs only</translation>
+    </message>
+    <message>
+      <source>保存站点前缀分配表为 TXT</source>
+      <translation>Save site prefix assignment table as TXT</translation>
+    </message>
+    <message>
+      <source>正在检查占用网段…</source>
+      <translation>Checking occupied networks…</translation>
+    </message>
+    <message>
+      <source>打开站点前缀分配表</source>
+      <translation>Open site prefix assignment table</translation>
+    </message>
+    <message>
+      <source>站点清单最多包含 {0:,} 个名称或编号。</source>
+      <translation>The site list can contain up to {0:,} names or IDs.</translation>
+    </message>
+    <message>
+      <source>第 {0} 行的站点名称超过 128 个字符。</source>
+      <translation>The site name on line {0} exceeds 128 characters.</translation>
+    </message>
+    <message>
+      <source>规划项目变更复核</source>
+      <translation>Project change review</translation>
+    </message>
+    <message>
+      <source>规划项目变更复核报告</source>
+      <translation>Planning project change report</translation>
+    </message>
+    <message>
+      <source>基准项目：{0}</source>
+      <translation>Baseline project: {0}</translation>
+    </message>
+    <message>
+      <source>对比项目：{0}</source>
+      <translation>Comparison project: {0}</translation>
+    </message>
+    <message>
+      <source>规划参数变化</source>
+      <translation>Planning parameter changes</translation>
+    </message>
+    <message>
+      <source>规范化 CIDR 条目变化</source>
+      <translation>Normalized CIDR entry changes</translation>
+    </message>
+    <message>
+      <source>新增 {0:,} 条，移除 {1:,} 条，相同 {2:,} 条。</source>
+      <translation>Added: {0:,}. Removed: {1:,}. Unchanged: {2:,}.</translation>
+    </message>
+    <message>
+      <source>条目比较忽略顺序、重复项和注释。</source>
+      <translation>Entry comparison ignores order, duplicates and comments.</translation>
+    </message>
+    <message>
+      <source>地址覆盖汇总</source>
+      <translation>Address coverage summary</translation>
+    </message>
+    <message>
+      <source>新增 CIDR 条目：</source>
+      <translation>Added CIDR entries:</translation>
+    </message>
+    <message>
+      <source>移除 CIDR 条目：</source>
+      <translation>Removed CIDR entries:</translation>
+    </message>
+    <message>
+      <source>未填写</source>
+      <translation>Not entered</translation>
+    </message>
+    <message>
+      <source>{0}的清单无法比较：{1}</source>
+      <translation>Cannot compare the list in {0}: {1}</translation>
+    </message>
+    <message>
+      <source>基准项目</source>
+      <translation>the baseline project</translation>
+    </message>
+    <message>
+      <source>对比项目</source>
+      <translation>the comparison project</translation>
+    </message>
+    <message>
+      <source>请求数量</source>
+      <translation>Requested count</translation>
+    </message>
+    <message>
+      <source>选择变更前后的两份规划项目 JSON，复核规划参数、CIDR 条目和地址覆盖。</source>
+      <translation>Select saved planning projects from before and after the change to review parameters, CIDR entries and address coverage.</translation>
+    </message>
+    <message>
+      <source>选择基准项目</source>
+      <translation>Choose baseline project</translation>
+    </message>
+    <message>
+      <source>选择对比项目</source>
+      <translation>Choose comparison project</translation>
+    </message>
+    <message>
+      <source>尚未选择文件</source>
+      <translation>No file selected</translation>
+    </message>
+    <message>
+      <source>比较规划项目</source>
+      <translation>Compare planning projects</translation>
+    </message>
+    <message>
+      <source>无法打开所选规划项目：{0}</source>
+      <translation>Cannot open the selected planning project: {0}</translation>
+    </message>
+    <message>
+      <source>{0}：{1} → {2}</source>
+      <translation>{0}: {1} → {2}</translation>
+    </message>
   </context>
   <context>
     <name>Export</name>
