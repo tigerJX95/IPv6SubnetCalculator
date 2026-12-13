@@ -15,6 +15,7 @@ from ui.site_assignment_dialog import SiteAssignmentDialog
 from core.pref64_discovery import discover_pref64
 from core.nat64 import convert_nat64, PREFIX_LENGTHS
 from tests import test_address_range as fixtures
+from tests.test_batch_xlsx import sheet, values, NS
 
 
 class SiteComparisonTests(unittest.TestCase):
@@ -27,6 +28,19 @@ class SiteComparisonTests(unittest.TestCase):
                          result.allocation.cidrs)
         with self.assertRaisesRegex(InputError, '还缺 1 个'):
             assign_site_prefixes(free, 56, [str(i) for i in range(16)])
+
+    def test_site_workbook_keeps_ids_and_user_text_as_strings(self):
+        free = free_space('', '2001:db8::/52')
+        result = assign_site_prefixes(free, 56, ('001', '=1+1', '_x0041_', '北区&南区'))
+        data = result.as_xlsx()
+        worksheet = sheet(data)
+        self.assertEqual(values(data)[0], ['站点名称或编号', 'CIDR'])
+        self.assertEqual([row[0] for row in values(data)[1:]], ['001', '=1+1', '_x005F_x0041_', '北区&南区'])
+        self.assertEqual([row[1] for row in values(data)[1:]], [cidr for _, cidr in result.rows])
+        self.assertTrue(all(c.get('t') == 'inlineStr' for c in worksheet.findall('.//s:c', NS)))
+        self.assertEqual(worksheet.findall('.//s:f', NS), [])
+        self.assertEqual(worksheet.find('s:autoFilter', NS).get('ref'), 'A1:B5')
+        self.assertEqual(worksheet.find('.//s:pane', NS).get('state'), 'frozen')
 
     def test_site_names_limits_duplicates_and_original_line_numbers(self):
         for value, message in [('# notes', '请每行'), ('A\n# skip\nA', '第 3 行与第 1 行'),
@@ -175,6 +189,23 @@ class SiteDiscoveryUiTests(unittest.TestCase):
                 with patch('ui.list_output_controller.QFileDialog.getSaveFileName', return_value=(str(dest), '')):
                     dialog.save_table_action.trigger()
                 self.assertIn('B\t2001:db8:abcd:200::/56', dest.read_text(encoding='utf-8'))
+                workbook = Path(folder) / 'sites.xlsx'
+                with patch('ui.list_output_controller.QFileDialog.getSaveFileName', return_value=(str(workbook), '')):
+                    dialog.save_excel_action.trigger()
+                self.assertEqual(values(workbook.read_bytes())[-1], ['B', '2001:db8:abcd:200::/56'])
+                self.assertEqual(values(workbook.read_bytes())[0], ['Site name or ID', 'CIDR'])
+                workbook.unlink()
+
+                def edit_during_save(*_args, **_kwargs):
+                    dialog.names.setPlainText('C')
+                    return str(workbook), ''
+
+                with patch('ui.list_output_controller.QFileDialog.getSaveFileName', side_effect=edit_during_save):
+                    dialog.save_excel_action.trigger()
+                self.assertFalse(workbook.exists())
+                dialog.names.setPlainText('A\nB')
+                dialog.generate.click()
+                fixtures.AddressRangeUiTests.wait(self, lambda: not dialog.service.busy)
                 cidrs = Path(folder) / 'cidrs.txt'
                 with patch('ui.list_output_controller.QFileDialog.getSaveFileName', return_value=(str(cidrs), '')):
                     dialog.save_cidrs_action.trigger()

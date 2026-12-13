@@ -1,5 +1,10 @@
 # Release Notes
 
+## V1.45 Site assignment Excel export and reverse project review
+
+- Export site prefix assignments to Excel (.xlsx) with filterable columns and a frozen header. Site IDs retain leading zeros and CIDRs remain text.
+- Swap the baseline and comparison projects to recalculate the review in the opposite direction. The refreshed report can be copied or saved.
+
 ## V1.44 Site prefix assignment and project review · 2026-12-10
 
 - Added Project change review to the Subnet List lookup window. Compare two planning project JSON files to see changes to the parent network, target prefix and requested count, along with added or removed CIDR entries and changes in address coverage. Copy the report or save it as TXT.
@@ -14,10 +19,5 @@
 - Show the three latest versions in About with specific changes for each. The summaries are readable offline.
 - Select View full update history to open the project's English history in the default browser.
 - Complete the bilingual About documentation and correct tool paths, screenshot links and third-party runtime versions.
-
-## V1.42 NAT64 prefix validation · 2026-12-07
-
-- Fix single-address and batch NAT64 conversion in both directions to reject /96 prefixes with a nonzero reserved octet at bits 64–71 and show a prefix error.
-- Exclude invalid /96 candidates during offline Pref64 discovery. Valid samples in mixed input retain their original line numbers.
 
 [View full update history](https://github.com/tigerJX95/IPv6SubnetCalculator/blob/main/docs/HISTORY_EN.md)

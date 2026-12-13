@@ -1,5 +1,15 @@
 # 开发历史 / Development History
 
+## V1.45 站点分配表 Excel 导出与复核换向
+
+- 站点前缀分配表支持保存为 Excel（.xlsx）。工作表保留站点编号前导零和 CIDR 字符串，支持筛选，滚动时固定表头。
+- 规划项目变更复核支持一键交换基准与对比项目并重新计算。新增和移除按新方向显示，可直接复制或保存反向报告。
+
+## V1.45 Site assignment Excel export and reverse project review
+
+- Export site prefix assignments to Excel (.xlsx) with filterable columns and a frozen header. Site IDs retain leading zeros and CIDRs remain text.
+- Swap the baseline and comparison projects to recalculate the review in the opposite direction. The refreshed report can be copied or saved.
+
 ## V1.44 站点前缀分配与规划项目复核 · 2026-12-10
 
 - 在子网清单的查询窗口新增「规划项目变更复核」。选择两份规划项目 JSON，可一次检查父网段、目标前缀和请求数量的变化、CIDR 条目增减及地址覆盖差异。支持复制和保存 TXT 报告。

@@ -1663,6 +1663,15 @@
     },
     {
       "context": "App",
+      "source": "交换基准项目与对比项目",
+      "source_sha256": "ab355def93c6049a3a88b5d71a788019a42267e415834a90ac3cd2a964136539",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "交换网段 A 和 B，并重新分析",
       "source_sha256": "7a3d9f15d3dd2e8cdbaf90386378bbc23b952fc014f2d06f2245f917d35a6125",
       "protected_tokens": [],
@@ -2290,6 +2299,24 @@
       "context": "App",
       "source": "保存空闲 CIDR 或完整规划报告为 TXT",
       "source_sha256": "04bd0aa694569336274844829b3a7f347f92c53521fa077b3a8edbacde2ebec4",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "保存站点前缀分配表",
+      "source_sha256": "7447797f516e23bb031c79dbff962c5bbbe6cad91211ef7a3cacbee5889179f7",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "保存站点前缀分配表为 Excel",
+      "source_sha256": "9f824ee25316471c04f9957c6f59ef94dec5d2d341c6242024da10d7b556a50d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

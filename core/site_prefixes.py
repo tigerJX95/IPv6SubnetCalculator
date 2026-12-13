@@ -4,6 +4,7 @@
 from dataclasses import dataclass
 from ipaddress import IPv6Network
 from core.address_usage import describe_network
+from core.candidate_xlsx import table_workbook
 from core.ipv6_core import InputError
 from core.localized_text import text as tx, join_text as jt
 from core.prefix_demand import _integer
@@ -93,6 +94,10 @@ class SiteAssignment:
     def table_text(self):
         return jt('\n', [tx('站点名称或编号') + '\tCIDR',
                           *(name + '\t' + cidr for name, cidr in self.rows)])
+
+    def as_xlsx(self, render=str):
+        return table_workbook((render(tx('站点名称或编号')), 'CIDR'), self.rows,
+                              render(tx('站点前缀分配表')), widths=(44, 49))
 
     def as_text(self):
         return jt('\n', [

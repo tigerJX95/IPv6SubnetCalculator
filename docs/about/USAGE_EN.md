@@ -188,7 +188,7 @@ If a request cannot fit, the result identifies the line and shows whether total 
 
 Open the lookup button at the top of Subnet List and select Project change review. Choose the baseline JSON from before the change and the comparison JSON from after it, then select Compare planning projects. The report shows changes in the parent network, target prefix and requested count, additions and removals of normalized CIDR entries, and counts and ranges for added, removed and common address coverage.
 
-Splitting one `/56` into two `/57` entries reports two additions and one removal while showing identical address coverage. Changes limited to list order, duplicates or comments leave normalized entries unchanged. Unfinished planning inputs can be reviewed. For invalid list entries, the report identifies the project and line numbers. Correct the file and select it again. Copy the report or save it as TXT.
+Splitting one `/56` into two `/57` entries reports two additions and one removal while showing identical address coverage. Changes limited to list order, duplicates or comments leave normalized entries unchanged. Unfinished planning inputs can be reviewed. For invalid list entries, the report identifies the project and line numbers. Correct the file and select it again. Copy the report or save it as TXT. Use the swap button to reverse the baseline and comparison and recalculate the report.
 
 ## Candidate Network Availability
 
@@ -457,7 +457,7 @@ The rows are alternatives, not simultaneous allocations. Existing occupied space
 
 After comparing, choose **Open site prefix assignment table** and select a prefix length. Enter one unique site name or ID per line, up to 5,000 sites and 128 characters per name. Blank lines and lines starting with `#` are ignored. The number of named sites determines the request. Occupied CIDRs are copied from the current Subnet List and can be edited in the dialog. Generate the table to assign the lowest aligned free prefixes in site order. A shortage shows the exact number missing. Regenerate after editing an input.
 
-Copy the table or plain CIDRs. The Save menu exports a UTF-8 TXT report or a CIDR-only file that can be imported directly into Subnet List. The dialog keeps the original subnet list intact. Save any results you need before closing it.
+Copy the table or plain CIDRs. The Save menu exports a UTF-8 TXT report or a CIDR-only file that can be imported directly into Subnet List. Excel (.xlsx) keeps leading zeros in site IDs and provides a frozen header and filters. The dialog keeps the original subnet list intact. Save any results you need before closing it.
 
 ## Offline Pref64 identification
 

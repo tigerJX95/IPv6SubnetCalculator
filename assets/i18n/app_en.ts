@@ -5282,6 +5282,18 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
       <source>{0}：{1} → {2}</source>
       <translation>{0}: {1} → {2}</translation>
     </message>
+    <message>
+      <source>保存站点前缀分配表</source>
+      <translation>Save site prefix assignments</translation>
+    </message>
+    <message>
+      <source>保存站点前缀分配表为 Excel</source>
+      <translation>Save site prefix assignments as Excel</translation>
+    </message>
+    <message>
+      <source>交换基准项目与对比项目</source>
+      <translation>Swap baseline and comparison projects</translation>
+    </message>
   </context>
   <context>
     <name>Export</name>

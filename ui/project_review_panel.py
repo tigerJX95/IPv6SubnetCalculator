@@ -41,9 +41,10 @@ class ProjectReviewPanel(QWidget):
             layout.addLayout(row)
         actions = QHBoxLayout()
         self.run_button = IconButton('check_list', tx('比较规划项目'))
+        self.swap_button = IconButton('swap_networks', tx('交换基准项目与对比项目'))
         self.copy_button = IconButton('copy', tx('复制查询或比较报告'))
         self.save_button = IconButton('save_plan', tx('保存查询或比较报告为 TXT'))
-        for button in (self.run_button, self.copy_button, self.save_button):
+        for button in (self.run_button, self.swap_button, self.copy_button, self.save_button):
             actions.addWidget(button)
         actions.addStretch()
         layout.addLayout(actions)
@@ -52,6 +53,7 @@ class ProjectReviewPanel(QWidget):
         self.report.setAccessibleName(tx('规划项目变更复核报告'))
         layout.addWidget(self.report, 1)
         self.run_button.clicked.connect(self.run)
+        self.swap_button.clicked.connect(self.swap_projects)
         self.copy_button.clicked.connect(self.copy)
         self.save_button.clicked.connect(self.save)
         self.invalidate()
@@ -59,7 +61,9 @@ class ProjectReviewPanel(QWidget):
     def invalidate(self):
         self.result = None
         self.report.setPlainText('')
-        self.run_button.setEnabled(len(self.projects) == 2)
+        can_compare = len(self.projects) == 2
+        self.run_button.setEnabled(can_compare)
+        self.swap_button.setEnabled(can_compare)
         self.copy_button.setEnabled(False)
         self.save_button.setEnabled(False)
 
@@ -77,24 +81,36 @@ class ProjectReviewPanel(QWidget):
             self.invalidate()
             self.report.setPlainText(tx('无法打开所选规划项目：{0}', describe_error(exc)))
             return False
-        self.projects[side] = (Path(path).name, project)
-        label.setText(Path(path).name)
-        label.setToolTip(path)
+        self.projects[side] = (Path(path), project)
+        self.show_project(side)
         self.invalidate()
         return True
+
+    def show_project(self, side):
+        path, _ = self.projects[side]
+        self.labels[side].setText(path.name)
+        self.labels[side].setToolTip(str(path))
+
+    def swap_projects(self):
+        if len(self.projects) != 2:
+            return
+        self.projects['baseline'], self.projects['candidate'] = self.projects['candidate'], self.projects['baseline']
+        self.show_project('baseline')
+        self.show_project('candidate')
+        self.run()
 
     def run(self):
         self.invalidate()
         if not self.run_button.isEnabled():
             return False
-        baseline_name, baseline = self.projects['baseline']
-        candidate_name, candidate = self.projects['candidate']
+        baseline_path, baseline = self.projects['baseline']
+        candidate_path, candidate = self.projects['candidate']
         try:
             review = review_projects(baseline, candidate)
         except InputError as exc:
             self.report.setPlainText(exc.args[0])
             return False
-        self.result = review.as_text(baseline_name, candidate_name)
+        self.result = review.as_text(baseline_path.name, candidate_path.name)
         self.report.setPlainText(self.result)
         self.copy_button.setEnabled(True)
         self.save_button.setEnabled(True)

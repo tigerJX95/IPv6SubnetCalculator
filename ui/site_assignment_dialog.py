@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import QVBoxLayout, QHBoxLayout, QMenu, QToolButton
 from core.ipv6_core import InputError
 from core.localized_text import text as tx
 from core.site_prefixes import parse_site_names, assign_site_prefixes
+from services.language_service import display
 from services.subnet_list_service import SubnetListService
 from ui.localized_widgets import QComboBox, QDialog, QLabel, QPlainTextEdit, LanguageAction
 from ui.list_output_controller import save_output
@@ -54,7 +55,7 @@ class SiteAssignmentDialog(QDialog):
         self.generate = IconButton('calculate', tx('生成站点前缀分配表'))
         self.copy_table = IconButton('copy', tx('复制站点前缀分配表'))
         self.copy_cidrs = IconButton('copy_page', tx('复制纯 CIDR 清单'))
-        self.save = IconButton('save_plan', tx('保存站点前缀分配表为 TXT'))
+        self.save = IconButton('save_plan', tx('保存站点前缀分配表'))
         for button in (self.generate, self.copy_table, self.copy_cidrs, self.save):
             row.addWidget(button)
         row.addStretch()
@@ -69,6 +70,10 @@ class SiteAssignmentDialog(QDialog):
         self.save_cidrs_action = LanguageAction(menu)
         self.save_cidrs_action.setText(tx('保存完整 CIDR 清单为 TXT'))
         self.save_cidrs_action.triggered.connect(lambda: self.save_output(True))
+        self.save_excel_action = LanguageAction(menu)
+        self.save_excel_action.setText(tx('保存站点前缀分配表为 Excel'))
+        self.save_excel_action.triggered.connect(self.save_excel)
+        menu.addAction(self.save_excel_action)
         menu.addAction(self.save_table_action)
         menu.addAction(self.save_cidrs_action)
         self.save.setMenu(menu)
@@ -143,6 +148,13 @@ class SiteAssignmentDialog(QDialog):
             value = result.allocation.cidr_text() if cidrs_only else result.as_text()
             save_output(self, lambda message, level: self.status.setText(message), filename,
                         value + '\n', lambda: self.result is result)
+
+    def save_excel(self):
+        result = self.result
+        if result:
+            save_output(self, lambda message, level: self.status.setText(message), 'IPv6_Site_Assignments.xlsx',
+                        lambda: result.as_xlsx(display), lambda: self.result is result,
+                        extension='.xlsx', title=tx('保存站点前缀分配表为 Excel'))
 
     def reject(self):
         if self.service.busy:

@@ -159,6 +159,21 @@ class InspectionUiTests(unittest.TestCase):
         self.app.language_manager.apply('en_US', persist=False)
         self.assertIn('Identical coverage: Yes', panel.report.toPlainText())
         self.assertIn('Added: 2. Removed: 1. Unchanged: 0.', panel.report.toPlainText())
+        self.assertTrue(panel.swap_button.isEnabled())
+        self.assertEqual(panel.swap_button.toolTip(), 'Swap baseline and comparison projects')
+        panel.swap_button.click()
+        self.assertEqual(panel.labels['baseline'].text(), second.name)
+        self.assertEqual(panel.labels['candidate'].text(), first.name)
+        self.assertIn('Added: 1. Removed: 2. Unchanged: 0.', panel.report.toPlainText())
+        self.assertIn('Target prefix: /128 → /127', panel.report.toPlainText())
+        def swap_during_save(*_args, **_kwargs):
+            panel.swap_button.click()
+            return str(self.path), ''
+
+        with patch('ui.list_output_controller.QFileDialog.getSaveFileName', side_effect=swap_during_save):
+            panel.save()
+        self.assertFalse(self.path.exists())
+        self.assertIn('Added: 2. Removed: 1. Unchanged: 0.', panel.report.toPlainText())
         with patch.object(self.page.clipboard, 'copy_text', return_value=True) as copied:
             panel.copy()
         self.assertEqual(copied.call_args.args[0], panel.result)
@@ -176,6 +191,7 @@ class InspectionUiTests(unittest.TestCase):
         self.assertFalse(self.path.exists())
         self.assertFalse(panel.run_button.isEnabled())
         self.assertFalse(panel.copy_button.isEnabled())
+        self.assertFalse(panel.swap_button.isEnabled())
         self.assertEqual(self.page.project_controller.snapshot(), before)
 
     def test_lookup_and_comparison_do_not_modify_project(self):
