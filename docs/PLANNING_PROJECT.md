@@ -16,6 +16,6 @@ Exact fields only; no duplicate keys, NUL, invalid Unicode, nonfinite JSON const
 
 ## 规划项目变更复核 / Project change review
 
-在「子网清单 → 查询 → 规划项目变更复核」选择变更前和变更后的两份 JSON。报告对照规划参数、规范化 CIDR 条目和实际地址覆盖。可复制或保存 TXT，当前工作清单和项目文件保持原样。
+在「子网清单 → 查询 → 规划项目变更复核」选择变更前和变更后的两份 JSON。报告对照规划参数、规范化 CIDR 条目和实际地址覆盖。可交换比较方向、复制或保存 TXT，当前工作清单和项目文件保持原样。
 
-Under Subnet List → Lookup → Project change review, choose the before and after JSON files. The report compares planning parameters, normalized CIDR entries and address coverage. Copy it or save a TXT report. Both source files and the current workspace retain their contents.
+Under Subnet List → Lookup → Project change review, choose the before and after JSON files. The report compares planning parameters, normalized CIDR entries and address coverage. Swap the projects to reverse the comparison, copy the report, or save it as TXT. Both source files and the current workspace retain their contents.

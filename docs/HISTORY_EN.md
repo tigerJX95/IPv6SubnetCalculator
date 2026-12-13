@@ -2,6 +2,11 @@
 
 [Back to home](../README_EN.md)
 
+## V1.45 Site assignment Excel export and reverse project review
+
+- Export site prefix assignments to Excel (.xlsx) with filterable columns and a frozen header. Site IDs retain leading zeros and CIDRs remain text.
+- Swap the baseline and comparison projects to recalculate the review in the opposite direction. The refreshed report can be copied or saved.
+
 ## V1.44 Site prefix assignment and project review · 2026-12-10
 
 - Added Project change review to the Subnet List lookup window. Compare two planning project JSON files to see changes to the parent network, target prefix and requested count, along with added or removed CIDR entries and changes in address coverage. Copy the report or save it as TXT.
