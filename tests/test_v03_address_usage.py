@@ -71,6 +71,10 @@ class UsageTests(unittest.TestCase):
         self.check('::/128', '未指定', '警告')
     def test_multicast(self):
         self.check('ff02::/16', '组播', '警告')
+        self.check('ff02::1:ff00:0/104', '请求节点', '警告')
+        self.check('ff02::1:ffff:ffff/128', '请求节点', '警告')
+        self.check('ff02::1:feff:ffff/128', 'IPv6 组播地址', '警告')
+        self.check('ff05::1:ff00:0/104', 'IPv6 组播地址', '警告')
     def test_translation(self):
         self.check('64:ff9b::/96', '转换', '注意')
     def test_normal_global(self):

@@ -3,8 +3,20 @@
   <context>
     <name>App</name>
     <message>
+      <source>简体中文</source>
+      <translation>Simplified Chinese</translation>
+    </message>
+    <message>
+      <source>繁体中文</source>
+      <translation>Traditional Chinese</translation>
+    </message>
+    <message>
+      <source>英语</source>
+      <translation>English</translation>
+    </message>
+    <message>
       <source>未登记</source>
-      <translation>Not recorded</translation>
+      <translation>Not registered</translation>
     </message>
     <message>
       <source>不适用</source>
@@ -64,11 +76,11 @@
     </message>
     <message>
       <source>AMT 自动组播隧道地址</source>
-      <translation>AMT automatic multicast tunneling address</translation>
+      <translation>Automatic Multicast Tunneling (AMT) address</translation>
     </message>
     <message>
       <source>用于自动组播隧道（AMT），不应用作普通地址池。</source>
-      <translation>Used for Automatic Multicast Tunneling (AMT); do not use as a general address pool.</translation>
+      <translation>Used for Automatic Multicast Tunneling (AMT). Use another range for a general-purpose address pool.</translation>
     </message>
     <message>
       <source>AS112 IPv6 服务地址</source>
@@ -100,19 +112,19 @@
     </message>
     <message>
       <source>用于 AS112 直接委派的 DNS 服务，不应用作普通地址池。</source>
-      <translation>Used for direct delegation to AS112 DNS service; do not use as a general address pool.</translation>
+      <translation>Used for direct delegation to the AS112 DNS service. Use another range for a general-purpose address pool.</translation>
     </message>
     <message>
       <source>保存筛选范围内实际命中的 CIDR 为 TXT</source>
-      <translation>Save only the CIDRs within the filter as TXT</translation>
+      <translation>Save CIDR intersections with the filter as TXT</translation>
     </message>
     <message>
       <source>筛选范围内实际命中 {0:,} 个地址</source>
-      <translation>Addresses matched within the filter: {0:,}</translation>
+      <translation>Matching addresses within the filter: {0:,}</translation>
     </message>
     <message>
       <source>保存筛选结果中的全部 CIDR 为 TXT</source>
-      <translation>Save all filtered CIDRs as TXT</translation>
+      <translation>Save full matching CIDRs as TXT</translation>
     </message>
     <message>
       <source>显示 {0:,} / {1:,} 条 CIDR；可见条目覆盖 {2:,} 个地址</source>
@@ -140,11 +152,11 @@
     </message>
     <message>
       <source>复制筛选范围内实际命中的 CIDR</source>
-      <translation>Copy only the CIDRs within the filter</translation>
+      <translation>Copy CIDR intersections with the filter</translation>
     </message>
     <message>
       <source>已复制筛选范围内实际命中的 CIDR。</source>
-      <translation>Copied only the CIDRs within the filter.</translation>
+      <translation>Copied CIDR intersections with the filter.</translation>
     </message>
     <message>
       <source>清空 CIDR 筛选</source>
@@ -152,7 +164,7 @@
     </message>
     <message>
       <source>复制筛选结果中的全部 CIDR</source>
-      <translation>Copy all CIDRs in the filtered results</translation>
+      <translation>Copy full matching CIDRs</translation>
     </message>
     <message>
       <source>显示 {0:,} / {1:,} 条 CIDR</source>
@@ -184,7 +196,7 @@
     </message>
     <message>
       <source>保存完整关系报告为 TXT</source>
-      <translation>Save full relation report as TXT</translation>
+      <translation>Save full relationship report as TXT</translation>
     </message>
     <message>
       <source>并集（A 或 B）</source>
@@ -200,11 +212,11 @@
     </message>
     <message>
       <source>将所选双网段 CIDR 送入子网清单并检查；替换前确认</source>
-      <translation>Send the selected relation CIDRs to Subnet List and check them; confirm before replacing existing input</translation>
+      <translation>Check the selected CIDRs in Subnet List. Confirm before replacing existing input.</translation>
     </message>
     <message>
       <source>将使用所选双网段 CIDR 替换当前清单，并重新检查。是否继续？</source>
-      <translation>Replace the current list with the selected relation CIDRs and check it again?</translation>
+      <translation>Replace the current list with the selected CIDRs and run the list check again?</translation>
     </message>
     <message>
       <source>按序号范围复制子网</source>
@@ -288,7 +300,7 @@
     </message>
     <message>
       <source>本次计算共有 {0:,} 个子网。</source>
-      <translation>This calculation contains {0:,} subnets.</translation>
+      <translation>The calculation produced {0:,} subnets.</translation>
     </message>
     <message>
       <source>导出全部子网</source>
@@ -304,7 +316,7 @@
     </message>
     <message>
       <source>最大为 {0:,}，包含此项。</source>
-      <translation>Maximum: {0:,}, inclusive.</translation>
+      <translation>Maximum index: {0:,}</translation>
     </message>
     <message>
       <source>结束序号：</source>
@@ -408,7 +420,7 @@
     </message>
     <message>
       <source>已切换到{0}主题，但无法保存偏好，下次启动可能恢复默认主题。</source>
-      <translation>Switched to the {0} theme, but the preference could not be saved for the next launch.</translation>
+      <translation>Switched to the {0} theme. The preference could not be saved and the default theme may return on the next launch.</translation>
     </message>
     <message>
       <source>请先完成或取消导出。</source>
@@ -440,11 +452,11 @@
     </message>
     <message>
       <source>IPv6 网络地址及前缀</source>
-      <translation>IPv6 network address and prefix</translation>
+      <translation>IPv6 network address and prefix length</translation>
     </message>
     <message>
       <source>目标子网前缀</source>
-      <translation>Target subnet prefix</translation>
+      <translation>Target subnet prefix length</translation>
     </message>
     <message>
       <source>填写 IPv6 网络地址及 CIDR 前缀，例如 2026:1015:abcd::/48。</source>
@@ -452,11 +464,11 @@
     </message>
     <message>
       <source>输入 0～128 的目标前缀，不需要 /，且不得小于原网络前缀。</source>
-      <translation>Enter a target prefix from 0 to 128, without /. It must not be smaller than the network prefix.</translation>
+      <translation>Enter a target prefix length from 0 to 128 without the slash. It must be at least as long as the network prefix.</translation>
     </message>
     <message>
       <source>选择适合当前网络的常用目标前缀，并立即计算。</source>
-      <translation>Choose a common prefix valid for this network and calculate immediately.</translation>
+      <translation>Choose a common subnet prefix length for this network and calculate immediately.</translation>
     </message>
     <message>
       <source>开始计算（输入框内按 Enter）</source>
@@ -467,14 +479,14 @@
 保存最后一次计算、名称备注及当前浏览位置。
 另存为：Ctrl+Shift+S。</source>
       <translation>Save calculation plan (Ctrl+S)
-Save the last calculation, name, notes and browsing position.
+Save the last calculation, name, notes and position in the results.
 Save As: Ctrl+Shift+S.</translation>
     </message>
     <message>
       <source>打开计算方案（Ctrl+O）
 校验 JSON 后恢复计算及浏览位置。</source>
       <translation>Open calculation plan (Ctrl+O)
-Validate JSON and restore the calculation and view.</translation>
+Validate the JSON and restore the calculation and position in the results.</translation>
     </message>
     <message>
       <source>计算方案</source>
@@ -516,11 +528,11 @@ Copy the displayed result and address-use guidance. Recalculate after editing in
     </message>
     <message>
       <source>网络起始地址</source>
-      <translation>First network address</translation>
+      <translation>First address in network</translation>
     </message>
     <message>
       <source>网络结束地址</source>
-      <translation>Last network address</translation>
+      <translation>Last address in network</translation>
     </message>
     <message>
       <source>可划分子网数</source>
@@ -540,11 +552,11 @@ Copy the displayed result and address-use guidance. Recalculate after editing in
     </message>
     <message>
       <source>计算后显示网络地址用途与部署限制。</source>
-      <translation>Calculate to see address uses and deployment restrictions.</translation>
+      <translation>Calculate to see the network’s address type and any deployment restrictions.</translation>
     </message>
     <message>
       <source>常用前缀</source>
-      <translation>Prefixes</translation>
+      <translation>Common prefixes</translation>
     </message>
     <message>
       <source>{0} 位</source>
@@ -564,7 +576,7 @@ Copy the displayed result and address-use guidance. Recalculate after editing in
     </message>
     <message>
       <source>填写单个 IPv6 地址，不带 / 前缀或 % 区域标识。</source>
-      <translation>Enter a single IPv6 address without a / prefix or % zone identifier.</translation>
+      <translation>Enter one IPv6 address without a prefix length (/n) or zone identifier (%zone).</translation>
     </message>
     <message>
       <source>转换地址格式（输入框内按 Enter）</source>
@@ -574,7 +586,7 @@ Copy the displayed result and address-use guidance. Recalculate after editing in
       <source>复制全部地址格式
 二进制以连续 128 位复制。</source>
       <translation>Copy all address formats
-Binary is copied as 128 consecutive bits.</translation>
+The 128-bit binary value is copied without spaces.</translation>
     </message>
     <message>
       <source>压缩 / 规范化</source>
@@ -600,7 +612,7 @@ Copy the currently displayed conversion result.</translation>
     </message>
     <message>
       <source>规范化采用小写压缩表示；二进制按 16 位分组显示，复制为连续 128 位。</source>
-      <translation>Canonical form uses lowercase compression. Binary is grouped into 16-bit blocks and copied as 128 consecutive bits.</translation>
+      <translation>Canonical form uses lowercase hexadecimal and zero compression. The 128-bit binary value is displayed in 16-bit groups and copied without spaces.</translation>
     </message>
     <message>
       <source>双网段关系分析</source>
@@ -608,11 +620,11 @@ Copy the currently displayed conversion result.</translation>
     </message>
     <message>
       <source>网段 A：填写 IPv6 CIDR；主机位自动规范化到所属网络。</source>
-      <translation>Network A: enter an IPv6 CIDR; host bits are normalized automatically.</translation>
+      <translation>Network A: enter an IPv6 CIDR prefix. Host bits are set to zero.</translation>
     </message>
     <message>
       <source>网段 B：填写 IPv6 CIDR；主机位自动规范化到所属网络。</source>
-      <translation>Network B: enter an IPv6 CIDR; host bits are normalized automatically.</translation>
+      <translation>Network B: enter an IPv6 CIDR prefix. Host bits are set to zero.</translation>
     </message>
     <message>
       <source>网段 A</source>
@@ -630,7 +642,7 @@ Copy the currently displayed conversion result.</translation>
       <source>复制关系分析
 包含两个网段的范围、精确重叠和间隔地址数。</source>
       <translation>Copy relationship analysis
-Includes both ranges and exact overlap/gap address counts.</translation>
+Includes both address ranges and exact counts of overlapping addresses and addresses in the gap.</translation>
     </message>
     <message>
       <source>输入两个 CIDR 后点击分析图标。</source>
@@ -638,7 +650,7 @@ Includes both ranges and exact overlap/gap address counts.</translation>
     </message>
     <message>
       <source>识别相同、包含、相邻或完全独立；输入主机位会自动规范化。</source>
-      <translation>Identify equality, containment, adjacency or separation; host bits are normalized automatically.</translation>
+      <translation>Check whether the networks are equal, one contains the other, they are adjacent, or a gap separates them. Host bits are set to zero.</translation>
     </message>
     <message>
       <source>地址格式转换完成。</source>
@@ -734,7 +746,7 @@ Includes both ranges and exact overlap/gap address counts.</translation>
     </message>
     <message>
       <source>每行一个 IPv6 CIDR：校验与关系检查、父网段空闲空间、等价 CIDR 整理。</source>
-      <translation>One IPv6 CIDR per line: validation, relationships, parent-network free space and equivalent aggregation.</translation>
+      <translation>One IPv6 CIDR prefix per line. Validate entries, analyze network relationships, check free space in a parent network, or aggregate while preserving coverage.</translation>
     </message>
     <message>
       <source>2026:1015:abcd::/48
@@ -764,11 +776,11 @@ Ctrl+Enter to check. This list is not stored in calculation plans.</translation>
     </message>
     <message>
       <source>复制有效网段：规范化并去重，保留首次出现顺序；错误行不复制</source>
-      <translation>Copy valid normalized CIDRs, removing duplicates and preserving first occurrence; skip invalid entries</translation>
+      <translation>Copy valid CIDR entries with host bits set to zero. Remove duplicates and keep the order of first occurrence.</translation>
     </message>
     <message>
       <source>复制检查报告（包含错误行、精确统计及有限关系明细）</source>
-      <translation>Copy the check report (errors, exact totals and bounded relationship details)</translation>
+      <translation>Copy the validation report with invalid lines, exact totals and a limited list of network relationships</translation>
     </message>
     <message>
       <source>取消当前清单检查，保留输入文本</source>
@@ -780,7 +792,7 @@ Ctrl+Enter to check. This list is not stored in calculation plans.</translation>
     </message>
     <message>
       <source>原始行号</source>
-      <translation>Source line</translation>
+      <translation>Original line</translation>
     </message>
     <message>
       <source>原始输入</source>
@@ -816,7 +828,7 @@ Ctrl+Enter to check. This list is not stored in calculation plans.</translation>
     </message>
     <message>
       <source>清单可用于关系检查、空闲空间和 CIDR 整理；内容不写入计算方案。</source>
-      <translation>Use this list for relationships, free space and aggregation. It is not stored in calculation plans.</translation>
+      <translation>Use this list to analyze network relationships, calculate free space or aggregate CIDRs. Calculation plans do not store the list.</translation>
     </message>
     <message>
       <source>输入已修改，需重新检查；原始文件不会被修改。</source>
@@ -936,7 +948,7 @@ Some lines are invalid. Relationships below cover valid networks only; the entir
     </message>
     <message>
       <source>清单检查报告已复制；统计精确，明细数量见报告。</source>
-      <translation>List check report copied. Totals are exact; see the report for detail limits.</translation>
+      <translation>List check report copied. The totals are exact. The report indicates where details were limited.</translation>
     </message>
     <message>
       <source>关于程序、使用说明、第三方许可和法律责任（F1）</source>
@@ -1022,7 +1034,7 @@ Up to {0:,} records per copy.</translation>
       <source>清除选择（Esc）
 保留定位范围高亮。</source>
       <translation>Clear selection (Esc)
-Keep location-range highlighting.</translation>
+Keep highlighting for the range you located.</translation>
     </message>
     <message>
       <source>导出全部子网或指定范围（TXT / Excel）
@@ -1040,12 +1052,12 @@ Excel supports up to 1,048,575 data rows; use TXT above that limit.</translation
     </message>
     <message>
       <source>定位范围：未设置</source>
-      <translation>Location range: Not set</translation>
+      <translation>Located range: Not set</translation>
     </message>
     <message>
       <source>Ctrl+单击多选，Shift+单击连续选择；Ctrl+A 全选本页，Ctrl+C 复制，Esc 清除选择。
 双击或按 Enter 查看子网详情。</source>
-      <translation>Ctrl+click for multiple selection; Shift+click for a range; Ctrl+A selects this page, Ctrl+C copies, Esc clears selection.
+      <translation>Ctrl+click to select multiple rows, Shift+click to select a range, Ctrl+A to select all rows on this page, Ctrl+C to copy, and Esc to clear selection.
 Double-click or press Enter for subnet details.</translation>
     </message>
     <message>
@@ -1082,11 +1094,11 @@ Double-click or press Enter for subnet details.</translation>
     </message>
     <message>
       <source>修改每页条数时，保留原页首子网所在位置。</source>
-      <translation>Change page size while retaining the position of the previous first subnet.</translation>
+      <translation>When the page size changes, the subnet that was first on the previous page remains in view.</translation>
     </message>
     <message>
       <source>暂无计算结果</source>
-      <translation>No calculation result</translation>
+      <translation>No calculation results yet</translation>
     </message>
     <message>
       <source>定位方式：</source>
@@ -1110,7 +1122,7 @@ Keep this page's manual selection.</translation>
     </message>
     <message>
       <source>计算后可查看并复制完整分页统计。</source>
-      <translation>Calculate to view and copy complete pagination statistics.</translation>
+      <translation>Calculate to view and copy the total subnet count, current page and total pages.</translation>
     </message>
     <message>
       <source> · 序号 {0}</source>
@@ -1160,7 +1172,7 @@ Click to copy these values.</translation>
     </message>
     <message>
       <source>定位范围：共 {0} 条 · 本页高亮 {1:,} 条</source>
-      <translation>Location range: {0} subnets · Highlighted here: {1:,}</translation>
+      <translation>Located range: {0} subnets · Highlighted here: {1:,}</translation>
     </message>
     <message>
       <source>定位序号：{0:,}～{1:,}
@@ -1222,11 +1234,11 @@ Click to copy complete statistics.</translation>
     </message>
     <message>
       <source>定位失败：</source>
-      <translation>Location failed: </translation>
+      <translation>Could not locate subnet: </translation>
     </message>
     <message>
       <source>定位失败</source>
-      <translation>Location Failed</translation>
+      <translation>Could Not Locate Subnet</translation>
     </message>
     <message>
       <source>定位成功：第 {0:,} 个子网。</source>
@@ -1238,7 +1250,7 @@ Click to copy complete statistics.</translation>
     </message>
     <message>
       <source>已清除本页手动选择；定位范围高亮已保留。</source>
-      <translation>Cleared this page's manual selection; location-range highlighting retained.</translation>
+      <translation>Cleared this page’s manual selection. The located range remains highlighted.</translation>
     </message>
     <message>
       <source>已清除本页手动选择。</source>
@@ -1246,7 +1258,7 @@ Click to copy complete statistics.</translation>
     </message>
     <message>
       <source>已清除定位范围高亮；本页手动选择已保留。</source>
-      <translation>Cleared location-range highlighting; this page's manual selection retained.</translation>
+      <translation>Cleared the located range highlighting. This page’s manual selection remains.</translation>
     </message>
     <message>
       <source>已复制 {0} 个子网。</source>
@@ -1266,11 +1278,11 @@ Click to copy complete statistics.</translation>
     </message>
     <message>
       <source>占用清单必须全部位于此父网段内；空清单表示父网段尚无占用。</source>
-      <translation>All occupied CIDRs must be inside this parent. An empty list means no occupied space.</translation>
+      <translation>All occupied CIDR blocks must be within this parent network. Leave the list blank if none are occupied.</translation>
     </message>
     <message>
       <source>计算父网段减去当前占用清单后的空闲空间</source>
-      <translation>Calculate the parent network minus the occupied list</translation>
+      <translation>Find free space by subtracting the occupied CIDR blocks from the parent network</translation>
     </message>
     <message>
       <source>复制完整空闲 CIDR；明细截断时禁用，避免漏复制</source>
@@ -1286,7 +1298,7 @@ Click to copy complete statistics.</translation>
     </message>
     <message>
       <source>保持地址覆盖范围不变，移除重复及已覆盖子网，并精确合并。</source>
-      <translation>Preserve exact address coverage, remove duplicate/covered networks and merge precisely.</translation>
+      <translation>Preserve exact address coverage by removing duplicates and contained networks, and merging adjacent ranges only when possible.</translation>
     </message>
     <message>
       <source>整理为覆盖范围完全相同的最简 CIDR 集合；不修改原始清单</source>
@@ -1298,7 +1310,7 @@ Click to copy complete statistics.</translation>
     </message>
     <message>
       <source>复制 CIDR 整理报告与完整结果</source>
-      <translation>Copy the aggregation report and complete result</translation>
+      <translation>Copy the aggregation report and full CIDR result</translation>
     </message>
     <message>
       <source>整理后的 CIDR</source>
@@ -1331,8 +1343,8 @@ Click to copy complete statistics.</translation>
     <message>
       <source>占用并集：{0:,} 个地址
 空闲：{1:,} 个地址</source>
-      <translation>Occupied union: {0:,} addresses
-Free: {1:,} addresses</translation>
+      <translation>Occupied addresses (unique): {0:,}
+Free addresses: {1:,}</translation>
     </message>
     <message>
       <source>父网段：{0}</source>
@@ -1350,7 +1362,7 @@ Free: {1:,} addresses</translation>
     </message>
     <message>
       <source>明细已截断；完整 CIDR 复制已禁用。</source>
-      <translation>Details truncated; copying a complete CIDR list is disabled. </translation>
+      <translation>The displayed details are truncated. Copying the full CIDR list is unavailable. </translation>
     </message>
     <message>
       <source>精确地址容量见悬停提示或复制报告。</source>
@@ -1434,7 +1446,7 @@ Only TXT supports this range. Continue?</translation>
 
 是否继续？</source>
       <translation>Export indices {0:,}–{1:,}, covering {2:,} subnets.
-Estimated disk use: {3} (a range estimate).
+Estimated disk use: {3}.
 Actual size depends on address length, compression and file content.
 Large exports may take a long time.
 
@@ -1570,7 +1582,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>方案校验通过。是否用拖入的方案替换当前计算参数、结果和浏览位置？</source>
-      <translation>The plan passed validation. Replace the current parameters, results and browsing position with this plan?</translation>
+      <translation>The plan passed validation. Replace the current parameters, results and position in the results with the saved values?</translation>
     </message>
     <message>
       <source>计算方案已恢复。</source>
@@ -1626,7 +1638,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>关系只统计有效网段；错误行不参与分析。原始行号包含空行和注释行。</source>
-      <translation>Only valid networks are analyzed. Source line numbers include blank lines and comments.</translation>
+      <translation>Only valid networks are analyzed. Original line numbers include blank lines and comments.</translation>
     </message>
     <message>
       <source>相邻不代表一定能合并为一个 CIDR；本报告不证明地址分配权或实际可达性。</source>
@@ -1634,7 +1646,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>去重仅移除相同网段，不移除包含的子网，也不合并相邻网段。</source>
-      <translation>Deduplication removes equal networks only; it does not remove contained networks or merge adjacent networks.</translation>
+      <translation>Deduplication removes identical networks. It keeps contained networks and adjacent networks as separate entries.</translation>
     </message>
     <message>
       <source>网段校验：</source>
@@ -1674,11 +1686,11 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>清单包含空字符，请使用 UTF-8 纯文本文件。</source>
-      <translation>The list contains null characters. Use a UTF-8 plain-text file.</translation>
+      <translation>The list contains NUL characters. Use a UTF-8 plain-text file.</translation>
     </message>
     <message>
       <source>清单不能超过 {0:,} 个物理行。</source>
-      <translation>The list exceeds {0:,} physical lines.</translation>
+      <translation>The list exceeds {0:,} lines, including blank lines and comments.</translation>
     </message>
     <message>
       <source>请输入每行一个 IPv6 CIDR；空行和以 # 开头的注释会被忽略。</source>
@@ -1706,7 +1718,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>父网段主机位规范化：{0}</source>
-      <translation>Parent host bits normalized: {0}</translation>
+      <translation>Parent network host bits normalized: {0}</translation>
     </message>
     <message>
       <source>占用清单：{0:,} 条；主机位规范化：{1:,} 条</source>
@@ -1714,7 +1726,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>父网段地址数：{0:,}</source>
-      <translation>Addresses in parent: {0:,}</translation>
+      <translation>Addresses in the parent network: {0:,}</translation>
     </message>
     <message>
       <source>占用并集地址数：{0:,}</source>
@@ -1730,7 +1742,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>最简空闲 CIDR：{0:,} 条；明细显示 {1:,} 条</source>
-      <translation>Minimal free CIDRs: {0:,}; details shown: {1:,}</translation>
+      <translation>Free CIDR blocks in the smallest cover: {0:,}. Details shown: {1:,}</translation>
     </message>
     <message>
       <source>空闲仅指父网段扣除当前清单的数学差集，不证明地址已获分配或可部署。</source>
@@ -1750,7 +1762,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>CIDR 明细已截断；上方全部地址范围与精确总数未截断。请勿把部分 CIDR 当成完整清单。</source>
-      <translation>CIDR details truncated. All intervals and exact totals above are retained; do not treat partial CIDRs as a complete list.</translation>
+      <translation>The displayed CIDR list is incomplete. The preceding address ranges and exact totals are complete.</translation>
     </message>
     <message>
       <source>IPv6 等价 CIDR 整理报告</source>
@@ -1774,7 +1786,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>移除重复与已覆盖子网，仅合并能够精确合并的相邻范围；地址覆盖集合保持不变。</source>
-      <translation>Remove duplicate/covered networks and merge only exact adjacent ranges. Address coverage is unchanged.</translation>
+      <translation>The result removes duplicates and contained networks. It combines adjacent ranges only when a CIDR can represent them exactly, so overall address coverage stays the same.</translation>
     </message>
     <message>
       <source>本结果不保留原始分配层级或业务边界，请确认后再用于规划。</source>
@@ -1854,7 +1866,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>用于协议规定的虚拟用途，不应作为实际终端地址分配。</source>
-      <translation>For protocol-defined dummy uses, not real host allocation.</translation>
+      <translation>Reserved for protocol-defined uses. Use another address for real hosts.</translation>
     </message>
     <message>
       <source>旧式站点本地地址（已废弃）</source>
@@ -1922,7 +1934,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>ULA 保留分配部分</source>
-      <translation>Reserved ULA allocation portion</translation>
+      <translation>ULA space reserved for future definition</translation>
     </message>
     <message>
       <source>此范围属于 ULA 保留分配部分。RFC 4193 的本地自行分配和 RFC 10076 的已知本地前缀自动识别均在 fd00::/8 内定义。</source>
@@ -1946,7 +1958,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>用于单链路上的通信，不应作为跨路由器或公网互联的地址资源。</source>
-      <translation>For communication on one link, not as an address resource across routers or the public Internet.</translation>
+      <translation>Use on a single link. These addresses are scoped to the link.</translation>
     </message>
     <message>
       <source>IPv6 组播地址</source>
@@ -1958,7 +1970,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>IETF 协议专用地址空间</source>
-      <translation>IETF protocol-assignment space</translation>
+      <translation>IETF Protocol Assignments</translation>
     </message>
     <message>
       <source>用于 IETF 协议相关分配；是否可在具体网络部署须依据更具体的地址用途规范，不能直接视为普通公网地址池。</source>
@@ -2074,7 +2086,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>完全独立（不相邻）</source>
-      <translation>Separate (not adjacent)</translation>
+      <translation>Disjoint (with a gap)</translation>
     </message>
     <message>
       <source>两个网段没有重叠，且地址范围之间存在间隔。</source>
@@ -2130,11 +2142,11 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>请输入需要定位的地址、子网序号或范围。</source>
-      <translation>Enter an address, subnet index or range to locate.</translation>
+      <translation>Enter an address, subnet index or range to look up.</translation>
     </message>
     <message>
       <source>请选择有效的定位方式。</source>
-      <translation>Choose a valid location mode.</translation>
+      <translation>Choose a valid lookup mode.</translation>
     </message>
     <message>
       <source>请输入包含起止两端的范围，例如：{0}</source>
@@ -2206,7 +2218,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>地址总量为数学容量，不代表实际可分配主机数量。</source>
-      <translation>Address counts are mathematical capacity, not the number of assignable hosts.</translation>
+      <translation>The address count includes every address in the subnet. The number assignable to hosts depends on the address type and deployment.</translation>
     </message>
     <message>
       <source>请输入 IPv6 地址。</source>
@@ -2214,7 +2226,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>IPv6 地址部分不能包含 / 前缀，请只填写地址。</source>
-      <translation>Enter only an IPv6 address here, without a / prefix.</translation>
+      <translation>Enter only an IPv6 address here. Leave off the prefix length (/n).</translation>
     </message>
     <message>
       <source>IPv6 地址中双冒号 :: 只能出现一次，且不能写成三个连续冒号。</source>
@@ -2226,7 +2238,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>IPv6 地址中的 IPv4 尾部格式不正确，请检查四段数字（0～255）。</source>
-      <translation>The IPv4 tail is invalid. Check all four decimal octets (0–255).</translation>
+      <translation>Invalid embedded IPv4 address. Check the four decimal octets (0–255).</translation>
     </message>
     <message>
       <source>IPv6 地址包含非法字符，请使用 0–9、a–f 和冒号（:）；大写 A–F 会自动转换为小写。</source>
@@ -2234,7 +2246,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>IPv6 地址首尾若需压缩零组，必须使用双冒号 ::。</source>
-      <translation>Use ::, not a single colon, to compress leading or trailing zero groups.</translation>
+      <translation>Use two colons (::) to compress leading or trailing groups of zeros.</translation>
     </message>
     <message>
       <source>IPv6 地址每组最多 4 位十六进制字符。</source>
@@ -2246,7 +2258,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>使用 :: 时必须至少压缩一组全零地址。</source>
-      <translation>The :: notation must compress at least one all-zero group.</translation>
+      <translation>The :: notation must replace at least one all-zero group.</translation>
     </message>
     <message>
       <source>IPv6 地址格式不正确，请检查冒号位置及地址组数。</source>
@@ -2258,23 +2270,23 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>网络地址必须包含一个 CIDR 前缀，例如 2026:1015:abcd::/48。</source>
-      <translation>Include exactly one CIDR prefix, for example 2026:1015:abcd::/48.</translation>
+      <translation>Include exactly one prefix length after a slash, for example 2026:1015:abcd::/48.</translation>
     </message>
     <message>
       <source>原始网络前缀必须为 0～128 的整数。</source>
-      <translation>The source network prefix must be an integer from 0 to 128.</translation>
+      <translation>The source network prefix length must be an integer from 0 to 128.</translation>
     </message>
     <message>
       <source>目标子网前缀必须为 0～128 的整数（不需要输入 /）。</source>
-      <translation>The target prefix must be an integer from 0 to 128, without /.</translation>
+      <translation>The target subnet prefix length must be an integer from 0 to 128 without a slash.</translation>
     </message>
     <message>
       <source>目标子网前缀必须为 0～128 的整数。</source>
-      <translation>The target prefix must be an integer from 0 to 128.</translation>
+      <translation>The target subnet prefix length must be an integer from 0 to 128.</translation>
     </message>
     <message>
       <source>目标子网前缀不能小于原始网络前缀。</source>
-      <translation>The target prefix must not be smaller than the source network prefix.</translation>
+      <translation>The target subnet prefix length must be at least the source prefix length.</translation>
     </message>
     <message>
       <source>请输入需要定位的 IPv6 地址。</source>
@@ -2298,7 +2310,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>目标子网前缀必须介于原网络前缀与 128 之间。</source>
-      <translation>The target prefix must be between the source prefix and 128.</translation>
+      <translation>The target subnet prefix length must be between the source prefix length and 128.</translation>
     </message>
     <message>
       <source>子网序号必须在 1～{0:,} 之间。</source>
@@ -2358,11 +2370,11 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>方案目标前缀须为 0～128 的整数。</source>
-      <translation>The plan target prefix must be an integer from 0 to 128.</translation>
+      <translation>The plan’s target prefix length must be an integer from 0 to 128.</translation>
     </message>
     <message>
       <source>方案浏览位置字段无效。</source>
-      <translation>The plan browsing-position fields are invalid.</translation>
+      <translation>The saved results-view fields are invalid.</translation>
     </message>
     <message>
       <source>方案每页条数或页面编号无效。</source>
@@ -2374,11 +2386,11 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>方案定位范围无效。</source>
-      <translation>The plan location range is invalid.</translation>
+      <translation>The saved lookup range is invalid.</translation>
     </message>
     <message>
       <source>方案定位范围的结束序号不能小于起始序号。</source>
-      <translation>The last index of the plan location range must not be smaller than the first.</translation>
+      <translation>The last index in the saved lookup range must be at least as large as the first.</translation>
     </message>
     <message>
       <source>方案选择数量超出当前页范围。</source>
@@ -2422,7 +2434,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>路径或文件名无效，请检查后重试。</source>
-      <translation>Invalid path or file name. Check and try again.</translation>
+      <translation>Invalid path or file name. Check it and try again.</translation>
     </message>
     <message>
       <source>路径或文件名过长。</source>
@@ -2434,7 +2446,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>文件正被其他程序占用，请关闭相关程序后重试。</source>
-      <translation>The file is in use by another program. Close it there and try again.</translation>
+      <translation>The file is in use by another program. Close the file in that program and try again.</translation>
     </message>
     <message>
       <source>
@@ -2605,8 +2617,8 @@ This application provides mathematical results and planning assistance. It does 
       <translation>IPv6 Subnet Calculator</translation>
     </message>
     <message>
-      <source>语言：简体中文 / English</source>
-      <translation>Language: 简体中文 / English</translation>
+      <source>界面语言</source>
+      <translation>Interface language</translation>
     </message>
     <message>
       <source>已切换到简体中文。</source>
@@ -2618,7 +2630,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>语言已切换，但无法保存偏好，下次启动可能恢复默认语言。</source>
-      <translation>Language changed, but the preference could not be saved for the next launch.</translation>
+      <translation>Language changed. The preference could not be saved and the default language may return on the next launch.</translation>
     </message>
     <message>
       <source>{0}：{1}</source>
@@ -2662,7 +2674,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>超出 Excel 最大记录数，请使用 TXT 导出</source>
-      <translation>Excel row limit exceeded. Use TXT export.</translation>
+      <translation>Excel row limit exceeded. Export as TXT.</translation>
     </message>
     <message>
       <source>文件扩展名与导出格式不一致</source>
@@ -2702,7 +2714,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>将起止地址转换为精确覆盖范围的最简 CIDR（Enter）</source>
-      <translation>Convert the inclusive range to minimal exact CIDRs (Enter)</translation>
+      <translation>Find the smallest CIDR set that covers exactly this inclusive range (Enter)</translation>
     </message>
     <message>
       <source>复制转换后的完整 CIDR 清单</source>
@@ -2718,7 +2730,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>输入首末 IPv6 地址，生成不超出范围的最简 CIDR 清单。</source>
-      <translation>Enter the first and last IPv6 addresses to generate minimal CIDRs covering exactly that range.</translation>
+      <translation>Enter the first and last IPv6 addresses to find the smallest CIDR set that covers exactly that range.</translation>
     </message>
     <message>
       <source>地址范围 CIDR 结果</source>
@@ -2746,7 +2758,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>将使用地址范围转换结果替换当前清单，并重新检查。是否继续？</source>
-      <translation>Replace the current list with the converted address range and run the check again. Continue?</translation>
+      <translation>Replace the current list with the CIDRs from the address-range conversion and run the list check again?</translation>
     </message>
     <message>
       <source>子网清单状态已变化，请重新发送。</source>
@@ -2818,7 +2830,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>输入、结果或任务状态已变化，请重新选择保存。</source>
-      <translation>Input, results or task state changed. Start saving again.</translation>
+      <translation>The input, results or task status changed. Select the save command again.</translation>
     </message>
     <message>
       <source>名称</source>
@@ -2914,7 +2926,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>目标前缀须为 /{0} 至 /128 的整数。</source>
-      <translation>Target prefix must be an integer from /{0} to /128.</translation>
+      <translation>Enter a target prefix length from /{0} to /128.</translation>
     </message>
     <message>
       <source>请求数量须为 1 至 {0:,} 的整数。</source>
@@ -2954,15 +2966,15 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>先在“空闲空间”计算父网段及占用清单，再按目标前缀生成建议。</source>
-      <translation>Calculate the parent and occupied list in Free Space first, then generate suggestions for the target prefix.</translation>
+      <translation>Calculate free space from the parent network and occupied list first. Then generate suggestions for the target prefix length.</translation>
     </message>
     <message>
       <source>填写目标前缀（例如 64 或 /64），不得短于父网段前缀。</source>
-      <translation>Enter the target prefix (such as 64 or /64), at least as long as the parent prefix.</translation>
+      <translation>Enter the target prefix length (such as 64 or /64). It must be at least as long as the parent prefix.</translation>
     </message>
     <message>
       <source>单次建议 1 至 5,000 个子网；容量统计保留精确整数。</source>
-      <translation>Request 1 to 5,000 subnets at a time. Capacity uses exact integers.</translation>
+      <translation>Request 1 to 5,000 subnets at a time. The capacity count is exact.</translation>
     </message>
     <message>
       <source>统计可分配容量并生成按地址升序排列的子网建议</source>
@@ -3010,7 +3022,7 @@ This application provides mathematical results and planning assistance. It does 
     </message>
     <message>
       <source>可分配 /{0} 子网仅 {1:,} 个，少于请求的 {2:,} 个；未生成部分建议。</source>
-      <translation>Only {1:,} /{0} subnets are available, fewer than the requested {2:,}. No partial suggestions were generated.</translation>
+      <translation>Available /{0} subnets: {1:,}. Requested: {2:,}. No partial suggestions were generated.</translation>
     </message>
     <message>
       <source>分配建议 CIDR 已复制。</source>
@@ -3058,7 +3070,7 @@ Suggestions are not reserved. The occupied list is updated only after you confir
     </message>
     <message>
       <source>目标文件已变化或正在由其他保存任务使用，已停止覆盖：{0}</source>
-      <translation>The destination changed or is in use by another save operation. Overwriting stopped: {0}</translation>
+      <translation>Overwrite cancelled because the destination changed or another save operation is using it: {0}</translation>
     </message>
     <message>
       <source>保存目标不是普通文件，请选择其他文件名。</source>
@@ -3074,7 +3086,7 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>保存目标与确认的文件不一致，请重新选择。</source>
-      <translation>The save destination differs from the approved file. Select it again.</translation>
+      <translation>The save destination differs from the file you confirmed. Select the destination again.</translation>
     </message>
     <message>
       <source>方案内容或任务状态已变化，请重新保存。</source>
@@ -3114,7 +3126,7 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>另存规划项目 JSON（保留清单原文及注释）</source>
-      <translation>Save planning project as JSON (preserve original list and comments)</translation>
+      <translation>Save a copy of the planning project as JSON, including the original list text and comments</translation>
     </message>
     <message>
       <source>规划项目：未保存</source>
@@ -3362,7 +3374,7 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>匹配网段 CIDR（去重，保留包含项）</source>
-      <translation>Matching CIDRs (deduplicated, retaining containment)</translation>
+      <translation>Matching CIDRs (duplicates removed, contained networks kept)</translation>
     </message>
     <message>
       <source>复制完整 CIDR 清单</source>
@@ -3378,7 +3390,7 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>完整 CIDR：{0:,} 条，可复制或保存后重新导入清单。</source>
-      <translation>Complete CIDRs: {0:,}. Copy or save them to import into Subnet List.</translation>
+      <translation>Total matching CIDRs: {0:,}. Copy or save the complete list to import it into Subnet List.</translation>
     </message>
     <message>
       <source>CIDR 清单已复制。</source>
@@ -3390,7 +3402,7 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>最大可用子网（同等大小取地址最小者）：{0}</source>
-      <translation>Largest available subnet (lowest address for equal sizes): {0}</translation>
+      <translation>Largest available subnet (lowest address if tied): {0}</translation>
     </message>
     <message>
       <source>各行是同一空闲空间的不同划分方式，容量不能跨行相加。</source>
@@ -3410,11 +3422,11 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>输入父网段，按当前清单快照统计每个前缀的完整可分配容量。</source>
-      <translation>Enter a parent network to count complete available subnets at every prefix using the current list snapshot.</translation>
+      <translation>Enter a parent network to count the complete, aligned subnets available at each prefix length in the current list snapshot.</translation>
     </message>
     <message>
       <source>容量总览父网段</source>
-      <translation>Capacity overview parent network</translation>
+      <translation>Parent network for capacity overview</translation>
     </message>
     <message>
       <source>计算空闲容量总览</source>
@@ -3466,15 +3478,15 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>冲突记录：{0:,} 条（保留重复及包含项）</source>
-      <translation>Conflicting records: {0:,} (duplicates and containment retained)</translation>
+      <translation>Conflicting records: {0:,} (duplicates and contained networks kept)</translation>
     </message>
     <message>
       <source>只统计候选网段以内的覆盖；清单中不相交的网段不影响可用性。</source>
-      <translation>Only coverage within the candidate is counted; disjoint list entries do not affect availability.</translation>
+      <translation>Only addresses within the candidate network count. List entries with no overlap do not affect availability.</translation>
     </message>
     <message>
       <source>空闲仅指相对于当前清单；不会自动分配地址或更改原清单。</source>
-      <translation>Free means relative to the current list only; no addresses are allocated and the original list is unchanged.</translation>
+      <translation>Free space is measured against the current list. The check leaves addresses unassigned and the list unchanged.</translation>
     </message>
     <message>
       <source>冲突原始记录：</source>
@@ -3534,11 +3546,11 @@ Check the destination, then save using another filename.</translation>
     </message>
     <message>
       <source>每条候选独立对照当前占用清单，不会互相预留；候选之间可能重叠，不能直接视为可同时分配。</source>
-      <translation>Candidates are checked independently against the occupied list and do not reserve space for each other; overlapping candidates cannot be assumed allocatable together.</translation>
+      <translation>Candidates are checked independently against the occupied list. They do not reserve space for one another. Check overlaps before assigning candidates together.</translation>
     </message>
     <message>
       <source>地址数量逐条统计，重叠候选不能相加。全部空闲仅表示未被基准清单覆盖，不证明实际可部署。</source>
-      <translation>Address counts are per candidate; do not add overlapping candidates. Entirely free means uncovered by the baseline list, not verified deployability.</translation>
+      <translation>Address counts are per candidate. Adding counts from overlapping candidates double-counts addresses. Entirely free means the baseline list covers none of the candidate’s addresses. Check deployment separately.</translation>
     </message>
     <message>
       <source>逐条候选结果（保留原始行号和重复项）：</source>
@@ -3612,7 +3624,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>下方输出完整候选网段，不是其中的空闲或占用片段；上方报告始终包含全部候选。</source>
-      <translation>Outputs whole candidate networks, not their free or occupied fragments; the report above always includes all candidates.</translation>
+      <translation>This output contains whole candidate networks. The report above includes every candidate.</translation>
     </message>
     <message>
       <source>版本更新</source>
@@ -3628,7 +3640,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>复制连续 128 位</source>
-      <translation>Copy continuous 128 bits</translation>
+      <translation>Copy 128 bits without spaces</translation>
     </message>
     <message>
       <source>复制当前格式</source>
@@ -3648,11 +3660,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>按有效候选的输入顺序选择，原始行号和重复项均保留。</source>
-      <translation>Select by candidate input order; original line numbers and duplicate entries are retained.</translation>
+      <translation>Select by the index among valid candidates in input order. Original line numbers and duplicate entries are retained.</translation>
     </message>
     <message>
       <source>查看候选详情：冲突原始行、空闲与占用范围及 CIDR</source>
-      <translation>View candidate details: source conflict lines, free/occupied ranges and CIDRs</translation>
+      <translation>View candidate details, including the original lines of conflicting entries and the free and occupied address ranges and CIDRs</translation>
     </message>
     <message>
       <source>批量候选详情</source>
@@ -3664,7 +3676,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>使用本次批量检查的同一基准快照；只查看当前候选，不计算候选之间的预留。</source>
-      <translation>Uses the same baseline snapshot as this batch check; shows this candidate only, without reservations between candidates.</translation>
+      <translation>Shows the selected candidate against the same baseline snapshot used in the batch check. Candidates do not reserve space for each other.</translation>
     </message>
     <message>
       <source>第 {0} 行｜输入：{1}；所属网段：{2}</source>
@@ -3740,11 +3752,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>候选详情浏览范围</source>
-      <translation>Candidate detail browsing filter</translation>
+      <translation>Candidate detail filter</translation>
     </message>
     <message>
       <source>仅筛选详情浏览，保留原始候选序号和重复项；不改变批量报告或 CIDR 输出类别。</source>
-      <translation>Filters detail browsing only, retaining original candidate numbers and duplicates; the batch report and CIDR output category are unaffected.</translation>
+      <translation>Filters the candidates shown in the detail view and preserves their original indices and duplicates. The batch report and CIDR output category are unaffected.</translation>
     </message>
     <message>
       <source>全部候选</source>
@@ -3752,7 +3764,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>存在占用冲突</source>
-      <translation>Any occupied overlap</translation>
+      <translation>Overlaps occupied space</translation>
     </message>
     <message>
       <source>输入原始候选序号后按 Enter 或点击跳转；候选须在当前浏览范围内。</source>
@@ -3764,7 +3776,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>匹配 {0:,} / 总计 {1:,}</source>
-      <translation>Matched {0:,} / Total {1:,}</translation>
+      <translation>Matches: {0:,} of {1:,}</translation>
     </message>
     <message>
       <source>候选序号 {0:,} 不在当前浏览范围内。</source>
@@ -3808,7 +3820,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>当前浏览范围报告</source>
-      <translation>Current browsing range report</translation>
+      <translation>Report for matching candidates</translation>
     </message>
     <message>
       <source>复制或保存当前浏览范围内全部匹配候选的报告，保留原始序号、行号和重复项。</source>
@@ -3836,7 +3848,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>筛选详情浏览及范围报告，保留原始候选序号和重复项；不改变完整批量报告或 CIDR 输出类别。</source>
-      <translation>Filters detail browsing and range reports, retaining original candidate numbers and duplicates; the full batch report and CIDR output category are unaffected.</translation>
+      <translation>Filters the details and range report. Candidate indices and duplicate entries are preserved. The full batch report and CIDR output category are unaffected.</translation>
     </message>
     <message>
       <source>范围报告 ▾</source>
@@ -3852,7 +3864,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>基于本次全部候选，包含当前浏览范围之外的候选；此处不是基准清单占用，也不表示已经分配。</source>
-      <translation>Uses all original candidates, including those outside the browsing filter; these are candidate overlaps, not baseline occupancy or assigned networks.</translation>
+      <translation>Compares against all candidates, including those outside the current filter. Check the separate availability report for overlap with occupied space in the baseline.</translation>
     </message>
     <message>
       <source>相同网段</source>
@@ -3884,15 +3896,15 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>复制完整候选详情：基准可用性与候选间重叠来源</source>
-      <translation>Copy complete candidate details: baseline availability and candidate overlap sources</translation>
+      <translation>Copy complete candidate details, including availability against the baseline and overlaps with other candidates</translation>
     </message>
     <message>
       <source>保存完整候选详情为 TXT：基准可用性与候选间重叠来源</source>
-      <translation>Save complete candidate details as TXT: baseline availability and candidate overlap sources</translation>
+      <translation>Save complete candidate details as TXT, including availability against the baseline and overlaps with other candidates</translation>
     </message>
     <message>
       <source>使用本次批量检查快照；分别展示基准占用和候选间重叠，不自动预留地址。</source>
-      <translation>Uses this batch snapshot; shows baseline occupancy and candidate overlaps separately, without reserving addresses.</translation>
+      <translation>Uses the same baseline snapshot as the batch check. The report shows overlap with occupied space and overlap with other candidates separately. It does not reserve addresses.</translation>
     </message>
     <message>
       <source>候选序号</source>
@@ -3936,7 +3948,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>导出全部匹配记录；Excel 导入时将地址数量列设为文本，以保留大整数精度。</source>
-      <translation>Export all matching records; import address-count columns as Text in Excel to preserve large integers.</translation>
+      <translation>Exports all matching records. When importing into Excel, set the address-count columns to Text to preserve every digit.</translation>
     </message>
     <message>
       <source>候选范围</source>
@@ -3948,7 +3960,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>导出全部匹配记录；地址数量保存为文本，直接打开 Excel 也保留完整精度。</source>
-      <translation>Export all matching records; address counts are text cells, preserving exact values when opened in Excel.</translation>
+      <translation>Exports all matching records. Address counts are stored as text so Excel displays every digit.</translation>
     </message>
     <message>
       <source>Excel 文件 (*.xlsx)</source>
@@ -3964,11 +3976,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>保存 Excel 失败：</source>
-      <translation>Failed to save Excel: </translation>
+      <translation>Could not save Excel workbook: </translation>
     </message>
     <message>
       <source>Excel 已保存：{0}</source>
-      <translation>Excel saved: {0}</translation>
+      <translation>Excel workbook saved: {0}</translation>
     </message>
     <message>
       <source>IPv6 地址偏移计算</source>
@@ -3980,7 +3992,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>结果地址：{0}</source>
-      <translation>Result address: {0}</translation>
+      <translation>Resulting address: {0}</translation>
     </message>
     <message>
       <source>仅进行地址数学运算，不代表地址已分配或可部署。</source>
@@ -4008,11 +4020,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>仅转换名称，不进行 DNS 查询或检查 PTR 记录。</source>
-      <translation>Converts names only; no DNS queries or PTR record checks are performed.</translation>
+      <translation>Converts between IPv6 addresses and reverse DNS names. No DNS queries are sent and no PTR records are checked.</translation>
     </message>
     <message>
       <source>请输入 IPv6 地址，或包含完整 32 位十六进制标签的 ip6.arpa 名称。</source>
-      <translation>Enter an IPv6 address or a complete ip6.arpa name with 32 hexadecimal labels.</translation>
+      <translation>Enter an IPv6 address or a full ip6.arpa name with 32 single-digit hexadecimal labels.</translation>
     </message>
     <message>
       <source>起始地址不在限定网段内。</source>
@@ -4040,7 +4052,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>地址工具处理完成。</source>
-      <translation>Address tool completed.</translation>
+      <translation>Address tool finished.</translation>
     </message>
     <message>
       <source>计算地址偏移（Enter）</source>
@@ -4048,15 +4060,15 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>转换反向 DNS 名称（Enter）</source>
-      <translation>Convert reverse DNS name (Enter)</translation>
+      <translation>Convert between an IPv6 address and a reverse DNS name (Enter)</translation>
     </message>
     <message>
       <source>偏移超出 IPv6 空间或限定网段时拒绝计算，不循环回绕。</source>
-      <translation>Results outside IPv6 space or the restricted network are rejected without wrapping.</translation>
+      <translation>The result must stay within the IPv6 address space and any specified network. The calculation does not wrap around.</translation>
     </message>
     <message>
       <source>仅支持单个地址的完整 32 标签名称，不支持反向区域或通配符；不进行 DNS 查询。</source>
-      <translation>Accepts a complete 32-label name for one address, not reverse zones or wildcards; no DNS queries.</translation>
+      <translation>Accepts full ip6.arpa names for individual addresses. Reverse DNS zone names and wildcards are unsupported. No DNS queries are sent.</translation>
     </message>
     <message>
       <source>复制结果地址</source>
@@ -4072,11 +4084,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>IPv6 或反向 DNS 名称</source>
-      <translation>IPv6 or reverse DNS name</translation>
+      <translation>IPv6 address or reverse DNS name</translation>
     </message>
     <message>
       <source>输入 IPv6 地址或完整 ip6.arpa 名称；允许大写和末尾根点，不查询 DNS。</source>
-      <translation>Enter an IPv6 address or complete ip6.arpa name; uppercase and a trailing root dot are accepted. No DNS lookup.</translation>
+      <translation>Enter an IPv6 address or full ip6.arpa name. Uppercase letters and a trailing dot are accepted. No DNS queries are sent.</translation>
     </message>
     <message>
       <source>偏移量</source>
@@ -4084,7 +4096,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>十进制正负整数；例如 16、-1 或 0，不支持十六进制。</source>
-      <translation>Signed decimal integer, such as 16, -1 or 0; hexadecimal is not supported.</translation>
+      <translation>Decimal integer with an optional sign, such as 16, -1 or 0. Hexadecimal is unsupported.</translation>
     </message>
     <message>
       <source>限定网段（可选）</source>
@@ -4104,19 +4116,19 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>按本次全部候选中的重叠记录筛选，与基准占用状态组合使用。</source>
-      <translation>Filter overlaps against all original candidates, combined with baseline availability.</translation>
+      <translation>Filter by overlap against the full candidate list. This combines with the occupancy filter against the baseline.</translation>
     </message>
     <message>
       <source>不限重叠</source>
-      <translation>Any overlap</translation>
+      <translation>Ignore candidate overlap</translation>
     </message>
     <message>
       <source>有候选重叠</source>
-      <translation>Has candidate overlap</translation>
+      <translation>Overlaps another candidate</translation>
     </message>
     <message>
       <source>无候选重叠</source>
-      <translation>No candidate overlap</translation>
+      <translation>No overlap with other candidates</translation>
     </message>
     <message>
       <source>候选关键词搜索</source>
@@ -4176,7 +4188,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>复制匹配候选的规范化 CIDR，去重并保留首次顺序；不合并包含或相邻网段。</source>
-      <translation>Copy matching normalized CIDRs, deduplicated in first-input order; contained or adjacent networks are not merged.</translation>
+      <translation>Copy normalized CIDRs for matching candidates in input order, removing duplicates. Contained and adjacent networks remain separate entries.</translation>
     </message>
     <message>
       <source>保存当前范围 CIDR 为 TXT</source>
@@ -4192,7 +4204,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>文本包含按字符匹配；包含地址查找覆盖该地址的候选；网段重叠查找与该 CIDR 相交的候选。</source>
-      <translation>Text matches characters; Contains address finds covering candidates; Network overlap finds candidates intersecting the CIDR.</translation>
+      <translation>Text contains looks for the entered text. Contains address finds candidates covering the given address. Network overlap finds all candidates that intersect the given CIDR.</translation>
     </message>
     <message>
       <source>候选查找条件</source>
@@ -4208,7 +4220,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>文本包含不区分大小写；地址／网段模式按 IPv6 关系查找。空条件不限制结果，Enter 立即应用。</source>
-      <translation>Text matching ignores case; address/network modes use IPv6 relationships. An empty query adds no restriction. Enter applies immediately.</translation>
+      <translation>Text matching ignores case. The other modes match by IPv6 address containment or network overlap. Leave the query empty to show all candidates that match the other filters. Press Enter to apply it immediately.</translation>
     </message>
     <message>
       <source>搜索条件无效：</source>
@@ -4284,11 +4296,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>保留后缀非零；按 RFC 6052 忽略后缀并提取 IPv4 地址。</source>
-      <translation>Nonzero reserved suffix; ignore the suffix and extract the IPv4 address according to RFC 6052.</translation>
+      <translation>The reserved suffix is nonzero. Extraction ignores it as specified in RFC 6052.</translation>
     </message>
     <message>
       <source>该 IPv4 地址非全球可达地址，不应使用知名前缀进行实际部署。</source>
-      <translation>This IPv4 address is not globally reachable; do not deploy it with the well-known prefix.</translation>
+      <translation>This IPv4 address is not globally reachable. Avoid the Well-Known Prefix for deployment.</translation>
     </message>
     <message>
       <source>仅进行地址格式换算，不检查连通性，也不配置 NAT64 或 DNS64 服务。</source>
@@ -4320,11 +4332,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>IPv4 嵌入 IPv6</source>
-      <translation>Embed IPv4 into IPv6</translation>
+      <translation>Embed an IPv4 address in IPv6</translation>
     </message>
     <message>
       <source>从 IPv6 提取 IPv4</source>
-      <translation>Extract IPv4 from IPv6</translation>
+      <translation>Extract an IPv4 address from IPv6</translation>
     </message>
     <message>
       <source>NAT64 换算方向</source>
@@ -4332,7 +4344,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>选择将 IPv4 嵌入指定前缀，或从 IPv6 提取 IPv4。</source>
-      <translation>Embed IPv4 into the specified prefix or extract IPv4 from IPv6.</translation>
+      <translation>Embed an IPv4 address using the specified prefix or extract an IPv4 address from IPv6.</translation>
     </message>
     <message>
       <source>换算方向</source>
@@ -4368,7 +4380,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>NAT64 地址换算完成。</source>
-      <translation>NAT64 address conversion completed.</translation>
+      <translation>NAT64 address conversion complete.</translation>
     </message>
     <message>
       <source>IPv6 网段</source>
@@ -4380,15 +4392,15 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>{0}：/{1}；容量：{2} 个子网；满足含预留需求后剩余：{3}</source>
-      <translation>{0}: /{1}; capacity: {2} subnets; spare after demand including reserve: {3}</translation>
+      <translation>{0}: /{1} | Capacity: {2} subnets | Remaining after demand and reserve: {3}</translation>
     </message>
     <message>
       <source>仅生成区域名；不查询 DNS、不创建 PTR 记录，也不代表已取得委派权限。</source>
-      <translation>Generates zone names only; no DNS queries or PTR record creation, and no delegation authority is implied.</translation>
+      <translation>Generates reverse DNS zone names. It does not look up DNS records, create PTR records or establish delegation authority.</translation>
     </message>
     <message>
       <source>依据 RFC 6052 第 3.1 节，该 IPv4 地址非全球可达，不应使用知名前缀进行实际部署。</source>
-      <translation>Under RFC 6052 Section 3.1, this IPv4 address is not globally reachable; do not deploy it with the well-known prefix.</translation>
+      <translation>This IPv4 address is not globally reachable. RFC 6052, Section 3.1, prohibits the Well-Known Prefix for this use.</translation>
     </message>
     <message>
       <source>保存前缀需求规划报告为 TXT</source>
@@ -4400,7 +4412,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>先按额外预留向上取整，再计算最小父前缀；同时展示可选的四位对齐方案。</source>
-      <translation>Round demand including extra reserve up, then calculate the minimum parent prefix; also show an optional nibble-aligned alternative.</translation>
+      <translation>Round the requested reserve up to a whole subnet. Then calculate the smallest parent block that fits and show an optional nibble-aligned alternative.</translation>
     </message>
     <message>
       <source>区域前缀：/{0}；区域数量：{1}</source>
@@ -4428,7 +4440,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>复制最小父前缀</source>
-      <translation>Copy minimum parent prefix</translation>
+      <translation>Copy prefix of the smallest fitting parent block</translation>
     </message>
     <message>
       <source>子网数量须为 1～2^128 的十进制整数，最多 39 位数字。</source>
@@ -4448,15 +4460,15 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>按需求反推父前缀</source>
-      <translation>Parent prefix from demand</translation>
+      <translation>Parent prefix sizing</translation>
     </message>
     <message>
       <source>按需求计算父前缀（Enter）</source>
-      <translation>Calculate parent prefix from demand (Enter)</translation>
+      <translation>Size the parent prefix for the requested subnet count (Enter)</translation>
     </message>
     <message>
       <source>数学上最小父前缀</source>
-      <translation>Mathematically minimum parent prefix</translation>
+      <translation>Smallest fitting parent block</translation>
     </message>
     <message>
       <source>此结果不选择具体网络地址；请在已获分配的地址空间内规划。</source>
@@ -4464,11 +4476,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>每个子网前缀</source>
-      <translation>Prefix of each subnet</translation>
+      <translation>Prefix length per subnet</translation>
     </message>
     <message>
       <source>每个子网前缀须为 0～128 的十进制整数。</source>
-      <translation>Each subnet prefix must be a decimal integer from 0 to 128.</translation>
+      <translation>The prefix length per subnet must be a decimal integer from 0 to 128.</translation>
     </message>
     <message>
       <source>每个子网前缀：/{0}</source>
@@ -4488,7 +4500,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>输入 IPv6 CIDR；主机位自动规范化，非四位对齐前缀最多拆成 8 个区域。</source>
-      <translation>Enter an IPv6 CIDR; host bits are normalized and non-nibble-aligned prefixes split into at most 8 zones.</translation>
+      <translation>Enter an IPv6 CIDR. Host bits are set to zero. A prefix that is not nibble-aligned is split into up to 8 zones.</translation>
     </message>
     <message>
       <source>输入所需子网个数，而不是地址个数；支持精确大整数。</source>
@@ -4500,7 +4512,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>预留数量向上取整；四位对齐为可选规划方案，不代表强制分配要求。</source>
-      <translation>Reserve is rounded up; nibble alignment is an optional planning alternative, not a mandatory assignment requirement.</translation>
+      <translation>The reserve is rounded up to a whole subnet. Nibble alignment is optional.</translation>
     </message>
     <message>
       <source>额外预留为原始需求的 0～100%，向上取整；例如 300 加 10% 得到 330。</source>
@@ -4544,7 +4556,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>RFC 6177 不要求所有站点统一使用 /48；请结合实际需求和已获分配的地址空间选择。</source>
-      <translation>RFC 6177 does not require every site to use /48; choose according to actual needs and allocated address space.</translation>
+      <translation>RFC 6177 leaves the choice of prefix length to the site’s needs and the address space available to it.</translation>
     </message>
     <message>
       <source>/{0}：容量 {1:,} 个站点；每站点含 {2:,} 个 /64 子网。</source>
@@ -4552,7 +4564,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>此前缀比父网段更短，无法从父网段中划分。</source>
-      <translation>This prefix is shorter than the parent prefix and cannot be subdivided from it.</translation>
+      <translation>This prefix is shorter than the parent prefix, so a block of this size will not fit inside the parent network.</translation>
     </message>
     <message>
       <source>容量不足，缺少 {0:,} 个站点前缀。</source>
@@ -4576,11 +4588,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>依据 RFC 7050 与 RFC 6052 检查 192.0.0.170／192.0.0.171 的六种标准布局；歧义样本不用于推断。</source>
-      <translation>Check the six standard layouts of 192.0.0.170 and 192.0.0.171 under RFC 7050 and RFC 6052; ambiguous samples are excluded from inference.</translation>
+      <translation>Check for 192.0.0.170 or 192.0.0.171 embedded at any of the six supported prefix lengths, following RFC 7050 and RFC 6052. Exclude ambiguous samples from inference.</translation>
     </message>
     <message>
       <source>仅离线分析格式，不发送 DNS 请求、不验证 DNSSEC 或服务真实性，也不证明 NAT64 可达。</source>
-      <translation>Offline format analysis only: no DNS requests, DNSSEC or service authentication, or NAT64 reachability checks.</translation>
+      <translation>Analyzes samples offline. No DNS requests are sent, and the tool does not validate DNSSEC, verify service authenticity or check NAT64 reachability.</translation>
     </message>
     <message>
       <source>AAAA 样本最多 16 KiB、256 行及 128 个地址。</source>
@@ -4588,11 +4600,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>请输入每行一个 IPv6 AAAA 地址，最多 128 个；允许空行和 # 注释。</source>
-      <translation>Enter one IPv6 AAAA address per line, up to 128; blank lines and # comments are allowed.</translation>
+      <translation>Enter one IPv6 address from an AAAA record per line, up to 128 addresses. Blank lines and # comments are allowed.</translation>
     </message>
     <message>
       <source>未找到可唯一解释的 Pref64 格式候选；请核对 ipv4only.arpa 的 AAAA 地址。</source>
-      <translation>No uniquely interpretable Pref64 format candidates found; check the AAAA addresses for ipv4only.arpa.</translation>
+      <translation>No sample identifies an unambiguous Pref64 candidate. Check the IPv6 addresses from the ipv4only.arpa AAAA records.</translation>
     </message>
     <message>
       <source>AAAA 样本包含无效的 Unicode 字符。</source>
@@ -4604,7 +4616,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>样本证据：{0}；原始行号：{1}</source>
-      <translation>Sample evidence: {0}; original line numbers: {1}</translation>
+      <translation>Matching embedded IPv4 addresses: {0}; original line numbers: {1}</translation>
     </message>
     <message>
       <source>样本含非零保留后缀；提取时按 RFC 6052 忽略后缀。</source>
@@ -4612,7 +4624,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>第 {0} 行不是有效的单个 IPv6 AAAA 地址。</source>
-      <translation>Line {0} is not a valid single IPv6 AAAA address.</translation>
+      <translation>Line {0} must contain exactly one valid IPv6 address from an AAAA record.</translation>
     </message>
     <message>
       <source>同时匹配两个已知 IPv4 地址。</source>
@@ -4632,7 +4644,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>分析 Pref64 格式候选</source>
-      <translation>Analyze Pref64 format candidates</translation>
+      <translation>Analyze possible Pref64 prefixes</translation>
     </message>
     <message>
       <source>比较站点前缀方案（Enter）</source>
@@ -4640,11 +4652,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>离线分析 RFC 7050 格式候选；不查询 DNS、不检查服务真实性。</source>
-      <translation>Analyze RFC 7050 format candidates offline, without DNS queries or service authentication.</translation>
+      <translation>Identify possible Pref64 prefixes from RFC 7050 samples offline. No DNS query or service verification is performed.</translation>
     </message>
     <message>
       <source>对比 /48、/52、/56、/60、/64 的容量、每站点 /64 数及连续分配范围。</source>
-      <translation>Compare /48, /52, /56, /60 and /64 capacity, /64 subnets per site and contiguous allocation ranges.</translation>
+      <translation>Compare the site capacity, number of /64 subnets per site and contiguous allocation range for /48, /52, /56, /60 and /64.</translation>
     </message>
     <message>
       <source>ipv4only.arpa 的 AAAA 地址（每行一个）</source>
@@ -4652,7 +4664,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>粘贴已获取的 AAAA 地址，不含域名、TTL 或命令输出；最多 128 个。</source>
-      <translation>Paste collected AAAA addresses only, without names, TTLs or command output; up to 128 addresses.</translation>
+      <translation>Paste only the IPv6 addresses returned in AAAA records, up to 128. Omit domain names, TTLs and other command output.</translation>
     </message>
     <message>
       <source>父网段</source>
@@ -4660,7 +4672,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>输入已获分配的 IPv6 CIDR；主机位会自动规范化。</source>
-      <translation>Enter an allocated IPv6 CIDR; host bits are normalized automatically.</translation>
+      <translation>Enter an allocated IPv6 CIDR prefix. Host bits are set to zero.</translation>
     </message>
     <message>
       <source>所需站点数量</source>
@@ -4668,7 +4680,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>比较五种站点前缀能否满足数量需求，不枚举所有站点。</source>
-      <translation>Compare whether five site prefix sizes meet the requested count without enumerating all sites.</translation>
+      <translation>Determine which of the five prefix lengths can accommodate the requested number of sites without listing individual allocations.</translation>
     </message>
     <message>
       <source>ULA 前缀与子网定位</source>
@@ -4688,7 +4700,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>定位的 /64 子网：{0}</source>
-      <translation>Selected /64 subnet: {0}</translation>
+      <translation>Calculated /64 subnet: {0}</translation>
     </message>
     <message>
       <source>一个 /48 包含 65,536 个 /64；Subnet ID 范围为 0000～ffff。</source>
@@ -4696,7 +4708,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>随机生成使用系统随机源；唯一性是高概率保证，合并站点前仍需检查前缀冲突。</source>
-      <translation>Generation uses the operating system random source. Uniqueness is probabilistic; check for conflicting prefixes before merging sites.</translation>
+      <translation>The generator uses the operating system’s random source. Collisions are unlikely, but check for duplicate prefixes before connecting sites.</translation>
     </message>
     <message>
       <source>ULA 用于本地通信，不代表公网可达性，也不能替代防火墙访问控制。</source>
@@ -4768,7 +4780,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>生成新的随机 ULA /48 前缀并定位当前 Subnet ID</source>
-      <translation>Generate a new random ULA /48 prefix and locate the current Subnet ID</translation>
+      <translation>Generate a random ULA /48 prefix and find the /64 for the current Subnet ID</translation>
     </message>
     <message>
       <source>定位 ULA /64 子网（Enter）</source>
@@ -4788,7 +4800,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>复制定位的 /64 CIDR</source>
-      <translation>Copy the selected /64 CIDR</translation>
+      <translation>Copy the calculated /64 CIDR</translation>
     </message>
     <message>
       <source>复制换算后的纯地址清单</source>
@@ -4800,11 +4812,11 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>子网起始地址：{0}</source>
-      <translation>Subnet first address: {0}</translation>
+      <translation>First address in subnet: {0}</translation>
     </message>
     <message>
       <source>子网结束地址：{0}</source>
-      <translation>Subnet last address: {0}</translation>
+      <translation>Last address in subnet: {0}</translation>
     </message>
     <message>
       <source>IPv6 工具方案 (*.json)</source>
@@ -4868,7 +4880,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>工具方案字段缺失或包含不支持的字段。</source>
-      <translation>Tool workspace fields are missing or unsupported.</translation>
+      <translation>The tool workspace is missing required fields or contains unsupported fields.</translation>
     </message>
     <message>
       <source>工具方案已保存。</source>
@@ -4908,7 +4920,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>工具方案的工具集合不完整或不受支持。</source>
-      <translation>The tool workspace tool set is incomplete or unsupported.</translation>
+      <translation>The set of tools in this workspace is incomplete or unsupported.</translation>
     </message>
     <message>
       <source>工具方案的换算方向须为布尔值。</source>
@@ -4948,7 +4960,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>按中文、英文名称或工具编号搜索；Enter 打开首个匹配项。</source>
-      <translation>Search by Chinese or English names or tool identifiers; press Enter to open the first match.</translation>
+      <translation>Search by tool name or identifier. Press Enter to open the first match.</translation>
     </message>
     <message>
       <source>搜索导航与工具</source>
@@ -4964,7 +4976,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>最多 80 个字符；填写名称或保存后，退出时会提醒未保存的工具输入。</source>
-      <translation>Up to 80 characters. Naming or saving enables reminders for unsaved tool inputs when closing.</translation>
+      <translation>Up to 80 characters. Name or save the workspace to get a reminder about unsaved tool inputs when closing.</translation>
     </message>
     <message>
       <source>未保存的工具方案</source>
@@ -5020,15 +5032,15 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>剩余空闲地址总量不足。</source>
-      <translation>There are too few remaining free addresses.</translation>
+      <translation>Too few free addresses remain.</translation>
     </message>
     <message>
       <source>空闲地址总量足够，但完整且对齐的子网不足。</source>
-      <translation>There are enough free addresses, but too few complete aligned subnets.</translation>
+      <translation>Enough free addresses remain overall, but too few complete, aligned subnets remain.</translation>
     </message>
     <message>
       <source>第 {0} 行请求 {1:,} 个 /{2}，当前可分配 {3:,} 个。</source>
-      <translation>Line {0} requests {1:,} /{2} subnets. {3:,} can be allocated.</translation>
+      <translation>Line {0} requests {1:,} /{2} subnets. Available: {3:,}.</translation>
     </message>
     <message>
       <source>IPv6 多规格子网分配报告</source>
@@ -5052,7 +5064,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>优先分配地址块较大的网段；同规格按需求行顺序取最低可用地址。</source>
-      <translation>Larger blocks are allocated first. For the same prefix length, requests receive the lowest available addresses in line order.</translation>
+      <translation>Larger blocks are allocated first. For requests of the same prefix length, follow input order and use the lowest available addresses.</translation>
     </message>
     <message>
       <source>第 {0} 行需求不能超过 200 个字符。</source>
@@ -5084,7 +5096,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>单一规格</source>
-      <translation>Single prefix size</translation>
+      <translation>One prefix length</translation>
     </message>
     <message>
       <source>多规格分配</source>
@@ -5110,7 +5122,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>先计算空闲空间。按行输入前缀、数量和可选用途。</source>
-      <translation>Calculate Free Space. Enter a prefix, count and optional purpose per line.</translation>
+      <translation>Calculate free space first. Enter a prefix length, count and optional purpose on each line.</translation>
     </message>
     <message>
       <source>父网段：{0}｜建议 {1:,} 个子网。
@@ -5144,7 +5156,7 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
     </message>
     <message>
       <source>需要 {0:,} 个站点前缀，可分配 {1:,} 个，还缺 {2:,} 个。</source>
-      <translation>Requested {0:,} site prefixes. Only {1:,} fit, leaving a shortfall of {2:,}.</translation>
+      <translation>Site prefixes requested: {0:,}. Available: {1:,}. Shortfall: {2:,}.</translation>
     </message>
     <message>
       <source>目标前缀</source>
@@ -5156,7 +5168,7 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
     </message>
     <message>
       <source>已占用的 CIDR（来自子网清单，可在此调整）</source>
-      <translation>Occupied CIDRs (copied from Subnet List, editable here)</translation>
+      <translation>Occupied CIDRs (from Subnet List, editable here)</translation>
     </message>
     <message>
       <source>生成站点前缀分配表</source>
@@ -5196,7 +5208,7 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
     </message>
     <message>
       <source>规划项目变更复核报告</source>
-      <translation>Planning project change report</translation>
+      <translation>Planning project change review report</translation>
     </message>
     <message>
       <source>基准项目：{0}</source>
@@ -5256,7 +5268,7 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
     </message>
     <message>
       <source>选择变更前后的两份规划项目 JSON，复核规划参数、CIDR 条目和地址覆盖。</source>
-      <translation>Select saved planning projects from before and after the change to review parameters, CIDR entries and address coverage.</translation>
+      <translation>Select the planning project JSON files from before and after the change to review parameters, CIDR entries and address coverage.</translation>
     </message>
     <message>
       <source>选择基准项目</source>
@@ -5293,6 +5305,14 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
     <message>
       <source>交换基准项目与对比项目</source>
       <translation>Swap baseline and comparison projects</translation>
+    </message>
+    <message>
+      <source>IPv6 请求节点组播地址</source>
+      <translation>IPv6 solicited-node multicast address</translation>
+    </message>
+    <message>
+      <source>此链路本地组播范围供邻居发现使用，由单播或任播地址的低 24 位确定。RFC 10028 将对应的动态组 ID 范围列为请求节点用途。</source>
+      <translation>Neighbor Discovery uses this link-local multicast range. Each solicited-node address incorporates the low-order 24 bits of a unicast or anycast address. RFC 10028 records the corresponding dynamic group ID range for solicited-node use.</translation>
     </message>
   </context>
   <context>

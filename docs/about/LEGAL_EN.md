@@ -2,9 +2,9 @@
 
 ## Purpose and deployment
 
-This application provides mathematical IPv6 calculations, results organization and planning assistance. Its results and address classifications do not grant address allocation rights or certify reachability, device compatibility, or deployment suitability.
+This application provides IPv6 calculations and tools for organizing results and planning address space. Its results and address classifications do not grant address allocation rights or certify reachability, device compatibility, or deployment suitability.
 
-Review allocations, routing, security and device requirements before deployment. Handle network and address information within your authority, and protect plan and export files that may contain internal information. Confirm the destination file before overwriting it.
+Review allocations, routing, security and device requirements before deployment. Handle network and address information only within your authorized scope. Protect plan and export files that may contain internal network information. Confirm the destination file before overwriting it.
 
 ## Licenses and third-party rights
 

@@ -82,7 +82,7 @@ class LanguageAuditTests(unittest.TestCase):
         self.fail('Filesystem/dialog timeout')
 
     def no_chinese(self,value):
-        self.assertNotRegex(value.replace('简体中文',''),r'[\u4e00-\u9fff：，。；、（）｜～]',repr(value))
+        self.assertNotRegex(value, r'[\u4e00-\u9fff：，。；、（）｜～]', repr(value))
 
     def audit_widgets(self,root,language):
         english={'Open','Save','Cancel','Close','Yes','No','Discard','Retry','Ignore','Abort','OK','Back','Forward','Undo','Redo','Cut','Copy','Paste','Delete','Rename','Name','Size','Type','Folder','Directory','Computer','Look in','File name','Files of type','New Folder','Parent Directory','List View','Detail View','Show hidden files','Select All'}

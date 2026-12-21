@@ -16,13 +16,14 @@
 # along with IPv6SubnetCalculator. If not, see <https://www.gnu.org/licenses/>.
 
 """共用图标按钮、可复制统计标签和反馈显示。"""
-from ui.localized_widgets import QToolButton, QLabel
+from ui.localized_widgets import LanguageAction, QToolButton, QLabel
 from core.localized_text import text as tx, join_text as jt, Text
 from math import cos, sin, pi
 from functools import lru_cache
 from PyQt6.QtCore import Qt, QSize, QEvent, QPointF, pyqtSignal
 from PyQt6.QtGui import QIcon, QImage, QPixmap, QColor, QPainter, QPen
 from PyQt6.QtWidgets import QApplication, QMenu
+from services.language_service import LANGUAGE_NAMES
 from app_info import resource_path
 from ui.fonts import data_font
 from ui.theme import current_colors
@@ -234,7 +235,7 @@ def value_label(text='—', parent=None):
 
 
 class LanguageButton(QToolButton):
-    """透明地球图标；菜单使用语言自称，切换不重建任何工作页。"""
+    """透明地球图标，菜单中的语言名称随界面语言更新。"""
     def __init__(self,manager,theme_manager,parent=None):
         super().__init__(parent)
         self.manager=manager
@@ -243,12 +244,14 @@ class LanguageButton(QToolButton):
         self.setIconSize(QSize(26,26))
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.setToolTip(tx('语言：简体中文 / English'))
-        self.setAccessibleName(tx('语言：简体中文 / English'))
+        self.setToolTip(tx('界面语言'))
+        self.setAccessibleName(tx('界面语言'))
         self.menu=QMenu(self)
         self.actions_by_language={}
-        for code,label in (('zh_CN','简体中文'),('en_US','English')):
-            action=self.menu.addAction(label)
+        for code,label in LANGUAGE_NAMES.items():
+            action=LanguageAction(self.menu)
+            action.setText(label)
+            self.menu.addAction(action)
             action.setCheckable(True)
             action.triggered.connect(lambda checked=False,code=code:self.choose(code))
             self.actions_by_language[code]=action

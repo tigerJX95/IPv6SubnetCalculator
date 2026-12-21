@@ -35,15 +35,25 @@ class PlanningUtilityTests(unittest.TestCase):
         self.assertIs(zones.result, other)
         self.assertEqual(self.w.plan_controller.snapshot(), snapshot)
 
-    def test_bilingual_reports_actions_and_switch_preserve_results(self):
+    def test_localized_reports_actions_and_switch_preserve_results(self):
         for panel in self.panels():self.assertTrue(panel.run())
         snapshots = tuple(p.result for p in self.panels())
-        self.app.language_manager.apply('en_US', persist=False)
-        for panel, result in zip(self.panels(), snapshots):
-            self.assertIs(panel.result, result)
-            for text in (panel.title(), panel.report.toPlainText(), panel.hint.text(),
-                         panel.run_button.toolTip(), panel.save_button.toolTip(), panel.copy_result_action.text()):
-                self.assertNotRegex(text, r'[\u4e00-\u9fff]')
+        for locale, parent_label in (('en_US', 'Smallest fitting parent block'),
+                                     ('zh_TW', '最小父網段')):
+            with self.subTest(locale=locale):
+                self.app.language_manager.apply(locale, persist=False)
+                demand, zones = self.panels()
+                self.assertIs(demand.result, snapshots[0])
+                self.assertIs(zones.result, snapshots[1])
+                self.assertIn(parent_label, demand.report.toPlainText())
+                demand.copy_result()
+                self.assertEqual(self.app.clipboard().text(), '/55')
+                if locale == 'en_US':
+                    for panel in (demand, zones):
+                        for text in (panel.title(), panel.report.toPlainText(), panel.hint.text(),
+                                     panel.run_button.toolTip(), panel.save_button.toolTip(),
+                                     panel.copy_result_action.text()):
+                            self.assertNotRegex(text, r'[\u4e00-\u9fff]')
         self.app.language_manager.apply('zh_CN', persist=False)
         self.assertIn('最小父前缀', self.panels()[0].report.toPlainText())
 

@@ -86,7 +86,7 @@ class AboutLinkTests(unittest.TestCase):
 
     def test_help_renders_each_section_and_links_to_screenshots(self):
         browser = self.dialog.usage
-        for language, suffix in (('zh_CN', ''), ('en_US', '_EN')):
+        for language, suffix in (('zh_CN', ''), ('en_US', '_EN'), ('zh_TW', '_ZH_HANT')):
             with self.subTest(language=language):
                 self.app.language_manager.apply(language, persist=False)
                 source = read_document(f'docs/about/USAGE{suffix}.md')
@@ -103,7 +103,8 @@ class AboutLinkTests(unittest.TestCase):
                 for title, paragraphs in sections[1:]:
                     self.assertTrue(paragraphs, title)
                 self.assertNotIn('\ufffc', browser.toPlainText())
-                expected = {f'{PROJECT_URL}/blob/main/docs/screenshots/{name}_{language}_light.png'
+                image_language = 'zh_CN' if language == 'zh_TW' else language
+                expected = {f'{PROJECT_URL}/blob/main/docs/screenshots/{name}_{image_language}_light.png'
                             for name in ('navigation', 'tool_workspace', 'nat64_batch', 'ula')}
                 with patch('ui.about_dialog.QDesktopServices.openUrl', return_value=True) as open_url:
                     self.assertTrue(expected <= self.anchors(browser))
@@ -130,7 +131,7 @@ class AboutLinkTests(unittest.TestCase):
 
     def test_bilingual_history_links_open_project_history_only_on_click(self):
         browser = self.dialog.release_notes
-        for language, filename in (('zh_CN', 'HISTORY.md'), ('en_US', 'HISTORY_EN.md')):
+        for language, filename in (('zh_CN', 'HISTORY.md'), ('en_US', 'HISTORY_EN.md'), ('zh_TW', 'HISTORY_ZH_HANT.md')):
             with self.subTest(language=language), patch('ui.about_dialog.QDesktopServices.openUrl', return_value=True) as open_url:
                 self.app.language_manager.apply(language,persist=False)
                 url = f'{PROJECT_URL}/blob/main/docs/{filename}'

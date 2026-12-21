@@ -15,27 +15,34 @@ QM_PATH = 'assets/i18n/app_en.qm'
 RECORD_PATH = 'assets/i18n/app_en.catalog.json'
 
 
-def pair_record(root):
+CATALOGS = {
+    'en_US': (TS_PATH, QM_PATH, RECORD_PATH),
+    'zh_TW': ('assets/i18n/app_zh_hant.ts', 'assets/i18n/app_zh_hant.qm', 'assets/i18n/app_zh_hant.catalog.json'),
+}
+
+def pair_record(root, language="en_US"):
     root = Path(root)
     # Git/editor newline conversion must not invalidate unchanged TS content.
     # QM is binary: never normalize it or weaken its byte-for-byte check.
-    ts = (root/TS_PATH).read_bytes().replace(b'\r\n', b'\n').replace(b'\r', b'\n')
-    return dict(schema=1, language='en_US',
+    ts_path, qm_path, _ = CATALOGS[language]
+    ts = (root/ts_path).read_bytes().replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+    return dict(schema=1, language=language,
                 ts_sha256=hashlib.sha256(ts).hexdigest(),
-                qm_sha256=hashlib.sha256((root/QM_PATH).read_bytes()).hexdigest())
+                qm_sha256=hashlib.sha256((root/qm_path).read_bytes()).hexdigest())
 
 
-def audit_catalog(root, *, verify_record=True):
+def audit_catalog(root, *, verify_record=True, language="en_US"):
     """Read resources without installing a translator or changing the current locale."""
     root = Path(root)
+    ts_path, qm_path, record_path = CATALOGS[language]
     errors, messages = [], {}
     try:
         # Reviewed XML scope: trusted bundled TS, not user-imported XML
-        tree = ET.parse(root/TS_PATH).getroot()  # nosec B314
+        tree = ET.parse(root/ts_path).getroot()  # nosec B314
     except (OSError, ET.ParseError, UnicodeError) as exc:
         return dict(errors=['Cannot read TS catalog: '+str(exc)], messages={})
-    if tree.tag != 'TS' or tree.get('language') != 'en_US':
-        errors.append('TS catalog must declare language en_US')
+    if tree.tag != 'TS' or tree.get('language') != language:
+        errors.append(f'TS catalog must declare language {language}')
     for context in tree.findall('context'):
         name = context.findtext('name')
         if not name:
@@ -60,7 +67,7 @@ def audit_catalog(root, *, verify_record=True):
                     errors.append(f'Format fields/specifiers differ: {key!r}')
             except ValueError as exc:
                 errors.append(f'Invalid format syntax: {key!r}: {exc}')
-            if re.search(r'[\u4e00-\u9fff]', value.replace('简体中文', '')):
+            if language == 'en_US' and re.search(r'[\u4e00-\u9fff]', value):
                 errors.append(f'Untranslated Chinese text in English catalog: {key!r}')
     if not messages:
         errors.append('TS catalog has no active messages')
@@ -68,7 +75,7 @@ def audit_catalog(root, *, verify_record=True):
     # Keep an app alive for QTranslator.load; never install this audit translator.
     application = QCoreApplication.instance() or QCoreApplication([])
     translator = QTranslator()
-    if not translator.load(str(root/QM_PATH)):
+    if not translator.load(str(root/qm_path)):
         errors.append('Cannot load QM catalog')
     else:
         for (context, source), value in messages.items():
@@ -76,8 +83,8 @@ def audit_catalog(root, *, verify_record=True):
                 errors.append(f'TS/QM translation differs: {(context, source)!r}')
     if verify_record:
         try:
-            record = json.loads((root/RECORD_PATH).read_text(encoding='utf-8'))
-            if record != pair_record(root):
+            record = json.loads((root/record_path).read_text(encoding='utf-8'))
+            if record != pair_record(root, language):
                 errors.append('TS/QM generation record is stale; run tools/update_translations.py')
         except (OSError, ValueError, UnicodeError) as exc:
             errors.append('Cannot read TS/QM generation record: '+str(exc))

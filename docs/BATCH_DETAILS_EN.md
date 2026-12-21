@@ -5,11 +5,11 @@
 
 ## Batch candidate details
 
-After a successful batch check, choose a Candidate number (input order) above the report and click the adjacent locate icon. Numbers start at 1 and count valid candidates, excluding blank/comment lines; duplicate candidates remain separate. Details show the candidate number, original physical line number and containing network. The original input is read-only.
+After a successful batch check, select a candidate number above the report and click the adjacent locate icon. Candidate numbers are one-based and count only candidate records. Source line numbers also count blank lines and comments. Duplicates keep separate candidate and source line numbers. Details display the normalized candidate network and preserve the original input as read-only text.
 
-Details use the same baseline snapshot. Reports retain all intersecting baseline records and their original source lines, including duplicates and containment, plus exact free/occupied ranges. Choose Free CIDRs inside candidate or Occupied CIDRs inside candidate to copy/save internal fragments, unlike the batch page's whole candidate output. Empty or over-5,000 CIDR outputs are disabled; the complete range report remains available.
+Details use the same baseline snapshot. The report lists every baseline record that intersects the candidate, including duplicate and contained records, together with its original line number. The candidate's occupied addresses are the union of those intersections, and its remaining addresses are free. Use the CIDR category controls to copy or save either exact set. The controls are disabled for empty lists or lists longer than 5,000 CIDRs. The full report remains available.
 
-Example: baseline `::/127` and `::3/128`, candidate `::3/126`. Its containing network is `::/126`, three addresses are occupied and the free CIDR is `::2/128`. Occupied CIDRs are `::/127` and `::3/128`. Copying does not change the baseline.
+For example, enter `::3/126` with baseline records `::/127` and `::3/128`. The candidate normalizes to `::/126`. The occupied CIDRs are `::/127` and `::3/128`, covering three addresses. The only free address is `::2/128`.
 
 Changing candidate number, editing batch input or closing inspection clears old details and rejects pending stale saves. Closing details or pressing Esc preserves batch results; reopen with the icon. Close and reopen inspection to refresh its baseline snapshot.
 
@@ -21,10 +21,10 @@ Changing candidate number, editing batch input or closing inspection clears old 
 | Locate icon | Opens details on demand; disabled before a successful batch check | Choose 1, then click |
 | Original line | Physical line in candidate input, counting comments and blanks | First candidate after two comment lines is line 3 |
 | Read-only input | Retains original text and host bits; normalized network is shown separately | `::3/126` belongs to `::/126` |
-| Report copy/save | Single-candidate report, original baseline conflict lines and complete ranges | Save `IPv6_NetworkAvailability.txt` |
+| Report copy/save | Report for the current candidate, including overlapping baseline records, their source line numbers and all free and occupied ranges | Save `IPv6_NetworkAvailability.txt` |
 | CIDR category | Free or occupied fragments inside the candidate | Free: `::2/128` |
-| CIDR copy/save | Complete minimal CIDRs for that category; disabled if empty or truncated | Save `IPv6_available_CIDRs.txt` |
-| Previous / Next | Browse in one window; boundaries disabled; retain CIDR category and synchronize the batch index | Next moves item 1 to item 2 |
+| CIDR copy/save | Smallest exact CIDR list for the selected category. Disabled for an empty list or more than 5,000 CIDRs | Save `IPv6_available_CIDRs.txt` |
+| Previous / Next | Move between matching candidates in the same window. The CIDR category stays selected and the batch view's candidate number follows the current item | Next moves from item 1 to item 2 |
 | First / Last | Bottom buttons go directly to either filtered boundary, disabled at that boundary | Last goes to item 5,000 |
 | Index and Go | Enter 1 through the total and press Enter or click Go; invalid input preserves the report | Enter 3 for item 3 |
 | Total count | Counts all checked candidates, including duplicates | of 3 |
@@ -38,7 +38,7 @@ Changing candidate number, editing batch input or closing inspection clears old 
 
 ![English candidate details](screenshots/batch_detail_en_US_light.png)
 
-Details show both baseline conflicts and candidate overlap sources. Candidate overlap counts also remain in the batch report. Only one candidate is analyzed on demand; no all-candidate cross-product detail cache is built.
+Details separate overlap with occupied baseline records from overlap with other candidate records. The batch report also shows candidate overlap counts. Detailed intersections are calculated on demand for the current candidate.
 
 The batch CIDR output category does not filter candidate numbers in the detail selector; the detail browsing filter is independent. Choose All candidates to browse every checked entry in input order.
 
@@ -48,9 +48,9 @@ The bottom bar uses the same icon style as Subnet Results. First/Last moves to e
 
 ## Browse candidate details by status
 
-The Browse selector below the report controls detail navigation and range reports: all candidates, entirely free, partly occupied, fully occupied or any occupied overlap (partial or full). First/Previous/Next/Last moves between matching entries while preserving original candidate numbers and duplicates. Changing the filter keeps the current candidate when it still matches; otherwise it shows the first match. Matched/Total counts candidate records; the bottom count is the number matching this filter.
+The **Browse** selector controls which candidate records appear in navigation and range reports. It filters by availability against the occupied baseline. **Overlaps occupied space** includes both partially and fully occupied candidates. Use the first, previous, next and last buttons to move among matches by original candidate number. If the current item stops matching after a filter change, the first match is shown. The matched and total counts both count candidate records, including duplicates.
 
-Example: baseline `::/127` and `::3/128`; candidates in order `::3/126`, `::4/126`, `::3/126`, `::/127`. Partly occupied matches original items 1 and 3: Next moves from 1 to 3. Any occupied overlap matches 1, 3 and 4.
+For example, use baseline records `::/127` and `::3/128`, and candidates `::3/126`, `::4/126`, `::3/126` and `::/127` in that order. The partially occupied filter matches items 1 and 3, so Next moves from 1 to 3. Filtering for overlap with the occupied baseline matches items 1, 3 and 4.
 
 The index field takes the original candidate number. Click Go or press Enter. In the partial filter, `3` opens item 3; `2` is rejected without changing the report. Select All candidates to reach a nonmatching entry. An empty filter clears old input/reports and disables navigation, jumps and report/CIDR output; another filter restores browsing. A filter change rejects pending saves of old details, even when the current candidate still matches.
 
@@ -84,7 +84,7 @@ The existing detail report copy/save controls include both baseline availability
 
 ## Export the Current Range as CSV
 
-After a batch candidate check in Subnet List → Query → Batch Candidates, open candidate details, choose Browse, then Report → Save current range as CSV. The default filename is `IPv6_BatchRange_<category>.csv`. A missing extension is completed with `.csv`; other extensions are rejected. Empty ranges disable output.
+After checking candidates in **Subnet List → Batch Availability**, open candidate details, select a browsing filter and use **Report → Save current range as CSV**. The default filename is `IPv6_BatchRange_<category>.csv`. The program adds `.csv` if you omit the extension and rejects any other extension. Export is disabled when no candidates match.
 
 Each candidate becomes one data record. Columns are: candidate index, original line, original input, normalized network, availability, occupied addresses, free addresses, overlapping candidate records (all candidates), and host bits normalized. Indices start at 1; physical lines include comments and blank lines. Input order and duplicates are retained. Overlap counts still refer to all candidates, including those outside the filter. No summary row is added.
 
@@ -113,14 +113,14 @@ The bottom of candidate details adds a Candidate overlap selector, keyword input
 | Setting / action | Meaning | Example |
 |---|---|---|
 | Browse | Filter availability against the baseline | Entirely free |
-| Candidate overlap | Any / has candidate overlap / no candidate overlap, based on all original candidates rather than the filtered subset | Entirely free + has candidate overlap |
+| Candidate overlap | Include both overlapping and non-overlapping candidates, or restrict results to either group. Overlaps are calculated against all original candidates | Entirely free + overlaps another candidate |
 | Keyword | Case-insensitive literal substring match against original input or normalized CIDR; trims outer whitespace, at most 200 characters | `2001:DB8::1`, `/128` |
 | Enter | Apply immediately; search also updates about 250 ms after typing stops | Edit then press Enter |
-| Reset icon | Restore all candidates, any overlap and an empty keyword | Recover from no matches |
+| Reset icon | Clear both filters and the query, and restore text search mode | Recover from no matches |
 | Navigation and index jump | Browse only the intersection, retaining original indices; unmatched indices show an error | Next moves from original 4 to 6 |
 | Range output | TXT copy/save, CSV and Excel use the same matching records | Export only original 4 and 6 |
 
-For example, use baseline `::/128` and candidates `::1/126`, `::4/126`, `::1/126`, `2001:DB8::1/128`, `2001:db8::2/128`, `2001:db8::1/128`. Choose Entirely free + Has candidate overlap and search `2001:db8::1`: original candidates 4 and 6 match. Both are free against the baseline but duplicate each other, so they are not separate simultaneous allocations. Entirely free + No candidate overlap instead matches 2 and 5. Duplicates retain physical source lines; overlap counts still use all six candidates.
+For example, use baseline `::/128` and candidates `::1/126`, `::4/126`, `::1/126`, `2001:DB8::1/128`, `2001:db8::2/128` and `2001:db8::1/128`. Select **Entirely free** and **Overlaps another candidate**, then search for `2001:db8::1`. Candidates 4 and 6 match. Both are free against the baseline and cover the same address. Clear the query and select **No overlap with other candidates** to find items 2 and 5. Duplicates keep their source line numbers and overlap counts still use all six candidates.
 
 Text contains uses literal substrings; select Contains address or Network overlap for IPv6 relationship queries. For example, `::/126` matches a normalized `::/126` network, but expanded and compressed spellings do not necessarily produce the same text matches. The separate address-membership query searches the baseline; Contains address in details searches this batch. All candidates removes only the status restriction; use reset to clear every condition.
 
@@ -135,11 +135,11 @@ Choose a search mode in candidate details and enter the query beside it. Availab
 | Mode / action | Meaning and limits | Example |
 |---|---|---|
 | Text contains (default) | Case-insensitive literal substring in original input or normalized CIDR; no regex | `/126` |
-| Contains address | One IPv6 address; find every candidate covering it. Accepts compressed/expanded and mapped IPv6; rejects CIDR, IPv4 and scoped addresses | `::2` matches input `::1/126`, normalized to `::/126` |
-| Network overlap | One IPv6 CIDR; equality and either containment direction match, adjacency does not. Host bits are normalized | `::7/127` normalizes to `::6/127`, matching `::4/126` but not adjacent `::/126` |
+| Contains address | Enter one IPv6 address to find every candidate that includes it. Compressed, expanded and IPv4-mapped IPv6 addresses are supported | `::2` matches input `::1/126`, normalized to `::/126` |
+| Network overlap | Enter one complete IPv6 CIDR. A candidate matches if it shares any address with that CIDR. Host bits are normalized | `::7/127` normalizes to `::6/127` and matches `::4/126` |
 | Empty query | Adds no restriction; the other two filters still apply | Clear the query to browse the chosen status |
 | Invalid query | Clears old details, marks the input and disables navigation/output; correct and apply to recover | Address mode rejects `::/64` |
-| Reset | Restores all candidates, any overlap, Text contains and an empty query | Click the reset icon |
+| Reset | Clears both filters and the query, and restores **Text contains** | Click the reset icon |
 
 For example, use baseline `::/128` with candidates `::1/126`, `::4/126`, `::1/126`. Contains address with `0:0:0:0:0:0:0:2` matches original candidates 1 and 3, even though that spelling is not a substring of their normalized networks. Network overlap with `::4/127` matches only 2. Original lines and duplicates remain. Queries search this batch's candidates; the separate address-membership query continues to search the baseline list.
 
@@ -149,7 +149,7 @@ Changing mode preserves the input and reports a type mismatch if needed. Changin
 
 Choose Report → Copy current range CIDRs or Save current range CIDRs as TXT. The default filename is `IPv6_BatchRange_<category>_CIDRs.txt`, with one normalized IPv6 CIDR per line for reimport into Subnet List.
 
-These are **complete matching candidate networks**, not the current candidate's internal free/occupied fragments. Equal networks are deduplicated in first-input order; contained networks remain and adjacent networks are not merged. Use the range report or CSV/Excel for original indices, physical lines and duplicate records.
+The output contains **complete matching candidate networks**. A CIDR overlap query selects which records to include. Each selected candidate keeps its original network boundary, even if the query covers only part of it. Identical networks are included once in first-input order. Contained and adjacent networks remain separate. To keep source line numbers, original candidate numbers and duplicates, use the range report, CSV or XLSX.
 
 In the preceding `::2` example, records 1 and 3 both normalize to `::/126`, so CIDR output contains only that line. If both `::/0` and `::/126` match, both remain; output does not collapse them to `::/0`. Availability/overlap filters do not reserve addresses, and copying does not edit the baseline.
 

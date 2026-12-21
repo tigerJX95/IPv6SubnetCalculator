@@ -81,14 +81,58 @@ class I18nTests(unittest.TestCase):
     def switch(self,name='en_US'):
         self.window.language_button.choose(name);QApplication.processEvents()
 
-    def test_language_menu_order_native_names_and_checked_state(self):
+    def test_language_menu_order_localized_names_and_checked_state(self):
         buttons=[self.window.language_button,self.window.theme_button,self.window.about_button]
         self.assertLess(buttons[0].mapTo(self.window,buttons[0].rect().topLeft()).x(),buttons[1].mapTo(self.window,buttons[1].rect().topLeft()).x())
         self.assertLess(buttons[1].mapTo(self.window,buttons[1].rect().topLeft()).x(),buttons[2].mapTo(self.window,buttons[2].rect().topLeft()).x())
-        self.assertEqual([a.text() for a in self.window.language_button.menu.actions()],['简体中文','English'])
-        self.switch();self.assertTrue(self.window.language_button.actions_by_language['en_US'].isChecked())
-        self.switch();self.assertTrue(self.window.language_button.actions_by_language['en_US'].isChecked())
-        self.assertFalse(self.window.language_button.icon().isNull())
+        button = self.window.language_button
+        actions = button.menu.actions()
+        self.app.language_manager.apply('zh_CN')
+        labels_by_locale = (
+            ('zh_CN', ['简体中文', '繁体中文', '英语']),
+            ('zh_TW', ['簡體中文', '繁體中文', '英語']),
+            ('en_US', ['Simplified Chinese', 'Traditional Chinese', 'English']),
+            ('zh_CN', ['简体中文', '繁体中文', '英语']),
+        )
+        self.assertEqual([a.text() for a in actions], labels_by_locale[0][1])
+        for locale, labels in labels_by_locale:
+            with self.subTest(locale=locale):
+                current_action = button.actions_by_language[locale]
+                current_action.trigger()
+                self.assertEqual(self.app.language_manager.name, locale)
+                self.assertEqual(self.settings.value('appearance/language'), locale)
+                self.assertEqual(button.menu.actions(), actions)
+                self.assertEqual([action.text() for action in actions], labels)
+                self.assertEqual([action for action in actions if action.isChecked()], [current_action])
+        self.assertFalse(button.icon().isNull())
+
+    def test_traditional_switch_preserves_inputs_and_localizes_reports_and_search(self):
+        from services.language_service import export_labels
+        from ui.about_dialog import AboutDialog
+
+        result = self.window.result
+        saved = self.window.plan_controller.snapshot()
+        self.switch('zh_TW')
+        self.assertEqual(self.settings.value('appearance/language'), 'zh_TW')
+        self.assertTrue(self.window.language_button.actions_by_language['zh_TW'].isChecked())
+        self.assertEqual(self.window.tabs.tabText(0), '子網計算')
+        self.assertIs(self.window.result, result)
+        self.assertEqual(self.window.plan_controller.snapshot(), saved)
+        self.assertEqual(display(text('地址用途：{0}', '用户路径.txt')), '位址用途：用户路径.txt')
+        self.assertEqual(export_labels().index_header, '序號')
+        self.assertEqual(QCoreApplication.translate('QLineEdit', 'Select All'), '全部選擇')
+        caption = text('地址工具')
+        search = self.window.navigation.searchable_text(caption)
+        self.assertIn('位址工具', search)
+        self.assertIn('地址工具', search)
+        self.assertIn('address tools', search)
+        dialog = AboutDialog(self.window)
+        try:
+            self.assertIn('使用說明', dialog.usage.toPlainText())
+            self.assertIn('繁體中文與多播用途說明', dialog.release_notes.toPlainText())
+        finally:
+            dialog.close()
+            dialog.deleteLater()
 
     def test_selection_paging_location_and_calculation_identity_preserved(self):
         page=self.window.results_page
@@ -129,8 +173,9 @@ class I18nTests(unittest.TestCase):
     def test_existing_input_error_and_warning_tooltip_retranslate(self):
         page=self.window.calculation_page;page.target_input.setText('47');self.window.calculate()
         self.assertTrue(page.target_input.property('invalid'));self.switch()
-        self.assertIn('target prefix',self.window.feedback.text())
-        self.assertIn('target prefix',page.target_input._input_error_action.toolTip())
+        error = 'The target subnet prefix length must be at least the source prefix length.'
+        self.assertIn(error, self.window.feedback.text())
+        self.assertEqual(error, page.target_input._input_error_action.toolTip())
         self.assertTrue(page.target_input.property('invalid'))
         self.switch('zh_CN');self.assertIn('目标',self.window.feedback.text())
 
@@ -169,7 +214,11 @@ class I18nTests(unittest.TestCase):
         self.assertIs(about,self.window.about_dialog);self.assertEqual(about.tabs.currentIndex(),2)
         self.assertEqual(about.license_selector.currentIndex(),index);self.assertEqual(about.licenses.toPlainText(),original)
         self.assertIn('Runtime Components',about.information.toPlainText())
-        self.assertIn('User Guide',about.usage.toPlainText());self.assertNotRegex(about.usage.toPlainText().replace('简体中文',''),r'[\u4e00-\u9fff]')
+        usage = about.usage.toPlainText()
+        language_menu = 'Simplified Chinese, Traditional Chinese and English'
+        self.assertIn('User Guide', usage)
+        self.assertIn(language_menu, usage)
+        self.assertNotRegex(usage, r'[\u4e00-\u9fff]')
         self.assertIn('Warranty',about.legal.toPlainText())
         self.switch('zh_CN');self.assertIn('使用说明',about.tabs.tabText(1))
 
@@ -228,14 +277,28 @@ class I18nTests(unittest.TestCase):
 
     def test_restart_restores_language_and_bad_preference_falls_back(self):
         root=Path(__file__).resolve().parents[1]
-        code="import sys;from PyQt6.QtCore import QSettings;from app import create_application;app=create_application([],QSettings(sys.argv[1],QSettings.Format.IniFormat));print(app.language_manager.name)"
+        code = """
+import json
+import sys
+from PyQt6.QtCore import QSettings
+from app import create_application
+from ui.widgets import LanguageButton
+
+app = create_application([], QSettings(sys.argv[1], QSettings.Format.IniFormat))
+button = LanguageButton(app.language_manager, app.theme_manager)
+print(json.dumps([app.language_manager.name, [action.text() for action in button.menu.actions()],
+                  [code for code, action in button.actions_by_language.items() if action.isChecked()]]))
+"""
+        menus = {'zh_CN': ['简体中文', '繁体中文', '英语'],
+                 'zh_TW': ['簡體中文', '繁體中文', '英語'],
+                 'en_US': ['Simplified Chinese', 'Traditional Chinese', 'English']}
         with tempfile.TemporaryDirectory() as td:
             path=Path(td)/'restart.ini';prefs=QSettings(str(path),QSettings.Format.IniFormat)
-            for value,expected in (('en_US','en_US'),('zh_CN','zh_CN'),('unknown','zh_CN')):
+            for value,expected in (('en_US','en_US'),('zh_TW','zh_TW'),('zh_CN','zh_CN'),('unknown','zh_CN')):
                 prefs.setValue('appearance/language',value);prefs.sync()
                 result=subprocess.run([sys.executable,'-c',code,str(path)],cwd=root,env=os.environ.copy(),capture_output=True,text=True,timeout=15)
                 self.assertEqual(result.returncode,0,result.stderr)
-                self.assertEqual(result.stdout.strip(),expected)
+                self.assertEqual(json.loads(result.stdout), [expected, menus[expected], [expected]])
 
     def test_file_picker_live_switch_preserves_entered_filename(self):
         def inspect(dialog):

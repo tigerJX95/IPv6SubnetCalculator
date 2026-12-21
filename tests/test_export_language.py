@@ -218,7 +218,7 @@ class ExportLanguageUiTests(unittest.TestCase):
                     if isinstance(w,(QLabel,QToolButton)):strings.append(w.text())
                     if isinstance(w,QComboBox):strings.extend(w.itemText(i) for i in range(w.count()))
                     if isinstance(w,QTabWidget):strings.extend(w.tabText(i) for i in range(w.count()))
-                    for value in strings:self.assertNotRegex(value.replace('简体中文',''),r'[\u4e00-\u9fff]',f'{w.objectName()} ({w.parent().metaObject().className()}): {value!r}')
+                    for value in strings:self.assertNotRegex(value,r'[\u4e00-\u9fff]',f'{w.objectName()} ({w.parent().metaObject().className()}): {value!r}')
         finally:
             for d in dialogs:d.deleteLater()
 

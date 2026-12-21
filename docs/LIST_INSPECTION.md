@@ -9,15 +9,15 @@ V1.14 入口：**子网清单 → 顶部第三个圆形靶心查询按钮（文�
 - 在“子网清单”顶部查询窗口新增“空闲容量总览”页：输入父网段，一次统计父前缀至 /128 各级可分配的完整、对齐子网数量。
 - 显示空闲地址数、占用并集容量、最大可用子网，以及各前缀下无法组成完整子网的零散地址数；同等大小的最大子网取地址最小者。
 - 使用全部空闲范围计算，不受 5,000 条 CIDR 预览截断影响；容量使用精确整数，不枚举 IPv6 地址。每一行都是同一空闲空间的不同划分，不能跨行相加。
-- 支持双语报告复制及 TXT 保存，沿用覆盖确认和文件冲突保护；修改父网段立即清除结果。基于打开窗口时的清单快照，不修改原项目，关闭后重开可使用最新清单。
+- 支持按当前语言复制报告及保存 TXT，沿用覆盖确认和文件冲突保护；修改父网段立即清除结果。基于打开窗口时的清单快照，不修改原项目，关闭后重开可使用最新清单。
 - 占用清单必须全部有效且位于父网段内；空清单表示父网段全空闲。总览输入及结果不保存到规划项目 JSON，需要留存时保存报告。
 
 ## ✨ Free Capacity Overview
 
-- Added a Free Capacity Overview tab in the Subnet List lookup window. Enter a parent network to count complete, aligned available subnets at every prefix from the parent prefix through /128.
-- Shows free addresses, occupied union size, the largest available subnet and fragmented addresses that cannot form a complete subnet at each prefix. Equal-sized largest subnets use the lowest address.
-- Uses complete free ranges even when the 5,000-CIDR preview is truncated. Counts are exact integers without enumerating IPv6 addresses. Rows partition the same free space differently and must not be added together.
-- Copy bilingual reports or save TXT with overwrite confirmation and conflict protection. Editing the parent clears results. The list snapshot is taken when the window opens; original projects are unchanged. Reopen to use an updated list.
+- Open **Free Capacity Overview** in the **Subnet List** lookup window. Enter a parent network to count complete, aligned free subnets at each prefix length from the parent network's prefix length through `/128`.
+- The overview shows free address count, occupied address count without double-counting overlapping ranges, and the largest available subnet. When several largest subnets have the same size, the overview reports the one with the lowest network address. For each prefix length it also counts free addresses left outside complete subnets of that size.
+- Calculations use all free ranges, even if the CIDR preview is limited to 5,000 entries. Counts use exact integers and do not enumerate individual addresses. Each row measures the same free space at a different prefix length, so the rows cannot be summed.
+- Copy a report in the selected language or save it as TXT with overwrite confirmation and conflict protection. Editing the parent clears results. The list snapshot is taken when the window opens; original projects are unchanged. Reopen to use an updated list.
 - All occupied records must be valid and contained within the parent; an empty list leaves the entire parent free. Overview inputs and results are not stored in planning project JSON; save the report to retain them.
 
 ## ✨ 查询与比较结果 CIDR 输出
@@ -29,10 +29,10 @@ V1.14 入口：**子网清单 → 顶部第三个圆形靶心查询按钮（文�
 
 ## ✨ CIDR Output for Lookup and Coverage Results
 
-- Copy or save matching CIDRs from address lookup: normalized, deduplicated and ordered by longest prefix, retaining containing networks. Reports still preserve original line numbers and duplicate records.
-- Select added, removed or common coverage and produce its exact minimal CIDR list. Copy or save TXT for reimport into Subnet List.
-- Show the selected CIDR count. Empty categories cannot produce empty files; results exceeding 5,000 CIDRs disable list output while complete range reports remain available.
-- Editing inputs invalidates output. Changing category or recalculating during a save dialog aborts stale output; overwrite confirmation and save conflict protection still apply.
+- Copy or save the networks that contain the queried address. The output uses normalized CIDRs, removes duplicates and sorts by longest prefix length first. Broader networks that contain narrower matches stay in the output. The full report retains original line numbers and duplicate records.
+- Select added, removed or common coverage. The result is the smallest CIDR list that represents exactly those addresses. Copy the list or save it as TXT for reimport into **Subnet List**.
+- The selected CIDR count appears with the output controls. Empty categories and categories larger than 5,000 CIDRs disable CIDR output. The full report remains available.
+- Editing inputs clears old results. Changing categories or recalculating during a save dialog cancels the pending save. The program asks before overwriting a destination and checks whether another process modified it.
 
 # 清单查询与覆盖比较 / List Lookup and Coverage Comparison
 
@@ -41,13 +41,13 @@ V1.14 入口：**子网清单 → 顶部第三个圆形靶心查询按钮（文�
 - 两项功能位于“子网清单”顶部查询图标，使用打开窗口时的清单快照；支持复制及 TXT 报告保存，沿用保存冲突保护。输入变化后清除旧结果。
 - 单份清单继续限制为 5,000 条、1 MiB、20,000 行；空清单可用于比较全部新增或移除。错误行需修正后再查询或比较。
 
-- Added address membership lookup: list all containing networks and original line numbers, longest prefix first, including duplicates and containing entries.
-- Added coverage comparison: compare the current list with pasted or imported TXT / planning project lists, with exact added, removed and common address counts and complete ranges. Equivalent CIDR splits do not create false changes.
-- Open both tools from the lookup icon at the top of Subnet List. They use a snapshot from when the window opened and support copying and conflict-safe TXT report saving. Editing inputs clears old results.
+- Address lookup finds every list record that contains the queried IPv6 address. The report sorts by longest prefix length first and preserves original line numbers and duplicates.
+- Coverage comparison checks the current list against a pasted list or a list imported from TXT or a planning project. The report gives exact address counts and complete ranges for addresses added, removed or present in both lists. Different CIDR splits of the same address range give the same coverage.
+- Open both tools from the lookup icon at the top of **Subnet List**. Each uses the list snapshot taken when the window opens. You can copy its report or save it as TXT. Editing inputs clears old results.
 - Each list retains the 5,000-record, 1 MiB and 20,000-line limits. Empty lists support all-added or all-removed comparisons. Correct invalid records before querying or comparing.
 
 比较方向：新增 = 对比清单 − 当前基准，移除 = 当前基准 − 对比清单，共同 = 两者交集。所有范围包含首末地址。比较仅针对覆盖集合，不比较注释、原始行顺序、父网段或分配参数；导入规划项目只提取清单原文。此窗口中的查询输入和对比清单不写入规划项目 JSON，需要保留时保存报告或单独保存原清单。
 
-Direction: added = candidate minus baseline; removed = baseline minus candidate; common = intersection. Ranges include both endpoints. Comparison covers address sets, not comments, line order, parent networks or allocation parameters. Importing a planning project extracts only its list text. Query inputs and candidate lists in this window are not persisted in planning project JSON; save reports or retain the original lists separately.
+Added addresses appear only in the comparison list. Removed addresses appear only in the baseline. Common addresses appear in both. Range endpoints are inclusive. The comparison uses the address sets and ignores comments, line order, parent networks and allocation parameters. Importing a planning project extracts only its list text. Save reports and comparison lists separately to keep them.
 
 实现 / Implementation: `core/list_inspection.py` 使用有界解析、排序并集和线性区间差集；不枚举 IPv6 地址。查询保留所有匹配记录并按前缀长度和行号排序。`ui/list_inspection_dialog.py` 复用动态翻译、剪贴板与现有 TXT 冲突保护写入。

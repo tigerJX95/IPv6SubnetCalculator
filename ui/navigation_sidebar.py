@@ -102,9 +102,11 @@ class NavigationSidebar(QWidget):
         self.rebuild()
         self.set_collapsed(self.user_collapsed)
 
-    def bilingual(self, text):
-        english = render(text, lambda source:self.manager.english.translate('App',source.encode('utf-8')) or source)
-        return (str(text)+' '+english).casefold()
+    def searchable_text(self, text):
+        variants = [str(text)]
+        for translator in (self.manager.english, self.manager.traditional):
+            variants.append(render(text, lambda source: translator.translate('App', source.encode('utf-8')) or source))
+        return ' '.join(variants).casefold()
 
     def rebuild(self, *_):
         with QSignalBlocker(self.tree):
@@ -115,7 +117,7 @@ class NavigationSidebar(QWidget):
                 item = QTreeWidgetItem(parent, [display(title)])
                 item.setToolTip(0,literal_tooltip(display(title)))
                 item.setData(0,Qt.ItemDataRole.UserRole,target)
-                item.setData(0,Qt.ItemDataRole.UserRole+1,self.bilingual(title))
+                item.setData(0,Qt.ItemDataRole.UserRole+1,self.searchable_text(title))
                 if target is not None:self.rows[tuple(target)] = item
                 return item
             row(self.tree,tx('子网计算'),(0,''))
@@ -128,7 +130,7 @@ class NavigationSidebar(QWidget):
                     if parent == group:
                         item = row(category,label,(2,key))
                         item.setData(0,Qt.ItemDataRole.UserRole+1,
-                                     self.bilingual(label)+' '+self.bilingual(title)+' '+key)
+                                     self.searchable_text(label)+' '+self.searchable_text(title)+' '+key)
                 category.setExpanded(any(key==self.current[1] and parent==group for key,label,parent,icon in TOOLS))
             tools.setExpanded(True)
             row(self.tree,tx('子网清单与规划'),(3,''))

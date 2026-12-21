@@ -19,9 +19,10 @@
 from PyQt6.QtCore import QObject,pyqtSignal,QTranslator,QLocale,QCoreApplication
 from PyQt6.QtWidgets import QApplication
 from app_info import resource_path
-from core.localized_text import render
+from core.localized_text import render, text
 
-LANGUAGES=('zh_CN','en_US')
+LANGUAGE_NAMES = {'zh_CN': text('简体中文'), 'zh_TW': text('繁体中文'), 'en_US': text('英语')}
+LANGUAGES = tuple(LANGUAGE_NAMES)
 
 
 def display(value):
@@ -38,23 +39,33 @@ class LanguageManager(QObject):
         self.application=application
         self.settings=settings
         self.name='zh_CN'
-        self.chinese=QTranslator(self)
-        self.english=QTranslator(self)
-        if not self.chinese.load(str(resource_path('assets/qtbase_zh_CN.qm'))):
-            raise RuntimeError('Missing Chinese Qt translation catalog')
-        if not self.english.load(str(resource_path('assets/i18n/app_en.qm'))):
-            raise RuntimeError('Missing English application translation catalog')
+        self.chinese = self._translator('assets/qtbase_zh_CN.qm')
+        self.traditional_widgets = self._translator('assets/qtbase_zh_TW.qm')
+        self.traditional = self._translator('assets/i18n/app_zh_hant.qm')
+        self.english = self._translator('assets/i18n/app_en.qm')
+        self.catalogs = {
+            'zh_CN': (self.chinese,),
+            'zh_TW': (self.traditional_widgets, self.traditional),
+            'en_US': (self.english,),
+        }
         saved=settings.value('appearance/language','zh_CN')
         self.apply(saved if saved in LANGUAGES else 'zh_CN',persist=False)
 
+    def _translator(self, path):
+        translator = QTranslator(self)
+        if not translator.load(str(resource_path(path))):
+            raise RuntimeError('Missing translation catalog: '+path)
+        return translator
+
     def apply(self,name,persist=True):
         if name not in LANGUAGES:raise ValueError('Unsupported language: '+str(name))
-        self.application.removeTranslator(self.chinese)
-        self.application.removeTranslator(self.english)
+        for translator in self.catalogs[self.name]:
+            self.application.removeTranslator(translator)
         self.name=name
         self.application.setProperty('languageName',name)
         QLocale.setDefault(QLocale(name))
-        self.application.installTranslator(self.chinese if name=='zh_CN' else self.english)
+        for translator in self.catalogs[name]:
+            self.application.installTranslator(translator)
         saved=True
         if persist:
             self.settings.setValue('appearance/language',name)

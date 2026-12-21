@@ -1,16 +1,21 @@
 # Update History
 
+## V1.46 Traditional Chinese and multicast guidance
+
+- Added Traditional Chinese to the interface, offline help, dialogs and export headers. The selected language takes effect immediately and is restored at the next launch.
+- Recognize the solicited-node multicast prefix defined by RFC 4291. The help explains dynamic multicast group IDs as specified in RFC 10028 and reflects the status of the NAT64 and end-site prefix assignment drafts.
+
 ## V1.45 Site assignment Excel export and reverse project review
 
 - Export site prefix assignments to Excel (.xlsx) with filterable columns and a frozen header. Site IDs retain leading zeros and CIDRs remain text.
-- Swap the baseline and comparison projects to recalculate the review in the opposite direction. The refreshed report can be copied or saved.
+- Swap the baseline and comparison projects to run the review again with their roles reversed. The refreshed report can be copied or saved.
 
 ## V1.44 Site prefix assignment and project review · 2026-12-10
 
 - Added Project change review to the Subnet List lookup window. Compare two planning project JSON files to see changes to the parent network, target prefix and requested count, along with added or removed CIDR entries and changes in address coverage. Copy the report or save it as TXT.
 - After comparing site prefixes under Address Tools → Planning and ULA, select a prefix length and enter site names or IDs. The table assigns aligned free prefixes in input order, using occupied ranges copied from Subnet List.
 - See the remaining capacity or the exact shortfall. Copy the table or save a TXT report. Plain CIDRs can also be copied or saved separately for reimport.
-- Correct the V1.42 date to 2026-12-07 in both languages in the update history and the app. The sidebar defaults to expanded, remembers manual choices and can still collapse automatically in narrow windows.
+- Corrected the V1.42 date to 2026-12-07 in the English and Chinese update histories, including the copies bundled with the app. The sidebar defaults to expanded, remembers manual choices and can still collapse automatically in narrow windows.
 
 ## V1.43 Multi-size subnet allocation · 2026-12-07
 
@@ -23,12 +28,12 @@
 ## V1.42 NAT64 prefix validation · 2026-12-07
 
 - Fix single-address and batch NAT64 conversion in both directions to reject /96 prefixes with a nonzero reserved octet at bits 64–71 and show a prefix error.
-- Exclude invalid /96 candidates during offline Pref64 discovery. Valid samples in mixed input retain their original line numbers.
+- Exclude /96 candidates with a nonzero reserved octet during offline Pref64 identification. Valid samples in mixed input retain their original line numbers.
 
 ## V1.41 Address selection guidance · 2026-12-03
 
 - Explain the RFC 10076 host address selection policy for ULA, known-local prefixes, IPv4-mapped addresses and 6to4 in deployment guidance and copied calculation summaries.
-- Document previous and updated policy precedence in bilingual offline Help, including the host information needed to identify known-local prefixes, dual-stack address selection scenarios and the global reachability of ULA.
+- Document previous and updated policy precedence in bilingual offline Help, including the host information needed to identify known-local prefixes, dual-stack address selection scenarios and the fact that ULAs are not globally reachable.
 
 ## V1.40 Sidebar navigation and tool workspaces · 2026-12-01
 
@@ -52,13 +57,13 @@
 
 ## V1.37 Prefix demand planning and reverse DNS zones · 2026-11-22
 
-- Size a parent prefix from subnet count, individual prefix and extra reserve. Compare the mathematical minimum with a nibble-aligned alternative, copy the result or save the planning report.
+- Find the smallest parent block that can hold the requested subnets and reserve. Compare it with a nibble-aligned alternative, then copy the result or save the planning report.
 - Generate subnet reverse DNS zones. Non-nibble-aligned networks split into at most eight exact zones; copy the plain list or save TXT without querying DNS or creating records.
 - Cite RFC 6052 explicitly in NAT64 deployment guidance and distinguish the current specification from its revision draft in Help. Extend equivalent-address and small-window checks.
 
 ## V1.36 NAT64 address conversion and display fix · 2026-11-20
 
-- Fix horizontal overflow in Address Tools on Windows with English and small windows; NAT64 labels and direction selection adapt to the available width.
+- Fixed horizontal overflow in Address Tools in small windows on Windows with the English interface. NAT64 labels and the direction selector adapt to the available width.
 - Embed IPv4 addresses into a specified NAT64 prefix or extract them from IPv6 addresses using RFC 6052. Copy the converted address directly.
 - Distinguish address conversion from deployment restrictions. Check prefix alignment, address membership and the reserved octet, and report a nonzero reserved suffix during extraction.
 - Fix clipped text in the calculation page's prefix menu. First launch defaults to Simplified Chinese; a saved language choice is retained.
@@ -146,7 +151,7 @@
 - Search updates after typing stops; Enter applies immediately. Bottom navigation, original-index jumps and TXT/CSV/Excel range output follow the same matching records.
 - Edits immediately clear old details and disable old output. Changing search or overlap conditions cancels pending old saves even if the original value is restored.
 - One-click reset restores all statuses, any overlap and an empty search. Empty results recover when conditions change or reset.
-- Updates both languages, actual interface screenshots and offline help. Current pages show V1.24 only; Earlier releases move to the Update History text link.
+- Updates both languages, actual interface screenshots and offline help. Current pages show V1.24 only; earlier releases are accessible through the Update History link.
 
 ## V1.23 Address Utilities and Candidate Range Export
 
@@ -242,7 +247,7 @@ See Batch Availability and About and Website Links.
 - Added a Free Capacity Overview tab in the Subnet List lookup window. Enter a parent network to count complete, aligned available subnets at every prefix from the parent prefix through /128.
 - Shows free addresses, occupied union size, the largest available subnet and fragmented addresses that cannot form a complete subnet at each prefix. Equal-sized largest subnets use the lowest address.
 - Uses complete free ranges even when the 5,000-CIDR preview is truncated. Counts are exact integers without enumerating IPv6 addresses. Rows partition the same free space differently and must not be added together.
-- Copy bilingual reports or save TXT with overwrite confirmation and conflict protection. Editing the parent clears results. The list snapshot is taken when the window opens; original projects are unchanged. Reopen to use an updated list.
+- Copy or save reports as TXT in the selected interface language, with overwrite confirmation and conflict protection. Editing the parent clears results. The list snapshot is taken when the window opens; original projects are unchanged. Reopen to use an updated list.
 - All occupied records must be valid and contained within the parent; an empty list leaves the entire parent free. Overview inputs and results are not stored in planning project JSON; save the report to retain them.
 
 ## ✨ V1.13 CIDR Output for Lookup and Coverage Results
@@ -285,9 +290,9 @@ See Batch Availability and About and Website Links.
 
 ## V1.10 Allocation Suggestions and Save Protection
 
-- 🐛 plans, TXT saves and bulk TXT/XLSX exports retain the approval-time destination revision and check for conflicts at commit. Initially absent targets use atomic no-overwrite publication; cooperating application processes coordinate existing-file commits.
+- 🐛 Plan saves, TXT saves and bulk TXT/XLSX exports retain the approval-time destination revision and check for conflicts at commit. Initially absent targets use atomic no-overwrite publication; cooperating application processes coordinate existing-file commits.
 - 🐛 Conflicts preserve the destination and complete recovery output, with a reported recovery path. Cancellation still removes incomplete files. Directories, symbolic links and other nonregular targets cannot be overwritten.
-- 🐛 fixed saved-plan snapshot tracking. Changes during dialogs invalidate the save; later changes remain dirty.
+- 🐛 Fixed saved-plan snapshot tracking. Changes during dialogs invalidate the save; later changes remain dirty.
 - 🌐 Conflict and recovery messages support both interface languages.
 - 📸 Removed standalone save-menu screenshots and their Chinese/English README references, retaining full application-window screenshots.
 
@@ -303,7 +308,7 @@ See save conflict protection for recovery steps and concurrency limits.
 
 ### 🐛 Bilingual Consistency Revision
 
-- Fixed File Folder appearing in Chinese file dialogs. Folder/type labels, sizes, dates and headers now follow the application language.
+- Fixed the English label “File Folder” appearing in Chinese file dialogs. Folder/type labels, sizes, dates and headers now follow the application language.
 - Localized the component overview while preserving original license texts.
 - Fixed Chinese punctuation remaining in assembled labels and messages.
 - Added coverage for pages, menus, dialogs, errors, progress, help, file lists and live language switching.
