@@ -140,9 +140,21 @@ class NavigationSidebarTests(unittest.TestCase):
             self.app.language_manager.apply('en_US',persist=False)
             self.w.navigate(2,'ula');self.app.processEvents()
             self.assertTrue(n.tree.wordWrap())
-            for key in ('prefix_demand','ula'):
-                item=n.rows[(2,key)]
-                self.assertGreater(n.tree.visualItemRect(item).height(),n.tree.fontMetrics().height()+16)
+            item = n.rows[(2, 'ula')]
+            item.setText(0, 'ULA')
+            self.app.processEvents()
+            single_line_height = n.tree.visualItemRect(item).height()
+            self.assertGreater(single_line_height, 0)
+
+            # Force a wrap independently of the installed font and translated tool names.
+            metrics = n.tree.fontMetrics()
+            repeats = n.tree.viewport().width() // metrics.horizontalAdvance('ULA') + 2
+            long_name = ' '.join(['ULA'] * repeats)
+            self.assertGreater(metrics.horizontalAdvance(long_name), n.tree.viewport().width())
+            item.setText(0, long_name)
+            self.app.processEvents()
+            self.assertGreaterEqual(n.tree.visualItemRect(item).height(),
+                                    single_line_height + metrics.lineSpacing())
         finally:
             n.settings.setValue('navigation/collapsed',original)
 
