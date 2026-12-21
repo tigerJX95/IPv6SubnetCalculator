@@ -1,15 +1,15 @@
 # 版本更新 / Release Notes
 
-## V1.45 站点分配表 Excel 导出与复核换向
+## V1.46 繁體中文与组播用途说明
 
-- 站点前缀分配表支持保存为 Excel（.xlsx）。工作表保留站点编号前导零和 CIDR 字符串，支持筛选，滚动时固定表头。
-- 规划项目变更复核支持一键交换基准与对比项目并重新计算。新增和移除按新方向显示，可直接复制或保存反向报告。
+- 语言菜单新增「繁體中文」，覆盖界面、离线帮助、对话框和导出标题。切换即时生效，并记住选择。
+- 依据 RFC 4291 与 RFC 10028 标识请求节点组播前缀，补充动态组 ID 说明，并更新 NAT64 与站点前缀分配的草案状态。
 
 [历史更新](HISTORY.md)
 
-## V1.45 Site assignment Excel export and reverse project review
+## V1.46 Traditional Chinese and multicast guidance
 
-- Export site prefix assignments to Excel (.xlsx) with filterable columns and a frozen header. Site IDs retain leading zeros and CIDRs remain text.
-- Swap the baseline and comparison projects to recalculate the review in the opposite direction. The refreshed report can be copied or saved.
+- Added Traditional Chinese to the interface, offline help, dialogs and export headers. The selected language takes effect immediately and is restored at the next launch.
+- Recognize the solicited-node multicast prefix defined by RFC 4291. The help explains dynamic multicast group IDs as specified in RFC 10028 and reflects the status of the NAT64 and end-site prefix assignment drafts.
 
 [Update History](HISTORY_EN.md)

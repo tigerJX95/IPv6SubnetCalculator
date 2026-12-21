@@ -23,7 +23,7 @@ from PyQt6.QtGui import QDesktopServices, QColor, QPalette, QTextCursor, QTextCh
 from PyQt6.QtWidgets import QVBoxLayout, QWidget, QApplication
 from app_info import APP_NAME, APP_VERSION, resource_path
 from services.about_content import (HELP_DOCUMENT, RELEASE_DOCUMENT, LEGAL_DOCUMENT, LICENSE_DOCUMENTS,
-                                    read_document, program_information, project_links)
+                                    read_document, program_information, project_links, ABOUT_TRANSLATABLE, DOCUMENT_SUFFIXES)
 from ui.dialogs import AppDialog
 from ui.theme import current_colors
 
@@ -117,10 +117,10 @@ class OfflineBrowser(QTextBrowser):
     def display_document(self, relative):
         self._document_path=relative
         language=QApplication.instance().language_manager.name
-        if relative=='THIRD_PARTY_NOTICES.md':
-            relative='docs/about/COMPONENTS_EN.md' if language=='en_US' else 'docs/about/COMPONENTS.md'
-        if language=='en_US' and relative in (HELP_DOCUMENT,RELEASE_DOCUMENT,LEGAL_DOCUMENT):
-            relative=relative.replace('.md','_EN.md')
+        if relative == 'THIRD_PARTY_NOTICES.md':
+            relative = 'docs/about/COMPONENTS.md'
+        if relative in ABOUT_TRANSLATABLE:
+            relative = relative.removesuffix('.md') + DOCUMENT_SUFFIXES.get(language, '') + '.md'
         try:
             text = read_document(relative)
         except RuntimeError as exc:

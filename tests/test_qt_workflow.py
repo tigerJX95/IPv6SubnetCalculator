@@ -772,7 +772,7 @@ class QtWorkflowTests(unittest.TestCase):
             self.application.language_manager.apply('en_US', persist=False)
             self.assertEqual(dialog.filter_status.text(),
                              'Showing 2 / 3 CIDRs; visible entries cover 6 addresses\n'
-                             'Addresses matched within the filter: 6')
+                             'Matching addresses within the filter: 6')
             self.assertEqual(dialog.filter_input.text(), '2001:db8::7/125')
             oversized = '2001:db8::7' + ' ' * 189 + 'invalid'
             QApplication.clipboard().setText(oversized)
@@ -848,6 +848,15 @@ class QtWorkflowTests(unittest.TestCase):
         dialog = RelationCidrDialog('CIDR', cidrs, self.window.clipboard, self.window)
         dialog.show()
         try:
+            labels = (
+                ('en_US', 'Copy CIDR intersections with the filter', 'Save CIDR intersections with the filter as TXT'),
+                ('zh_TW', '複製與篩選範圍相交的部分（CIDR）', '將與篩選範圍相交的部分另存為 CIDR 格式的 TXT'),
+            )
+            for locale, copy_label, save_label in labels:
+                with self.subTest(locale=locale):
+                    self.application.language_manager.apply(locale, persist=False)
+                    self.assertEqual(dialog.copy_overlap_button.toolTip(), copy_label)
+                    self.assertEqual(dialog.save_overlap_button.toolTip(), save_label)
             with tempfile.TemporaryDirectory() as directory:
                 path = Path(directory) / 'overlap.txt'
                 for query, output in (('::3', b'::3/128\n'), ('::2/127', b'::2/127\n'),
@@ -872,6 +881,7 @@ class QtWorkflowTests(unittest.TestCase):
         finally:
             dialog.close()
             dialog.deleteLater()
+            self.application.language_manager.apply('zh_CN', persist=False)
 
     def test_iana_registry_details_switch_language_and_clear_with_result(self):
         page = self.window.calculation_page
@@ -917,7 +927,7 @@ class QtWorkflowTests(unittest.TestCase):
             self.assertEqual(dialog.matching_rows, (0, 1, 2))
             self.assertEqual(dialog.filter_status.text().splitlines(),
                              ['Showing 3 / 3 CIDRs; visible entries cover 14 addresses',
-                              'Addresses matched within the filter: 4'])
+                              'Matching addresses within the filter: 4'])
             dialog.copy_overlap_button.click()
             expected = '::3/128\n::6/127\n::8/128'
             self.assertEqual(QApplication.clipboard().text(), expected)
@@ -957,9 +967,9 @@ class QtWorkflowTests(unittest.TestCase):
                     dialog.filter_input.setText(query)
                     self.assertEqual(dialog.filter_status.text().splitlines(),
                                      [f'Showing 1 / 1 CIDRs; visible entries cover {2**128:,} addresses',
-                                      f'Addresses matched within the filter: {expected:,}'])
+                                      f'Matching addresses within the filter: {expected:,}'])
             dialog.filter_input.setText('::/129')
-            self.assertNotIn('Addresses matched', dialog.filter_status.text())
+            self.assertNotIn('Matching addresses within the filter:', dialog.filter_status.text())
             dialog.filter_input.clear()
             self.assertEqual(dialog.filter_status.text(),
                              f'Showing 1 / 1 CIDRs; visible entries cover {2**128:,} addresses')

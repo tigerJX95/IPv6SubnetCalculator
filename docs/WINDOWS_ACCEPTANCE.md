@@ -1,3 +1,8 @@
+## V1.46 操作验收 / Operation checks
+
+- 安装或启动后打开地球菜单，在简体中文、繁體中文、English 之间切换。检查计算结果和输入保持原样，重启后恢复所选语言。/ Switch among all three languages and verify that inputs and results survive, and the selection persists after restarting.
+- 在繁體中文模式下打开文件选择器、确认框和「關於」，核对帮助、最近三个版本及更新历史链接。导出子网清单 XLSX，检查工作表名和表头。/ In Traditional Chinese, check file selection, confirmation, Help, the three recent release entries and the history link. Export a subnet-list workbook and verify the sheet name and column headers.
+
 ## V1.40 操作验收 / Operation checks · 2026-12-01
 
 - 打开工具方案后，在外部将名称由“计划A”改为等长的“计划B”，立即在程序中保存；应拒绝覆盖并保留外部内容，程序中的未保存输入仍可另存。提交阶段发生冲突时应留下完整恢复 JSON。 / Open a tool workspace, externally change its name from “Plan A” to the equal-length “Plan B”, and immediately save in the application. The save must reject overwriting, preserve the external contents, and leave local inputs available for Save As. A conflict during the final commit must retain a complete recovery JSON.

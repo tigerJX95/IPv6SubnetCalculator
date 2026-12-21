@@ -1,5 +1,15 @@
 # 开发历史 / Development History
 
+## V1.46 繁體中文与组播用途说明
+
+- 语言菜单新增「繁體中文」，覆盖界面、离线帮助、对话框和导出标题。切换即时生效，并记住选择。
+- 依据 RFC 4291 与 RFC 10028 标识请求节点组播前缀，补充动态组 ID 说明，并更新 NAT64 与站点前缀分配的草案状态。
+
+## V1.46 Traditional Chinese and multicast guidance
+
+- Added Traditional Chinese for the interface, offline help, dialogs and export headers. Language changes apply immediately and persist.
+- Identify the solicited-node multicast prefix using RFC 4291 and RFC 10028, explain dynamic group IDs, and refresh the status of the NAT64 and end-site prefix assignment drafts.
+
 ## V1.45 站点分配表 Excel 导出与复核换向
 
 - 站点前缀分配表支持保存为 Excel（.xlsx）。工作表保留站点编号前导零和 CIDR 字符串，支持筛选，滚动时固定表头。

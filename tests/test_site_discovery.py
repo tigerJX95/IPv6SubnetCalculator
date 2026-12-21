@@ -215,7 +215,7 @@ class SiteDiscoveryUiTests(unittest.TestCase):
             self.assertFalse(dialog.save.isEnabled())
             dialog.generate.click()
             fixtures.AddressRangeUiTests.wait(self, lambda: not dialog.service.busy)
-            self.assertIn('shortfall of 2', dialog.status.text())
+            self.assertEqual('Site prefixes requested: 2. Available: 0. Shortfall: 2.', dialog.status.text())
             self.assertEqual(dialog.model.rowCount(), 0)
             self.assertFalse(dialog.copy_cidrs.isEnabled())
             dialog.occupied.clear()

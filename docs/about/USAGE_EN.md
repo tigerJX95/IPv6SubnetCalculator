@@ -2,14 +2,14 @@
 
 ## Sidebar navigation and tool search
 
-The main window uses left navigation and a right content area, replacing the former top-level page tabs. Language, theme and About controls remain at the top.
+The main window has a navigation sidebar on the left and the active work area on the right. Language, theme and About controls are at the top.
 
 | Setting or action | Description and example |
 | --- | --- |
-| Calculation / Results | Use the left entries to switch pages. Successful calculations still open Results. Pagination, selection, location and calculation plans are retained. |
+| Calculation / Results | Use the left entries to switch pages. Successful calculations still open Results. Your page, selection, highlighted range and calculation plan are retained. |
 | Tool categories | Expand Address Tools and choose a tool under Address conversion, NAT64, DNS, or Planning and ULA. Only the selected tool is shown; switching preserves other tool inputs and results. |
 | Subnet list and planning | Open the existing list/planning workspace for validation, relations, free space, aggregation and allocation suggestions. |
-| Search tools | Enter part of a Chinese or English name, or a tool identifier. For example, `batch NAT64` finds Batch NAT64 conversion. Enter opens the first match. No matches leave current work intact; clearing search restores navigation. |
+| Search tools | Enter part of a tool name in any of the three languages, or use a tool identifier. For example, `batch NAT64` finds Batch NAT64 conversion. Enter opens the first match. No matches leave current work intact; clearing search restores navigation. |
 | Collapse / expand button | The panel-arrow button to the right of the Navigation heading switches between full navigation and an icon rail. Selection uses a contrasting full-row background. The rail's Address Tools button uses bidirectional conversion arrows and opens the complete tool menu; hover for entry names. The sidebar defaults to expanded. Manual choices are saved as preferences. |
 | Narrow windows | Navigation automatically collapses below a window width of 1,180 pixels to make room for content. It can still be expanded manually. Scroll the right area when a tool is taller than the available space. |
 
@@ -23,8 +23,8 @@ Each tool workspace stores raw inputs for all 12 address tools, the direction of
 
 | Setting or action | Description and example |
 | --- | --- |
-| Tool workspace name | Optional name above the tool content, up to 80 characters; some emoji and other supplementary characters use two positions. User names remain unchanged when switching language. |
-| Open icon / Ctrl+O | On Address Tools, select a tool workspace JSON. The file is validated before handling unsaved changes and confirming replacement. Canceling or invalid files preserve current work. |
+| Tool workspace name | Optional name above the tool content, up to 80 characters; some emoji and other characters outside the Basic Multilingual Plane count as two UTF-16 code units. Names you enter remain unchanged when you switch languages. |
+| Open icon / Ctrl+O | On Address Tools, select a tool workspace JSON. The file is validated before handling unsaved changes and confirming replacement. Canceling or choosing an invalid file preserves your work. |
 | Save icon / Ctrl+S | Choose a path on first save, defaulting to `IPv6Tools.json`; subsequent saves update that file. The extension must be .json. Existing files require overwrite confirmation, and external changes prevent direct overwrite. |
 | Save as icon / Ctrl+Shift+S | Save the current inputs to another JSON, for example to maintain separate lab or site workspaces. |
 | Workspace file status | Shows the current filename and an unsaved-changes marker. Naming, opening or saving enables reminders. Navigating between tools alone does not mark inputs as changed. |
@@ -41,11 +41,11 @@ This guide explains current operations. Version changes are listed separately on
 
 ## View IANA registry details
 
-In Subnet Calculation, enter `2001:1::3/128` to see its designation as a DNS-SD Service Registration Protocol anycast address. The usage section and copied summary include the matched IANA prefix, registry date and attributes. Mixed ranges show general guidance; Not applicable and Not recorded correspond to N/A and blank entries, respectively. Neither means No. Registry attributes do not describe live connectivity. [IANA](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml)
+In Calculation, enter `2001:1::3/128` to see its designation as the DNS-SD Service Registration Protocol anycast address. The usage section and copied summary include the matched IANA prefix, registry date and attributes. Mixed ranges show general guidance; Not applicable and Not recorded correspond to N/A and blank entries, respectively. Neither means No. Registry attributes do not describe live connectivity. [IANA](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml)
 
 ## ULA, IPv4 and 6to4 address selection
 
-RFC 10076 updates the RFC 6724 default host address selection policy. Precedence helps rank eligible address pairs. Actual selection depends on host support, configuration, and available source and destination addresses. IANA lists ULA as forwardable and globally unreachable. [RFC 6724 §2.1](https://www.rfc-editor.org/rfc/rfc6724.html#section-2.1) · [RFC 10076 §3.1](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.1) · [RFC 10076 §8](https://www.rfc-editor.org/rfc/rfc10076.html#section-8) · [IANA](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml)
+RFC 10076 updates the RFC 6724 default host address selection policy. Precedence helps rank eligible destinations once source addresses have been selected. Actual selection depends on host support, configuration, and available source and destination addresses. IANA lists ULAs as forwardable and marks their global reachability as No. [RFC 6724 §2.1](https://www.rfc-editor.org/rfc/rfc6724.html#section-2.1) · [RFC 10076 §3.1](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.1) · [RFC 10076 §8](https://www.rfc-editor.org/rfc/rfc10076.html#section-8) · [IANA](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml)
 
 | Policy entry | RFC 6724 precedence | RFC 10076 precedence | Label |
 | --- | ---: | ---: | ---: |
@@ -55,26 +55,32 @@ RFC 10076 updates the RFC 6724 default host address selection policy. Precedence
 | IPv4 policy entry `::ffff:0:0/96` | 35 | 20 | 4 |
 | 6to4 `2002::/16` | 30 | 5 | 2 |
 
-Hosts identify known-local prefixes within `fd00::/8` using interface addresses or router advertisements. RIO information takes precedence over conflicting information such as PIOs. RIOs of `/40` or longer can be added; shorter RIOs must not insert known-local entries. Eligible PIOs or interface addresses not already covered are added as `/48` prefixes, regardless of PIO flags. RIOs and PIOs in advertisements with the SNAC Router flag, and interface addresses generated from PIOs seen only in those advertisements, are excluded from this identification. When advertisements become invalid or interface addresses are removed, hosts must remove the entries if there is no covering RIO or PIO. Identification of known-local prefixes in `fc00::/8` remains undefined. The calculator identifies the ULA type from the input; determining known-local status requires host network information. [RFC 10076 §3.3](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.3)
+Hosts identify known-local prefixes within `fd00::/8` using interface addresses or router advertisements. RIO information takes precedence over conflicting information such as PIOs. Hosts add prefixes with a length of `/40` or greater from eligible RIOs. Shorter RIO prefixes do not qualify. Eligible PIOs add an assumed `/48` regardless of PIO flags, and eligible interface addresses also add an assumed `/48`. These additions apply to prefixes or addresses not already covered by the known-local list. RIOs and PIOs in advertisements with the SNAC Router flag, and interface addresses generated from PIOs seen only in those advertisements, are excluded from this identification. When advertisements become invalid or interface addresses are removed, hosts must remove the entries if there is no covering RIO or PIO. Identification of known-local prefixes in `fc00::/8` remains undefined. The calculator identifies the ULA type from the input; determining known-local status requires host network information. [RFC 10076 §3.3](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.3)
 
-For example, an eligible `fd12:3456:7800::/40` RIO can identify a known-local prefix, whereas a `fd12:3456:7800::/39` RIO cannot. This `/40` allowance concerns host policy learning; it does not change RFC 4193's usual randomly generated `/48` ULA allocation scheme. Entering `fd12:3456:789a::1` alone cannot establish whether it is known-local to the current host.
+For example, an eligible `fd12:3456:7800::/40` RIO identifies a known-local prefix. A `fd12:3456:7800::/39` RIO is too short to qualify. This `/40` allowance concerns host policy learning; it does not change RFC 4193's usual randomly generated `/48` ULA allocation scheme. Entering `fd12:3456:789a::1` alone cannot establish whether it is known-local to the current host.
 
 RFC 10076 also removes the optional implementation exception for Rule 5.5: hosts must remember the prefixes advertised by next-hop routers and prefer source addresses from a prefix advertised by the selected next hop, reducing source and uplink mismatches in multi-exit networks. The calculator displays address guidance and policy explanations; it does not simulate the operating system's complete source/destination selection or modify local network settings. [RFC 10076 §3.2](https://www.rfc-editor.org/rfc/rfc10076.html#section-3.2)
 
-If both source and destination match known-local prefixes recognized by the initiating host, an eligible ULA pair can take precedence over a global unicast or IPv4 pair. If the IPv6 candidate pairs a ULA source with a global unicast destination, their labels differ. An IPv4 pair with matching labels takes precedence. [RFC 10076 §5](https://www.rfc-editor.org/rfc/rfc10076.html#section-5)
+If both source and destination match known-local prefixes recognized by the initiating host, an eligible ULA pair can be preferred over a global unicast or IPv4 pair. If the IPv6 candidate pairs a ULA source with a global unicast destination, their labels differ. An IPv4 pair with matching labels takes precedence. [RFC 10076 §5](https://www.rfc-editor.org/rfc/rfc10076.html#section-5)
+
+## IPv6 multicast usage
+
+The link-local prefix `ff02::1:ff00:0/104` is used for solicited-node multicast in Neighbor Discovery. [RFC 4291 §2.7.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.7.1)
+
+RFC 10028 revised dynamic multicast group ID allocations for MADCAP, source-specific multicast (SSM), private use, experimental use and solicited-node multicast. The group ID uses the low 32 bits. The multicast address format and scope also help determine its purpose. [RFC 10028 §3](https://www.rfc-editor.org/rfc/rfc10028.html#section-3)
 
 ## Planning project save and restore
 
-- Open/save-as icons at the top of Subnet List remain accessible on the Allocation Suggestions tab.
-- Separate JSON preserves the original list (comments and blank lines included), parent network, single-size target prefix and count, and result tab. Multi-size requests are kept for the current session. Unfinished project drafts are supported.
+- The Open and Save As icons at the top of Subnet List remain accessible on the Allocation Suggestions tab.
+- Separate JSON preserves the original list (comments and blank lines included), parent network, target prefix length and count for **One prefix length**, and result tab. Multi-size requests are kept for the current session. Unfinished project drafts are supported.
 - Files are validated before replacement confirmation. Restoring clears derived results; run checks or planning again. This format is separate from calculation plans. On Address Tools, Ctrl+S/Ctrl+O operate tool workspaces; other main pages retain calculation-plan shortcuts.
-- Reuses save conflict protection and rejects stale actions when inputs or tasks change during dialogs. Changes to saved projects are marked as unsaved.
+- Save conflict protection also applies to planning projects. Changes to inputs or tasks while a dialog is open invalidate the pending action. Changes to saved projects are marked as unsaved.
 - Projects require manual saving. Before closing or opening another project, save, discard or cancel unsaved planning changes. Cancelled or failed saves preserve current work. Tab navigation alone does not trigger a reminder.
 
 
 ## Calculate a network
 
-Enter an IPv6 CIDR such as **2026:1015:abcd::/48**, then a target prefix such as **64** without a slash. Source and target prefixes range from 0 to 128; the target must be at least the source prefix. Click Calculate or press Enter in either input. Uppercase hexadecimal is normalized to lowercase; host bits are normalized to the containing network.
+Enter an IPv6 CIDR such as **2026:1015:abcd::/48**, then a **Target subnet prefix length** such as **64** without a slash. Source and target prefix lengths range from 0 to 128. The target prefix must be at least as long as the source prefix. Click Calculate or press Enter in either input. Uppercase hexadecimal is normalized to lowercase; host bits are normalized to the containing network.
 
 The summary contains the network range, subnet count, addresses per subnet and additional subnet bits. IPv6 has no broadcast address; the last address is the maximum address in the range. Address capacity is a mathematical count, not an assignable-host guarantee. Review address-use guidance before deployment.
 
@@ -82,13 +88,13 @@ The summary contains the network range, subnet count, addresses per subnet and a
 
 Results load one page at a time, with 25, 50, 100 or 200 records. Page indices and address counts retain integer precision even for the full IPv6 space. Use the navigation icons or enter a page number.
 
-Choose a location mode: IPv6 address, subnet index, address range or index range. Ranges include both endpoints. Location selects the first matching row and preserves range highlighting across pages. Clear highlighting and Clear selection are separate actions. Ctrl+click and Shift+click select records; Ctrl+A selects the current page, Ctrl+C copies and Esc clears manual selection. Turning pages or changing the page size clears manual selections. Switching work areas through the sidebar preserves them. Double-click or press Enter for subnet details.
+Locate an IPv6 address, subnet index, address range or index range. Ranges include both endpoints. The app selects the first matching row and highlights the matching range across pages. Clear highlighting and Clear selection are separate actions. Ctrl+click and Shift+click select records; Ctrl+A selects the current page, Ctrl+C copies and Esc clears manual selection. Turning pages or changing the page size clears manual selections. Switching work areas through the sidebar preserves them. Double-click or press Enter for subnet details.
 
 ## Copy and export
 
 Copy selected subnets, the entire page, a bounded index range, exact statistics or the calculation summary using the relevant icons. Tooltips explain each action. Range copying is limited to 5,000 records per operation; export larger sets.
 
-Export all subnets or an index range to TXT or Excel (XLSX). A worksheet supports 1,048,575 data rows plus its header. Use TXT above this limit. Review size estimates and available space before very large exports. Cancelling removes incomplete temporary files and preserves an existing destination. When the export range includes an index with more than 15 digits, the index column is saved as text. Excel headers and the worksheet name use the interface language at export start. English output uses “No.”, “IPv6 Subnet” and the worksheet name “IPv6 Subnets”; Chinese output retains its Chinese labels. Switching languages during export does not change that file. TXT contains one CIDR per line. Addresses, selected ranges and exact index values are unchanged.
+Export all subnets or an index range to TXT or Excel (XLSX). A worksheet supports 1,048,575 data rows plus its header. Use TXT above this limit. Review size estimates and available space before very large exports. Cancelling removes incomplete temporary files and preserves an existing destination. When the export range includes an index with more than 15 digits, the index column is saved as text. Excel headers and the worksheet name use the interface language at export start. English output uses “No.” and “IPv6 Subnet” as column headers and “IPv6 Subnets” as the worksheet name. Simplified and Traditional Chinese use their respective localized labels. Switching languages during export does not change that file. TXT contains one CIDR per line. Addresses, selected ranges and exact index values are unchanged.
 
 ## Calculation plans and drag-and-drop
 
@@ -106,7 +112,7 @@ Two-network analysis identifies equality, containment in either direction, adjac
 
 ## Subnet lists
 
-Paste or import a UTF-8 TXT/CIDR file (BOM allowed), one CIDR per line. Blank lines and whole-line # comments are ignored; inline comments, CSV and spreadsheets are unsupported. Limits apply independently: **5,000 validation entries**, **1,048,576 UTF-8 bytes (1 MiB)** and **20,000 physical lines**, including blank/comment lines. Byte size is not a line count.
+Paste or import a UTF-8 TXT/CIDR file (BOM allowed), one CIDR per line. Blank lines and whole-line # comments are ignored; inline comments, CSV and spreadsheets are unsupported. Limits apply independently: **5,000 entries to validate**, **1 MiB (1,048,576 bytes of UTF-8 text)** and **20,000 physical lines**, including blank/comment lines. Byte size is not a line count.
 
 Validation retains source line numbers and original input. Invalid entries are excluded from relationship checks. Duplicate, containment and adjacent pairs are counted exactly; at most 1,000 detail pairs are retained. Copy normalized valid unique networks or the report. This deduplication does not remove contained networks or merge adjacent ranges. Background tasks can be cancelled without editing input or source files.
 
@@ -120,7 +126,7 @@ Aggregation removes duplicate and covered networks and merges only precisely rep
 
 ## Language, themes and help
 
-The upper-right icons are **Language → Theme → About**. The globe menu offers 简体中文 and English. Switching is immediate and preserves inputs, results, pages, selections, location highlighting and list/planning state. The language preference is saved for the next launch. User names, notes, paths, input text and original third-party licenses are not translated.
+The upper-right icons are **Language → Theme → About**. The globe menu offers Simplified Chinese, Traditional Chinese and English. It displays all three language names in the current interface language and shows a check mark next to the active language. Switching is immediate and preserves inputs, results, pages, selections, location highlighting and list/planning state. The language preference is saved for the next launch. Names you enter, notes, paths, input text and original third-party licenses retain their original text.
 
 The moon/sun icon or Ctrl+Shift+T switches Light/Dark and remembers the theme. F1 opens the reusable non-modal About window with information, this guide, third-party licenses and legal information. Esc closes dialogs. No Internet connection is required for calculation, switching languages or reading bundled documents.
 
@@ -173,7 +179,7 @@ Each line can have up to 200 characters. Blank lines and comments starting with 
 
 For parent `2001:db8:1200::/48` and occupied network `2001:db8:1200::/56`, this example places the sites at `2001:db8:1200:100::/56` and `2001:db8:1200:200::/56`. The four infrastructure blocks start at `2001:db8:1200:300::/64`.
 
-If a request cannot fit, the result identifies the line and shows whether total free addresses or aligned subnets were insufficient. CIDR output and confirmed appends require a complete batch. The diagnostic report remains available. Multi-size requests are session input. The planning project JSON stores the list, parent and single-size settings.
+If a request cannot fit, the result identifies the line and shows whether total free addresses or aligned subnets were insufficient. CIDR output and confirmed appends require a complete batch. The diagnostic report remains available. Multi-size requests are session input. The planning project JSON stores the list, parent and settings for **One prefix length**.
 
 
 ## List lookup and coverage comparison
@@ -181,7 +187,7 @@ If a request cannot fit, the result identifies the line and shows whether total 
 - Added address membership lookup: list all containing networks and original line numbers, longest prefix first, including duplicates and containing entries.
 - Added coverage comparison: compare the current list with pasted or imported TXT / planning project lists, with exact added, removed and common address counts and complete ranges. Equivalent CIDR splits do not create false changes.
 - Open both tools from the lookup icon at the top of Subnet List. They use a snapshot from when the window opened and support copying and conflict-safe TXT report saving. Editing inputs clears old results.
-- Each list retains the 5,000-record, 1 MiB and 20,000-line limits. Empty lists support all-added or all-removed comparisons. Correct invalid records before querying or comparing.
+- Each list retains the 5,000-record, 1 MiB and 20,000-line limits. An empty list lets you review cases in which all addresses were added or removed. Correct invalid records before querying or comparing.
 
 
 ## Project change review
@@ -192,7 +198,7 @@ Splitting one `/56` into two `/57` entries reports two additions and one removal
 
 ## Candidate Network Availability
 
-- Added Network Availability in the list tools window opened from the third, target-shaped icon at the top of Subnet List. Enter a candidate IPv6 CIDR to determine whether it is entirely free, partially occupied or fully occupied relative to the occupied list.
+- Added Network Availability in the list tools window opened from the third, target-shaped icon at the top of Subnet List. Enter a candidate IPv6 CIDR to determine whether it is entirely free, partially occupied or fully occupied relative to the occupied address space in the baseline list.
 - Reports preserve all original conflicting line numbers, including duplicates and containing entries. Occupancy counts the union within the candidate only; disjoint entries do not affect the result. Host bits are normalized.
 - Copy or save minimal CIDRs for free or occupied coverage within the candidate. Empty results and outputs exceeding 5,000 CIDRs cannot produce empty or partial lists; complete range reports remain available. Nothing is appended or allocated automatically.
 - Editing the candidate clears stale results. Saves retain overwrite confirmation and conflict protection. The window uses the list snapshot taken when opened; reopen to refresh it. Query parameters and results are not stored in planning project JSON.
@@ -202,7 +208,7 @@ Splitting one `/56` into two `/57` entries reports two additions and one removal
 - Added a Free Capacity Overview tab in the Subnet List lookup window. Enter a parent network to count complete, aligned available subnets at every prefix from the parent prefix through /128.
 - Shows free addresses, occupied union size, the largest available subnet and fragmented addresses that cannot form a complete subnet at each prefix. Equal-sized largest subnets use the lowest address.
 - Uses complete free ranges even when the 5,000-CIDR preview is truncated. Counts are exact integers without enumerating IPv6 addresses. Rows partition the same free space differently and must not be added together.
-- Copy bilingual reports or save TXT with overwrite confirmation and conflict protection. Editing the parent clears results. The list snapshot is taken when the window opens; original projects are unchanged. Reopen to use an updated list.
+- Copy a report in the selected language or save it as TXT with overwrite confirmation and conflict protection. Editing the parent clears results. The list snapshot is taken when the window opens; original projects are unchanged. Reopen to use an updated list.
 - All occupied records must be valid and contained within the parent; an empty list leaves the entire parent free. Overview inputs and results are not stored in planning project JSON; save the report to retain them.
 
 ## CIDR Output for Lookup and Coverage Results
@@ -218,7 +224,7 @@ Splitting one `/56` into two `/57` entries reports two additions and one removal
 
 Open Subnet List → the target-shaped lookup icon in the top row → Batch Availability. Enter one candidate CIDR per line, up to 5,000 (1 MiB and 20,000 physical lines per list). The baseline snapshot allows an empty occupied list; candidates cannot be empty. Invalid records reject the whole batch.
 
-Example: baseline `2001:db8::/127`; candidates `2001:db8::/126`, `2001:db8::4/126`, and `2001:db8::/127` give partially occupied (2 occupied/2 free), entirely free (0/4), and fully occupied (2/0). Copy/save a complete report or deduplicated entirely free candidate CIDRs. Edits clear results; save guards reject stale output.
+Example: baseline `2001:db8::/127`; candidates `2001:db8::/126`, `2001:db8::4/126`, and `2001:db8::/127` give partially occupied (2 occupied/2 free), entirely free (0/4), and fully occupied (2/0). Copy or save a complete report or the deduplicated CIDRs of entirely free candidates. Edits clear results; save guards reject stale output.
 
 Candidates are independent and do not reserve space for each other. Duplicates and containment count as overlapping candidates; adjacent candidates do not. Entirely free candidates may overlap and cannot be assumed allocatable together. Address counts must not be added across overlaps. Results do not change the original list and are not saved in planning project JSON.
 
@@ -267,9 +273,9 @@ The planning JSON container is limited to 7 MiB to allow JSON escaping; its impo
 
 ## Browse candidate details by status
 
-The Browse selector below the report controls detail navigation and range reports: all candidates, entirely free, partly occupied, fully occupied or any occupied overlap (partial or full). First/Previous/Next/Last moves between matching entries while preserving original candidate numbers and duplicates. Changing the filter keeps the current candidate when it still matches; otherwise it shows the first match. Matched/Total counts candidate records; the bottom count is the number matching this filter.
+The Browse selector below the report controls detail navigation and range reports: All candidates, Entirely free, Partially occupied, Fully occupied or Overlaps occupied space. The last option includes partial and full occupancy against the baseline. First/Previous/Next/Last moves between matching entries while preserving original candidate numbers and duplicates. Changing the filter keeps the current candidate when it still matches; otherwise it shows the first match. Matched/Total counts candidate records; the bottom count is the number matching this filter.
 
-Example: baseline `::/127` and `::3/128`; candidates in order `::3/126`, `::4/126`, `::3/126`, `::/127`. Partly occupied matches original items 1 and 3: Next moves from 1 to 3. Any occupied overlap matches 1, 3 and 4.
+Example: baseline `::/127` and `::3/128`; candidates in order `::3/126`, `::4/126`, `::3/126`, `::/127`. Partially occupied matches original items 1 and 3: Next moves from 1 to 3. Filtering for any overlap with occupied baseline addresses matches 1, 3 and 4.
 
 The index field takes the original candidate number. Click Go or press Enter. In the partial filter, `3` opens item 3; `2` is rejected without changing the report. Select All candidates to reach a nonmatching entry. An empty filter clears old input/reports and disables navigation, jumps and report/CIDR output; another filter restores browsing. A filter change rejects pending saves of old details, even when the current candidate still matches.
 
@@ -301,7 +307,7 @@ After a batch candidate check in Subnet List → Query → Batch Availability, o
 
 Each candidate becomes one data record. Columns are: candidate index, original line, original input, normalized network, availability, occupied addresses, free addresses, overlapping candidate records (all candidates), and host bits normalized. Indices start at 1; physical lines include comments and blank lines. Input order and duplicates are retained. Overlap counts still refer to all candidates, including those outside the filter. No summary row is added.
 
-For example, use baseline `::/127` and `::3/128`, with candidates `::3/126`, `::4/126`, `::3/126`, `::/127`. Exporting the partly occupied range produces original candidates 1 and 3. Both have normalized network `::/126`, occupied count 3, free count 1, overlap-record count 2 and host normalization Yes. Comments or blank lines before them increase their original line numbers.
+For example, use baseline `::/127` and `::3/128`, with candidates `::3/126`, `::4/126`, `::3/126`, `::/127`. Exporting the partially occupied range produces original candidates 1 and 3. Both have normalized network `::/126`, occupied count 3, free count 1, overlap-record count 2 and host normalization Yes. Comments or blank lines before them increase their original line numbers.
 
 Files use UTF-8 with BOM, standard CSV quotes, comma separators and CRLF line endings. Headers, statuses and Yes/No use the language at actual save time; original input stays unchanged. Counts are full decimal digits. **CSV quoting does not force Excel to treat cells as text**: use Data → From Text/CSV and set occupied/free address-count columns to Text before loading. For example, `::/0` against an empty baseline has `340282366920938463463374607431768211456` free addresses. Double-clicking the CSV can let Excel round large numbers automatically. Candidate address counts may overlap and cannot be added as an allocatable total.
 
@@ -315,7 +321,7 @@ Excel contains the same nine columns and all matching records as CSV, retaining 
 
 Occupied/free address-count columns are explicitly text cells. **Opening XLSX directly preserves complete integers without the text-import setup required for CSV.** Original indices, source lines and overlap-record counts are sortable numeric cells; IPv6 and original input are text. There are no address-count sum formulas: overlapping candidate counts cannot be added as an allocatable total.
 
-For example, check `::/0` against an empty baseline and export All candidates. The free-count cell retains `340282366920938463463374607431768211456`. The earlier partly occupied example exports only original candidates 1 and 3, including both duplicates. As with CSV/TXT, cancellation, filter changes (including away and back), candidate edits or closing stop pending old output. Overwrite confirmation applies, and changes by another program preserve that program's content.
+For example, check `::/0` against an empty baseline and export All candidates. The free-count cell retains `340282366920938463463374607431768211456`. The earlier partially occupied example exports only original candidates 1 and 3, including both duplicates. As with CSV/TXT, cancellation, filter changes (including away and back), candidate edits or closing stop pending old output. Overwrite confirmation applies, and changes by another program preserve that program's content.
 
 ## IPv6 and Reverse DNS Conversion
 
@@ -323,11 +329,11 @@ Choose IPv6 and Reverse DNS Conversion under Address Tools → DNS in the sideba
 
 | Setting / action | Meaning | Example |
 |---|---|---|
-| IPv6 or reverse DNS name | One IPv6 address or a complete ip6.arpa name with 32 single hexadecimal labels | `2001:db8::1` |
+| IPv6 address or reverse DNS name | One IPv6 address or a complete `ip6.arpa` name with 32 one-digit hexadecimal labels | `2001:db8::1` |
 | Calculate / Enter | Detect the conversion direction and show a normalized address and name | Paste the name to recover the address |
 | Right-click → Copy reverse DNS name | Copy the normalized lowercase name without a trailing root dot | Check a PTR owner name |
 | Right-click → Copy IPv6 address | Copy only the corresponding address | `2001:db8::1` |
-| Right-click → Copy complete tool report | Copy the address, name and operating boundaries | Keep a planning record |
+| Right-click → Copy complete tool report | Copy the address, reverse DNS name and conversion notes | Keep a planning record |
 
 For example, `::1` produces `1.` followed by 31 instances of `0.` and then `ip6.arpa`. Pasting the complete name back restores `::1`. Uppercase labels and a single trailing root dot are accepted. Reverse zones, wildcards, URLs, IPv4 addresses and scoped addresses containing `%` are rejected. Mapped IPv6 addresses use all 128 bits. See [RFC 3596 §2.5](https://www.rfc-editor.org/rfc/rfc3596.html#section-2.5).
 
@@ -347,7 +353,7 @@ Choose IPv6 Address Offset under Address Tools → Address conversion in the sid
 | Right-click → Copy result address | Copy only the resulting IPv6 address | `2001:db8::20` |
 | Right-click → Copy complete tool report | Include input, decimal offset, result and optional network/distances | Keep the planning calculation |
 
-The default `2001:db8::10` plus decimal `16` gives `2001:db8::20`. An offset of `-1` gives `2001:db8::f`; zero keeps the same address. Within `::/126`, `::1 + 1` gives `::2`, two addresses from the start and one from the end. `::3 + 1` is rejected as outside that network. `:: - 1` and the maximum IPv6 address plus 1 are rejected without wrapping.
+The default `2001:db8::10` plus decimal `16` gives `2001:db8::20`. An offset of `-1` gives `2001:db8::f`; zero keeps the same address. Within `::/126`, `::1 + 1` gives `::2`, two addresses from the start and one address from the end. `::3 + 1` is rejected as outside that network. `:: - 1` and the maximum IPv6 address plus 1 are rejected without wrapping.
 
 Editing clears old results and disables copying until recalculation. Reports follow the interface language; switching language preserves input and results. Mathematical results do not prove allocation or deployment suitability. Both tools support light/dark themes and remain reachable by scrolling when the page exceeds the window.
 
@@ -358,14 +364,14 @@ The bottom of candidate details adds a Candidate overlap selector, keyword input
 | Setting / action | Meaning | Example |
 |---|---|---|
 | Browse | Filter availability against the baseline | Entirely free |
-| Candidate overlap | Any / has candidate overlap / no candidate overlap, based on all original candidates rather than the filtered subset | Entirely free + has candidate overlap |
+| Candidate overlap | Ignore candidate overlap, Overlaps another candidate or No overlap with other candidates. Overlap is determined using all original candidates | Entirely free + Overlaps another candidate |
 | Keyword | Case-insensitive literal substring match against original input or normalized CIDR; trims outer whitespace, at most 200 characters | `2001:DB8::1`, `/128` |
 | Enter | Apply immediately; search also updates about 250 ms after typing stops | Edit then press Enter |
-| Reset icon | Restore all candidates, any overlap and an empty keyword | Recover from no matches |
+| Reset icon | Restore All candidates, Ignore candidate overlap and an empty keyword | Recover from no matches |
 | Navigation and index jump | Browse only the intersection, retaining original indices; unmatched indices show an error | Next moves from original 4 to 6 |
 | Range output | TXT copy/save, CSV and Excel use the same matching records | Export only original 4 and 6 |
 
-For example, use baseline `::/128` and candidates `::1/126`, `::4/126`, `::1/126`, `2001:DB8::1/128`, `2001:db8::2/128`, `2001:db8::1/128`. Choose Entirely free + Has candidate overlap and search `2001:db8::1`: original candidates 4 and 6 match. Both are free against the baseline but duplicate each other, so they are not separate simultaneous allocations. Entirely free + No candidate overlap instead matches 2 and 5. Duplicates retain physical source lines; overlap counts still use all six candidates.
+For example, use baseline `::/128` and candidates `::1/126`, `::4/126`, `::1/126`, `2001:DB8::1/128`, `2001:db8::2/128`, `2001:db8::1/128`. Choose Entirely free + Overlaps another candidate and search `2001:db8::1`: original candidates 4 and 6 match. Both are free against the baseline but duplicate each other, so they are not separate simultaneous allocations. Entirely free + No overlap with other candidates instead matches 2 and 5. Duplicates retain physical source lines; overlap counts still use all six candidates.
 
 Text contains uses literal substrings; select Contains address or Network overlap for IPv6 relationship queries. For example, `::/126` matches a normalized `::/126` network, but expanded and compressed spellings do not necessarily produce the same text matches. The separate address-membership query searches the baseline; Contains address in details searches this batch. All candidates removes only the status restriction; use reset to clear every condition.
 
@@ -382,7 +388,7 @@ Choose a search mode in candidate details and enter the query beside it. Availab
 | Network overlap | One IPv6 CIDR; equality and either containment direction match, adjacency does not. Host bits are normalized | `::7/127` normalizes to `::6/127`, matching `::4/126` but not adjacent `::/126` |
 | Empty query | Adds no restriction; the other two filters still apply | Clear the query to browse the chosen status |
 | Invalid query | Clears old details, marks the input and disables navigation/output; correct and apply to recover | Address mode rejects `::/64` |
-| Reset | Restores all candidates, any overlap, Text contains and an empty query | Click the reset icon |
+| Reset | Restores All candidates, Ignore candidate overlap, Text contains and an empty query | Click the reset icon |
 
 For example, use baseline `::/128` with candidates `::1/126`, `::4/126`, `::1/126`. Contains address with `0:0:0:0:0:0:0:2` matches original candidates 1 and 3, even though that spelling is not a substring of their normalized networks. Network overlap with `::4/127` matches only 2. Original lines and duplicates remain. Queries search this batch's candidates; the separate address-membership query continues to search the baseline list.
 
@@ -412,35 +418,35 @@ Click Save to write the selected CIDR list or the full relationship report as TX
 
 Click the eye icon to view all CIDRs in the selected category, with first and last addresses and counts. Select rows with Ctrl or Shift, then click Copy or press Ctrl+C to copy only those CIDRs.
 
-In the details window, enter an IPv6 address to find the block that contains it, or enter a CIDR to show all overlapping entries. For A = `::/126` and B = `::1/128`, choose A only and filter by `::3` to see only `::2/127`. Use Copy all CIDRs in the filtered results to copy every visible entry. Clear the filter to restore the full table.
+In the details window, enter an IPv6 address to find the block that contains it, or enter a CIDR to show all overlapping entries. For A = `::/126` and B = `::1/128`, choose A only and filter by `::3` to see only `::2/127`. Use **Copy full matching CIDRs** to copy every visible entry in full. Clear the filter to restore the full table.
 
-After filtering, click Save to export all visible CIDRs as TXT, one entry per line. The count covers the full visible blocks: filtering by `::3` and matching only `::2/127` shows 2 covered addresses and 1 address matched within the filter. For a CIDR filter, the match count includes only addresses within that CIDR. Clear the filter to show only full coverage.
+After filtering, click **Save full matching CIDRs as TXT** to export every visible CIDR in full, one per line. The count covers the full visible blocks: filtering by `::3` and matching only `::2/127` shows 2 covered addresses and 1 address matched within the filter. For a CIDR filter, the match count includes only addresses within that CIDR. Clear the filter to show only full coverage.
 
-Use “Save only the CIDRs within the filter as TXT” to export the exact overlap. In the example above it saves only `::3/128`; the original Save button still writes `::2/127`. The new action requires a valid filter with at least one match.
+Use **Save CIDR intersections with the filter as TXT** to export CIDRs for the intersection of the selected category and the filter. In the example above it saves only `::3/128`. The standard Save button writes the full visible block, `::2/127`. The new action requires a valid filter with at least one match.
 
-Use an address range such as `::3 - ::8` to filter by two inclusive endpoints. Click “Copy only the CIDRs within the filter” to paste the exact overlap into Subnet List. The original copy action still copies full entries.
+Use an address range such as `::3 - ::8` to filter by two inclusive endpoints. Click **Copy CIDR intersections with the filter** to copy the intersection as CIDRs for pasting into Subnet List. The standard Copy action copies full entries.
 
 ## NAT64 address conversion
 
-Choose NAT64 address conversion under Address Tools → NAT64. Select the conversion direction, enter an aligned NAT64 prefix and one address, then click the calculation icon or press Enter. Prefix lengths /32, /40, /48, /56, /64 and /96 are supported. Right-click the result to copy the converted address or full report. Editing either input or changing direction clears the old result.
+Choose NAT64 address conversion under Address Tools → NAT64. Select the conversion direction, enter an aligned NAT64 prefix and one address, then click the calculation icon or press Enter. Supported prefix lengths are /32, /40, /48, /56, /64 and /96. Right-click the result to copy the converted address or full report. Editing either input or changing direction clears the old result.
 
-Example: enter prefix `64:ff9b::/96` and IPv4 `192.0.2.33`; the result is `64:ff9b::c000:221`. To extract, select the reverse direction and enter that IPv6 address with the same prefix; the result is `192.0.2.33`. This documentation address is for conversion examples; do not deploy it using the well-known prefix. The reserved octet at bits 64 to 71 must be zero. In a /96 layout this octet is part of the prefix, which is checked before conversion. RFC 6052 permits extraction with a warning when the reserved suffix is nonzero. This tool does not configure NAT64 or DNS64 or check network connectivity.
+Example: enter prefix `64:ff9b::/96` and IPv4 `192.0.2.33`; the result is `64:ff9b::c000:221`. To extract, select the reverse direction and enter that IPv6 address with the same prefix; the result is `192.0.2.33`. Use this documentation address only for examples. RFC 6052 restricts use of the well-known prefix to globally reachable IPv4 addresses. The reserved octet at bits 64–71 must be zero. In the /96 layout it is part of the prefix and is checked before conversion. The app ignores the reserved suffix during extraction as specified in RFC 6052 and warns if the suffix is nonzero. This tool does not configure NAT64 or DNS64 or check network connectivity.
 
-## Parent prefix from demand
+## Parent prefix sizing
 
-Open Address Tools → Planning and ULA → Parent prefix from demand. Enter the required **subnet count** (not address count), the prefix of each subnet (0–128, default 64), and extra reserve (an integer percentage 0–100, default 0). Extra reserve is added to the original demand and rounded up. Click the calculation icon or press Enter. Right-click to copy the minimum prefix or complete report; use Save to write the report as TXT. Editing any field clears old output.
+Open Address Tools → Planning and ULA → Parent prefix sizing. Enter the required **subnet count** (not address count), the prefix of each subnet (0–128, default 64), and extra reserve (an integer percentage 0–100, default 0). Extra reserve is added to the original demand and rounded up. Click the calculation icon or press Enter. Right-click and choose **Copy prefix of the smallest fitting parent block** or copy the complete report. Use Save to write the report as TXT. Editing any field clears old output.
 
-Example: 300 subnets of /64 with 10% extra reserve require 330 subnets. The minimum parent is /55 (512 /64 subnets; 182 spare after reserve). The optional nibble-aligned /52 holds 4,096 /64 subnets. Alignment is an alternative, not a mandatory allocation rule. These results do not select a network address or allocate resources.
+Example: 300 subnets of /64 with 10% extra reserve require 330 subnets. The smallest fitting parent block is a /55. It holds 512 /64 subnets and leaves 182 after the requested 330. The optional nibble-aligned /52 holds 4,096 /64 subnets. Alignment is an alternative, not a mandatory allocation rule. These results do not select a network address or allocate resources.
 
 ## Subnet reverse DNS zones
 
-Open Address Tools → DNS → Subnet reverse DNS zones and enter an IPv6 CIDR. Host bits are normalized to the network. Aligned prefixes generate one `ip6.arpa` zone; other prefixes split exactly into at most eight zones at the next nibble boundary. Right-click to copy the pure zone list or full report; Save writes the pure list as UTF-8 TXT, one name per line. Input changes invalidate both copying and saving.
+Open Address Tools → DNS → Subnet reverse DNS zones and enter an IPv6 CIDR. Host bits are normalized to the network. A prefix length divisible by four yields one `ip6.arpa` zone. Other networks split into at most eight zones at the next nibble boundary. Right-click to copy the zone names or the full report. Save writes the zone names to a UTF-8 TXT file, one per line. Input changes invalidate both copying and saving.
 
 Example: `2001:db8:abcd::/48` produces `d.c.b.a.8.b.d.0.1.0.0.2.ip6.arpa`; `2001:db8:abcd::/57` produces eight /60 zones without extending coverage. `/0` produces `ip6.arpa`; `/128` produces the full 32-label reverse name. This is zone-name planning, not DNS delegation, DNS querying or PTR creation. See [RFC 3596](https://www.rfc-editor.org/rfc/rfc3596.html).
 
 ## NAT64 specification status
 
-The non-global IPv4 deployment warning follows **RFC 6052 Section 3.1**. As checked on 2026-11-28, [draft-ietf-v6ops-nat64-wkp-1918-11](https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/) is in IESG Evaluation and remains an Internet-Draft and proposes relaxing restrictions for certain non-global IPv4 addresses. This draft is not treated as an effective replacement for the current RFC. Address layout conversion remains independent of deployment guidance.
+The deployment warning for non-global IPv4 addresses follows **RFC 6052 Section 3.1**. [NAT64 well-known prefix draft -14](https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-nat64-wkp-1918-14) proposes revised conditions for non-global IPv4, with separate requirements by translator type and configuration. As of 2026-12-21 it remains in the publication process. Deployment guidance continues to follow RFC 6052.
 
 ## Site prefix comparison
 
@@ -453,7 +459,7 @@ Open Address Tools → Planning and ULA → Site prefix comparison.
 
 Example: parent `2001:db8:abcd::/48`, 16 sites. A /48 option holds only one site and cannot meet demand. A /52 option holds exactly 16 sites, with 4,096 /64 subnets per site, from `2001:db8:abcd::/52` to `2001:db8:abcd:f000::/52`. A /56 option holds 256 sites and leaves 240 after this request.
 
-The rows are alternatives, not simultaneous allocations. Existing occupied space is not deducted; use Subnet List to check conflicts. [RFC 6177](https://www.rfc-editor.org/rfc/rfc6177.html) does not require every site to use /48. The recent [end-site prefix assignment draft -02](https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-prefix-to-end-sites-02), dated 2026-11-15, remains work in progress and is not imposed as a software rule.
+The rows are alternatives, not simultaneous allocations. Existing occupied space is not deducted; use Subnet List to check conflicts. [RFC 6177](https://www.rfc-editor.org/rfc/rfc6177.html) does not require every site to use /48. The recent [end-site prefix assignment draft -02](https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-prefix-to-end-sites-02), dated 2026-11-15, is in Working Group Last Call and is not imposed as a software rule.
 
 After comparing, choose **Open site prefix assignment table** and select a prefix length. Enter one unique site name or ID per line, up to 5,000 sites and 128 characters per name. Blank lines and lines starting with `#` are ignored. The number of named sites determines the request. Occupied CIDRs are copied from the current Subnet List and can be edited in the dialog. Generate the table to assign the lowest aligned free prefixes in site order. A shortage shows the exact number missing. Regenerate after editing an input.
 
@@ -463,8 +469,8 @@ Copy the table or plain CIDRs. The Save menu exports a UTF-8 TXT report or a CID
 
 Choose Address Tools → NAT64 → Offline Pref64 identification in the sidebar. This analyzes collected AAAA samples offline; it does not run DNS commands or change network settings.
 
-- **AAAA addresses**: paste one IPv6 AAAA address collected for `ipv4only.arpa` per line, without names, TTLs, command output or CIDR. Blank lines and # comments are allowed. Limits: 128 addresses, 256 physical lines and 16 KiB. An invalid line stops processing and reports its original physical line number.
-- **Calculate icon**: inspect the RFC 6052 /32, /40, /48, /56, /64 and /96 layouts for the RFC 7050 values `192.0.0.170` and `192.0.0.171`. Preserve the candidates in response order. If one marker is ambiguous, cross-check with the other and exclude unresolved samples. Samples with a nonzero reserved octet count as unmatched.
+- **AAAA addresses**: paste one IPv6 address from an AAAA response for `ipv4only.arpa` per line, without names, TTLs, command output or CIDR prefixes. Blank lines and # comments are allowed. Limits: 128 addresses, 256 physical lines and 16 KiB. An invalid line stops processing and reports its original physical line number.
+- **Analyze possible Pref64 prefixes**: inspect the RFC 6052 /32, /40, /48, /56, /64 and /96 layouts for the RFC 7050 values `192.0.0.170` and `192.0.0.171`. Preserve the candidates in response order. If one marker is ambiguous, cross-check with the other and exclude unresolved samples. Samples with a nonzero reserved octet count as unmatched.
 - **Report**: see each candidate, single/two-address evidence, original line numbers and unmatched/ambiguous totals. A single known IPv4 address can still yield a candidate, clearly labeled as single-address evidence. Nonzero suffixes are noted separately.
 - **Right-click Copy the Pref64 prefix candidate list**: copy one prefix per line. Disabled when there are no candidates; the complete report can still be copied or saved as TXT. Editing input disables old output immediately.
 
@@ -491,14 +497,14 @@ Choose Batch NAT64 conversion under Address Tools → NAT64 in the sidebar. Its 
 
 ## ULA prefixes and subnet lookup
 
-Choose ULA prefixes and subnet lookup under Address Tools → Planning and ULA. This tool uses the locally assigned address structure in [RFC 4193](https://www.rfc-editor.org/rfc/rfc4193.html): the fd prefix, 40-bit Global ID, 16-bit Subnet ID and 64-bit interface ID.
+Choose ULA prefixes and subnet lookup under Address Tools → Planning and ULA. This tool uses the locally assigned address structure in [RFC 4193](https://www.rfc-editor.org/rfc/rfc4193.html): the `fd00::/8` prefix, 40-bit Global ID, 16-bit Subnet ID and 64-bit interface ID.
 
 | Setting or action | Description and example |
 | --- | --- |
 | ULA /48 prefix | Enter an aligned existing /48 within fd00::/8. The fc00::/8 range, other lengths and nonzero host bits are rejected. The initial `fd12:3456:789a::/48` is a demonstration only; do not deploy it as a shared default across sites. |
 | Subnet ID | Enter 1 to 4 hexadecimal digits from 0000 to ffff, without 0x; either letter case is accepted. This is a subnet identifier, not a prefix length or a decimal ordinal. |
 | Generate icon | Use the system random source to create a new 40-bit Global ID and /48, then locate the current Subnet ID. Each click replaces the prefix; save deployed prefixes and keep them stable. |
-| Locate icon or Enter | Calculate a /64 from the existing prefix and Subnet ID without regenerating the prefix. Results include the Global ID, normalized ID, /64 and full address range. |
+| Locate icon or Enter | Calculate a /64 from the existing prefix and Subnet ID without regenerating the prefix. Results include the Global ID, normalized Subnet ID, calculated /64 subnet and full address range. |
 | Result context menu | Copy the selected /64 CIDR or the full report. Select and copy the generated /48 directly in its input field. |
 | Save icon | Save the full report as UTF-8 TXT. Any input edit immediately clears old results and disables output. Edits during file selection also cancel saving the old result. |
 

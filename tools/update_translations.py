@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 IPv6SubnetCalculator contributors
-"""Compile and validate English translations using an installed Qt Linguist tool."""
+"""Compile and validate application translations using an installed Qt Linguist tool."""
 import argparse
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ import sys
 import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from services.translation_catalog import TS_PATH, QM_PATH, RECORD_PATH, pair_record
+from services.translation_catalog import CATALOGS, pair_record
 from tools.check_i18n import check_project
 from services.translation_contracts import CONTRACT_PATH
 
@@ -24,16 +24,18 @@ def update(root, compiler):
             shutil.copytree(root/folder, staged/folder, ignore=shutil.ignore_patterns('__pycache__'))
         for name in ('app.py', 'main.py', 'app_info.py'):
             shutil.copyfile(root/name, staged/name)
-        (staged/TS_PATH).parent.mkdir(parents=True)
-        shutil.copyfile(root/TS_PATH, staged/TS_PATH)
+        (staged/CONTRACT_PATH).parent.mkdir(parents=True)
         shutil.copyfile(root/CONTRACT_PATH, staged/CONTRACT_PATH)
-        subprocess.run([compiler, str(staged/TS_PATH), '-qm', str(staged/QM_PATH)], check=True)
+        for ts_path, qm_path, _ in CATALOGS.values():
+            shutil.copyfile(root/ts_path, staged/ts_path)
+            subprocess.run([compiler, str(staged/ts_path), '-qm', str(staged/qm_path)], check=True)
         result = check_project(staged, verify_record=False)
         if result['errors']:
             raise ValueError('\n'.join(result['errors']))
-        record = pair_record(staged)
-        shutil.copyfile(staged/QM_PATH, root/QM_PATH)
-        (root/RECORD_PATH).write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
+        for language, (_, qm_path, record_path) in CATALOGS.items():
+            record = pair_record(staged, language)
+            shutil.copyfile(staged/qm_path, root/qm_path)
+            (root/record_path).write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
     return result
 
 

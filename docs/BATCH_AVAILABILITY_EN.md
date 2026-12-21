@@ -2,21 +2,21 @@
 
 # Batch Network Availability
 
-Open Subnet List → the third, target-shaped icon in the top row → Batch Availability. Scroll the tabs at small window sizes. The occupied baseline is a snapshot taken when this window opens; close, edit the original list and reopen to refresh it.
+In **Subnet List**, open the lookup window with the third, target-shaped icon in the top row and select **Batch Availability**. Scroll the tab bar if necessary. The window takes a snapshot of the occupied list when it opens. To refresh the baseline, close the window, edit the list and reopen it.
 
 ## Output categories
 
-The category selects CIDRs for its adjacent copy/save controls. Upper report controls still output every candidate. Output contains **whole candidate networks, not their free/occupied fragments**.
+The output category determines which **complete candidate networks** the adjacent controls copy or save. Use the upper report controls for the full batch report.
 
 | Category | Condition | Baseline `::/127`, candidates `::/126`, `::4/126`, `::/127` |
 |---|---|---|
 | Entirely free | Zero occupied addresses | `::4/126` |
 | Partially occupied | Both occupied and free addresses | `::/126` |
 | Fully occupied | Zero free addresses | `::/127` |
-| With occupied addresses | Partially or fully occupied | `::/126`, `::/127` |
+| Overlaps the occupied baseline | At least one address is occupied, including partially and fully occupied candidates | `::/126`, `::/127` |
 | All candidates | No occupancy filter | `::/126`, `::4/126`, `::/127` |
 
-Every category normalizes and deduplicates in first-input order, preserving candidate boundaries and containment without aggregation or allocation. Overlapping candidates are not necessarily allocatable together. Category changes preserve the result, input and full report. Category/result changes during saving cancel stale CIDR output. Empty categories disable CIDR output while complete reports remain available.
+The CIDR list uses normalized networks and retains only the first occurrence of each identical network. It keeps contained networks as separate entries and preserves candidate boundaries. Changing categories leaves the input and full report intact. Changing the selected category or replacing the calculation result while a save dialog is open cancels the pending CIDR export. When no candidates match, the CIDR controls are disabled and the complete report remains available.
 
 ![English category selection](screenshots/batch_categories_en_US_light.png)
 
@@ -24,14 +24,14 @@ Every category normalizes and deduplicates in first-input order, preserving cand
 
 | Item | Behavior and rules | Example |
 |---|---|---|
-| Occupied baseline | Uses the main window list; every record must be valid; empty is allowed | `2001:db8::/127` |
-| Candidate input | One complete IPv6 CIDR per line; blank lines and # comments are ignored; physical line numbers are retained; host bits are normalized | `2001:db8::3/126` becomes `2001:db8::/126` |
+| Occupied baseline | Uses the main window list. Every record must be valid. An empty baseline is allowed | `2001:db8::/127` |
+| Candidate input | Enter one complete IPv6 CIDR per line. Blank lines and `#` comments still count toward original line numbers. Host bits are normalized | `2001:db8::3/126` becomes `2001:db8::/126` |
 | Check icon | Validates both lists before processing the whole batch; any invalid record rejects the batch | Click the check icon below the input |
-| Upper copy/save icons | Output the complete per-candidate report, including state, capacity, overlapping candidate counts and normalization | Save `IPv6_BatchAvailability.txt` |
+| Upper copy/save icons | Output the complete report with each candidate's status, occupied and free address counts, overlap count and host-bit normalization flag | Save `IPv6_BatchAvailability.txt` |
 | Output category | Select candidate occupancy status; normalize and deduplicate in first-input order; containment retained, no aggregation | Both `::/125` and `::/126` are retained |
 | Category copy/save icons | Output pure CIDRs for reimport into Subnet List; disabled when the selected category is empty | Save `IPv6_free_candidates_CIDRs.txt` |
 
-Each list has independent limits of 5,000 records, 1 MiB of UTF-8 text and 20,000 physical lines. A CIDR may contain at most 200 characters. Candidates cannot be empty. IPv4, zone identifiers, invalid prefixes and missing prefixes are rejected.
+Each list has its own limit of 5,000 records, 1 MiB of UTF-8 text and 20,000 source lines. A CIDR may contain up to 200 characters. Enter at least one candidate. Each candidate must be an IPv6 network with a valid prefix length and no zone identifier.
 
 ## Example
 
@@ -63,11 +63,11 @@ The report retains duplicate lines 2 and 4. Entirely free candidate CIDR output 
 
 ## Result boundaries
 
-Each candidate is independently checked against the baseline; candidates do not occupy or reserve space for each other. Overlapping candidate record counts include duplicates and containment, exclude the candidate itself and exclude adjacent non-overlapping candidates. Entirely free candidates can overlap and are not necessarily allocatable together. Do not add overlapping address counts.
+The program checks each candidate independently against the occupied baseline. The count of overlapping candidate records includes duplicates and containment. Adjacent records and the candidate itself are excluded. Two candidates that are entirely free against the baseline may still share addresses, so their address counts cannot be added to estimate allocatable capacity.
 
-Calculations use exact integers and the occupied union without enumerating addresses. Disjoint occupied records have no effect. Editing candidates clears output immediately; input or result changes during saving cancel stale output. Saves retain overwrite confirmation and external-file conflict protection.
+Calculations use exact integers and count each occupied address only once. Only the parts of baseline networks that intersect the candidate contribute to occupancy. Editing candidates immediately clears results and cancels pending output. The program asks before overwriting files and checks whether another process modified the destination.
 
-The baseline is unchanged. Nothing is allocated or appended automatically. Candidate inputs and results are not stored in planning project JSON; save them separately when needed. Free means uncovered by the supplied baseline, not verified network state, allocation rights or deployability.
+Save candidate inputs and reports separately to keep them outside the planning project. The occupancy result describes coverage by the supplied baseline. Actual network usage and allocation rights must be verified separately.
 
 ## Candidate details
 

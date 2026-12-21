@@ -6,7 +6,7 @@ These checks adapt the goals of UnattendLocal V1.23 to this project's existing P
 
 ## Coverage
 
-Checks reject duplicate contexts/sources, missing or unfinished translations, untranslated Chinese, missing source messages, dynamic translation templates and incompatible placeholders/format specifiers. Native language names remain supported. TS and shipped QM must agree entry by entry. TS checkout newline conversion is normalized, while QM integrity remains byte-exact.
+Checks reject duplicate contexts/sources, missing or unfinished translations, untranslated Chinese, missing source messages, dynamic translation templates and incompatible placeholders/format specifiers. TS and shipped QM must agree entry by entry. TS checkout newline conversion is normalized, while QM integrity remains byte-exact.
 
 `assets/i18n/app_en.contracts.json` records the full active message set, source hashes and derived rules. Missing/extra/duplicate entries, stale hashes and weakened rules fail. Technical tokens such as encoding, shortcuts and URLs remain intact. Qt file filter patterns and order, resource paths and filename templates must not be translated. Structured messages preserve line count and per-line format fields. The source record is not automatic semantic approval of a translation.
 

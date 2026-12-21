@@ -2,15 +2,16 @@
 
 ## 已实现 / Implemented
 
-同一 EXE 内置简体中文与英语，地球菜单提供“简体中文 / English”。右上角顺序为语言、主题、关于。即时切换，保存 appearance/language 偏好，下次恢复；无效偏好回退简体中文。界面标题按语言显示，EXE 与仓库继续使用 IPv6SubnetCalculator 名称。
+同一 EXE 内置简体中文、繁體中文与英语，地球菜单按当前界面语言显示三个语言名称。右上角顺序为语言、主题、关于。即时切换，保存 appearance/language 偏好，下次恢复；无效偏好回退简体中文。界面标题按语言显示，EXE 与仓库继续使用 IPv6SubnetCalculator 名称。
 
-页面、工具提示、错误、状态、表头、标准弹窗及离线帮助覆盖双语。已打开的关于窗口保留标签、许可选择及阅读位置；许可原文不改。语言切换不重建页面、不调用业务计算、不重置模型，不触发组合框选择事件，因而保留结果、分页、选择、定位及规划状态。后台完成消息在 GUI 展示时使用当前语言。
+页面、工具提示、错误、状态、表头、标准弹窗及离线帮助覆盖三种语言。已打开的关于窗口保留标签、许可选择及阅读位置；许可原文不改。语言切换不重建页面、不调用业务计算、不重置模型，不触发组合框选择事件，因而保留结果、分页、选择、定位及规划状态。后台完成消息在 GUI 展示时使用当前语言。
 
 ## 模块 / Modules
 
 - assets/i18n/app_en.ts：自有文本与格式模板，使用 Qt Linguist 维护。
 - assets/i18n/app_en.qm：由 Qt lrelease 编译，随 EXE 内置；常规构建无需安装翻译编辑工具。
-- assets/qtbase_zh_CN.qm：现有 Qt 中文标准控件资源；英语使用 Qt 原始英文。
+- assets/i18n/app_zh_hant.ts 及对应 QM、校验记录用于繁體中文。Qt 标准控件使用 qtbase_zh_CN.qm 或 qtbase_zh_TW.qm，英语使用 Qt 原始英文。
+- docs/about/ 中的 _ZH_HANT 文档用于离线帮助、更新、组件及法律说明。
 - services/language_service.py：QTranslator、QLocale、偏好及切换通知。
 - core/localized_text.py：不导入 Qt；文本保留原文和结构化参数，计算及 JSON 始终使用原文。仅展示时由翻译函数生成译文，用户原文作为参数保留，避免按词替换用户数据。
 - ui/localized_widgets.py：绑定源文本并更新现有控件属性；可编辑内容不绑定译文。组合框索引／数据与显示文字分离。
@@ -19,7 +20,7 @@
 
 ## 维护与验证 / Maintenance and Validation
 
-修改译文后运行 `lrelease assets/i18n/app_en.ts -qm assets/i18n/app_en.qm`，提交 TS 与 QM。Qt Linguist/lrelease 为翻译维护工具，不是运行依赖，不加入 requirements。新增可见文字使用 text(source, *arguments)，保留模板参数，勿把用户字符串作为翻译键或根据译文判断业务分支。表格在切换时只通知表头／展示数据变化，不重置数据。
+修改译文后运行 `python tools/update_translations.py --lrelease <可执行文件路径>`，同时编译并校验英文、繁體中文目录，提交对应的 TS、QM 与 `.catalog.json`。Qt Linguist/lrelease 是翻译维护工具，运行程序时使用预编译 QM。新增可见文字使用 `text(source, *arguments)`，保留模板参数。用户输入和业务判断使用原始数据。切换语言时，表格更新表头和显示文本并保留数据。
 
 测试检查源模板与译文占位符、TS/QM 一致、语言偏好及重启恢复、非法偏好、保存失败、语言无关方案、精确整数、错误恢复、已有关于窗口、异步任务及最小窗口。Windows 人工验证、DPI、实际拖放与持续使用结果在完成后记录，不以 Linux offscreen 代替。
 

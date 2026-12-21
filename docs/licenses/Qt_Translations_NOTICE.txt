@@ -2,11 +2,14 @@ Qt Chinese Standard-Widget Translations
 =======================================
 
 The bundled assets/qtbase_zh_CN.qm is supplied by PyQt6-Qt6 6.12.0.
+The Traditional Chinese assets/qtbase_zh_TW.qm is compiled from Qt 6.12.0
+qtbase_zh_TW.ts with Qt Linguist.
 Qt translations are contributed by the Qt community and retain their
 upstream copyright and licensing. They are not project-authored artwork.
 
 Upstream module: https://code.qt.io/cgit/qt/qttranslations.git/
-Matching source reference: Qt 6.12.0, translations/qtbase_zh_CN.ts
+Matching source references: Qt 6.12.0, translations/qtbase_zh_CN.ts and
+translations/qtbase_zh_TW.ts
 https://github.com/qt/qttranslations/tree/v6.12.0
 
 The module licenseRule.json lists its module/plugin files as:
@@ -16,7 +19,7 @@ The LGPL v3 text is provided in Qt_LGPLv3.txt and incorporates GPL v3,
 provided in the project LICENSE and PyQt6_GPLv3.txt.
 
 The source package retains the Qt translation source, upstream license rule
-and translations README in docs/qttranslations/. The binary is unmodified
+and translations README in docs/qttranslations/. The Simplified Chinese binary is unmodified
 from the installed Qt wheel. Qt translation catalogs can be loaded from
 source or repackaged with a replacement catalog as part of a source build.
 

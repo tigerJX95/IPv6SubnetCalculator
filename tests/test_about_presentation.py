@@ -38,7 +38,7 @@ class AboutPresentationTests(unittest.TestCase):
     def test_all_documents_titles_and_language_theme_switches(self):
         d=AboutDialog()
         try:
-            for language in ('zh_CN','en_US','zh_CN'):
+            for language in ('zh_CN','en_US','zh_TW','zh_CN'):
                 self.app.language_manager.apply(language,persist=False)
                 for theme in ('light','dark'):
                     self.app.theme_manager.apply(theme,persist=False)
@@ -57,10 +57,14 @@ class AboutPresentationTests(unittest.TestCase):
             d.close();d.deleteLater()
             self.app.language_manager.apply('zh_CN',persist=False)
 
-    def test_help_separate_from_recent_bilingual_release_notes(self):
+    def test_help_separate_from_recent_release_notes_in_all_languages(self):
         d=AboutDialog()
         try:
-            for language, filename in (('zh_CN', 'HISTORY.md'), ('en_US', 'HISTORY_EN.md')):
+            for language, filename, menu_labels in (
+                ('zh_CN', 'HISTORY.md', '简体中文 / 繁体中文 / 英语'),
+                ('en_US', 'HISTORY_EN.md', 'Simplified Chinese, Traditional Chinese and English'),
+                ('zh_TW', 'HISTORY_ZH_HANT.md', '簡體中文 / 繁體中文 / 英語'),
+            ):
                 with self.subTest(language=language):
                     self.app.language_manager.apply(language, persist=False)
                     history = QTextDocument()
@@ -74,10 +78,12 @@ class AboutPresentationTests(unittest.TestCase):
                     for version, changes in releases:
                         self.assertTrue(changes, f'{version} has no visible changes')
 
-                    self.assertNotRegex(d.usage.toPlainText(), r'V1\.11')
+                    usage = d.usage.toPlainText()
+                    self.assertNotRegex(usage, r'V1\.11')
+                    self.assertIn(menu_labels, usage)
                     if language == 'en_US':
                         self.assertNotRegex(d.release_notes.toPlainText(), r'[\u4e00-\u9fff]')
-            for path in ('docs/about/USAGE.md','docs/about/USAGE_EN.md'):
+            for path in ('docs/about/USAGE.md', 'docs/about/USAGE_EN.md', 'docs/about/USAGE_ZH_HANT.md'):
                 self.assertFalse(re.search(r'^## .*V\d',read_document(path),re.M))
         finally:
             d.close();d.deleteLater()

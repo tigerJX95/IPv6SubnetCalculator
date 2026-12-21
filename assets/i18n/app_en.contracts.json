@@ -871,6 +871,15 @@
     },
     {
       "context": "App",
+      "source": "IPv6 请求节点组播地址",
+      "source_sha256": "725b447d2b460c748976b584f9c98bb1458c045257ea04d3dd6c718670c4b0e7",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "IPv6Subnets.{0}",
       "source_sha256": "ef43d13e0a05c8f1ebf94992738afaab76ecd6900ab3db384e788802111e3251",
       "protected_tokens": [],
@@ -7917,6 +7926,15 @@
     },
     {
       "context": "App",
+      "source": "此链路本地组播范围供邻居发现使用，由单播或任播地址的低 24 位确定。RFC 10028 将对应的动态组 ID 范围列为请求节点用途。",
+      "source_sha256": "fda2d811f20611c4a000b23f64e33d9e28d23962011b14ff8b71acf563afab6b",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "此项包含当前候选",
       "source_sha256": "7cce2b69bbf2c36c6ac149c5e93f7d31df1f9db7e1f898ea5a247538058ead31",
       "protected_tokens": [],
@@ -8681,6 +8699,15 @@
     },
     {
       "context": "App",
+      "source": "界面语言",
+      "source_sha256": "3d13868593ae4eeb5881c13f68abea9a1f705df6501203a742c274ad16543de3",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "留空允许整个 IPv6 空间；填写 CIDR 后，起始和结果地址都须在该网段内。",
       "source_sha256": "31db9d9750f063c8d4d8cb2b1149e153aa62e836f45aa9d04bf3b57ec0bef709",
       "protected_tokens": [],
@@ -9419,6 +9446,15 @@
     },
     {
       "context": "App",
+      "source": "简体中文",
+      "source_sha256": "9937e365aaf3a0854053a3179584ad9cd82e1164ea8535b50c1e6ae7102b373c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "类型",
       "source_sha256": "ba40014ff496f64e755492a5c6243cc0222a5d3e4b795ecfea7c9bed809adaab",
       "protected_tokens": [],
@@ -9466,6 +9502,15 @@
       "context": "App",
       "source": "系统无法完成文件访问，请检查路径、权限或文件占用。",
       "source_sha256": "19ade4bcbab788db4496564694d701d75cc6b791c161a43b7c6b958d81bd44fc",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "繁体中文",
+      "source_sha256": "7bf7a60617de1a5da9d96c0b77ec574ddb527f199694571d4cb234af2c2625ed",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -9763,6 +9808,15 @@
       "context": "App",
       "source": "网络起始地址：{0}",
       "source_sha256": "4a3c4157d357304b1da180d41e1fa380fae05c93a5bd97fcc50833c20f094ab0",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "英语",
+      "source_sha256": "d1648bacbc1630a60ebc0091fa7a4cb7d831c4696a80f302dcacfc59838895a0",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10249,15 +10303,6 @@
       "context": "App",
       "source": "语言已切换，但无法保存偏好，下次启动可能恢复默认语言。",
       "source_sha256": "20e61744be5f64da82bb579f431ea4014bc6921120eea0107fd2af33b8e047f7",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
-      "source": "语言：简体中文 / English",
-      "source_sha256": "7b2fd992c17aca57fe7f1bb544b33976ce938257b63b6b816021b17448f358ca",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

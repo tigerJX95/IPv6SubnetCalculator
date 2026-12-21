@@ -1,6 +1,6 @@
 # Third-Party Components
 
-These components provide the interface and packaged runtime. Copyright and licenses belong to their respective upstream projects. Project-authored code and assets are covered by the project license and notice. This overview does not change third-party licenses.
+These components provide the interface and packaged runtime. They retain their upstream copyright and license terms. The project license and copyright notice cover code and assets created by the project.
 
 | Component | Version shipped with the release | Upstream license information |
 |---|---|---|
@@ -10,6 +10,6 @@ These components provide the interface and packaged runtime. Copyright and licen
 
 Select the original license texts above. Actual runtime versions appear under Program Information. The complete notices are included with the program and in THIRD_PARTY_NOTICES.md and docs/licenses/ in the source.
 
-## Chinese Qt Standard-Widget Catalog
+## Qt standard-widget translations in Chinese
 
-The Qt community translation catalog comes from PyQt6-Qt6 6.12.0 and retains upstream copyright and licensing. This distribution uses the LGPL-3.0-only option in the Qt module license rule. Select the catalog source and license notice for details. The catalog is not project-authored artwork.
+The Simplified Chinese catalog is bundled with PyQt6-Qt6 6.12.0. The Traditional Chinese catalog is compiled from the Qt 6.12.0 translation source. Both community catalogs retain their upstream copyright and licensing, and this distribution uses the LGPL-3.0-only option. Select **Qt Chinese catalog · Source and license** for the upstream source and license details.

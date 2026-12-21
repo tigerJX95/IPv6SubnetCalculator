@@ -9,7 +9,7 @@ import re
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from services.translation_catalog import audit_catalog
+from services.translation_catalog import CATALOGS, audit_catalog
 
 TRANSLATABLE = re.compile(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]')
 
@@ -43,15 +43,17 @@ def source_messages(path):
                           'setAccessibleName', 'setAccessibleDescription', 'setStatusTip', 'setWhatsThis'}))
         if display_call and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
             value = node.args[0].value
-            if TRANSLATABLE.search(value) and value != '简体中文':
+            if TRANSLATABLE.search(value):
                 errors.append(f'{path}:{node.lineno}: display literal is not wrapped in text(): {value!r}')
     return found, errors
 
 
 def check_project(root=ROOT, *, verify_record=True):
     root = Path(root)
-    result = audit_catalog(root, verify_record=verify_record)
-    errors = result['errors']
+    catalogs = {language: audit_catalog(root, verify_record=verify_record, language=language)
+                for language in CATALOGS}
+    result = catalogs['en_US']
+    errors = [f'{language}: {error}' for language, catalog in catalogs.items() for error in catalog['errors']]
     paths = [p for name in ('core', 'ui', 'services') for p in sorted((root/name).rglob('*.py'))]
     paths += [root/name for name in ('app.py', 'main.py', 'app_info.py') if (root/name).is_file()]
     count = 0
@@ -64,8 +66,9 @@ def check_project(root=ROOT, *, verify_record=True):
         errors.extend(issues)
         for context, source, line in messages:
             count += 1
-            if (context, source) not in result['messages']:
-                errors.append(f'{path.relative_to(root)}:{line}: missing TS message {(context, source)!r}')
+            for language, catalog in catalogs.items():
+                if (context, source) not in catalog['messages']:
+                    errors.append(f'{path.relative_to(root)}:{line}: missing TS message {(context, source)!r} ({language})')
     return dict(status='failed' if errors else 'passed', catalog_messages=len(result['messages']),
                 source_messages=count, source_files=len(paths), errors=errors)
 

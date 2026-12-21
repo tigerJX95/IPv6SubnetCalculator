@@ -119,7 +119,7 @@ class CidrOutputUiTests(unittest.TestCase):
         self.assertEqual(self.p.category.currentData(), 'removed')
         self.assertIs(self.p.cidr_output, output)
         self.assertIn('Removed coverage', self.p.category.currentText())
-        self.assertIn('Complete CIDRs: 1', self.p.cidr_status.text())
+        self.assertIn('Total matching CIDRs: 1', self.p.cidr_status.text())
 
     def test_overflow_disables_list_output_keeps_report_available(self):
         # A /0 baseline minus 5,000 isolated addresses creates over 5,000 CIDRs.

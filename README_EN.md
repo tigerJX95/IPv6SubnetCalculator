@@ -1,17 +1,17 @@
 [简体中文](README.md) | **English**
 
-# 🌐 IPv6 Subnet Calculator V1.45
+# 🌐 IPv6 Subnet Calculator V1.46
 
-## V1.45 Site assignment Excel export and reverse project review
+## V1.46 Traditional Chinese and multicast guidance
 
-- Export site prefix assignments to Excel (.xlsx) with filterable columns and a frozen header. Site IDs retain leading zeros and CIDRs remain text.
-- Swap the baseline and comparison projects to recalculate the review in the opposite direction. The refreshed report can be copied or saved.
+- Added Traditional Chinese to the interface, offline help, dialogs and export headers. The selected language takes effect immediately and is restored at the next launch.
+- Recognize the solicited-node multicast prefix defined by RFC 4291. The help explains dynamic multicast group IDs as specified in RFC 10028 and reflects the status of the NAT64 and end-site prefix assignment drafts.
 
 [Update History](docs/HISTORY_EN.md)
 
 ## 📖 Overview
 
-IPv6SubnetCalculator is an offline IPv6 subnet calculator for Windows. It analyzes network ranges, divides subnets, identifies address usage, and provides sidebar navigation for Calculation, Results, Address Tools, and Subnet List for subnet operations and address/network analysis.
+IPv6SubnetCalculator is an offline IPv6 subnet calculator for Windows. Use it to analyze network ranges, divide networks into subnets and look up address classifications. The sidebar provides access to Calculation, Results, Address Tools and Subnet List.
 
 ## ✨ Features
 
@@ -20,9 +20,9 @@ IPv6SubnetCalculator is an offline IPv6 subnet calculator for Windows. It analyz
 - **Address guidance:** Classifies ULA, 6to4, multicast, link-local, and other address types, with usage, deployment limitations, and standards references. Mathematical subnetting remains available for special-purpose addresses.
 - **Readability:** Larger interface, input, table, detail, and tooltip text, with adjusted table row heights and dialog space.
 - **Appearance:** Light and dark themes, switched with the moon/sun icon at the top right or Ctrl+Shift+T. Your preference is remembered.
-- **Four tabs:** Calculation contains inputs, summaries, and usage guidance; Results contains the table and actions; Address Tools contains conversion and network relationship analysis; Subnet List validates existing CIDRs and checks batch relationships. Each tab retains its state.
+- **Four work areas:** Calculation shows inputs, summaries and address guidance. Results shows the subnet table and related actions. Address Tools provides conversion and analysis tools. Subnet List validates existing CIDRs and checks their relationships in batches. Each area retains its state when you switch.
 - **Address format conversion:** Compressed/lowercase normalized form, eight-group expanded hexadecimal form, and 128-bit binary, with individual and copy-all actions. Accepts IPv4-mapped IPv6 notation.
-- **Two-network analysis:** Classifies two IPv6 CIDRs as equal, A containing B, B containing A, adjacent, or independent. Shows exact overlap and gap address counts and copies a complete report.
+- **Two-network analysis:** Determines whether two IPv6 CIDR blocks are equal, one contains the other, or they are adjacent or separated. Shows exact overlap and gap address counts and copies a complete report.
 - **Pagination and location:** 25, 50, 100, or 200 rows per page; page navigation and lookup by IPv6 address, subnet index, or corresponding ranges. Only the current page is loaded, and locator highlighting persists across pages.
 - **Selection and copying:** Current-page counts, first and last indices, continuity, and total address capacity. Copy selected subnets, the current page, an index range, or exact statistics. Supports Ctrl/Shift selection, Ctrl+A, Ctrl+C, and Esc.
 - **Subnet details:** Double-click or press Enter to inspect full address ranges and capacity, browse adjacent subnets, and copy details.
@@ -62,13 +62,13 @@ IPv6SubnetCalculator is an offline IPv6 subnet calculator for Windows. It analyz
 
 ## 🌐 Interface Languages
 
-- **One bilingual application**: Simplified Chinese and English are bundled in one EXE. The upper-right icons are Language → Theme → About; choose a language from the globe menu without restarting or connecting to the Internet.
-- **Retain your work**: continue using existing results after switching, with IPv6 inputs, parameters, pagination, selection, location ranges and planning content preserved.
+- **One trilingual application**: Simplified Chinese, Traditional Chinese and English are bundled in one EXE. The upper-right icons are Language → Theme → About; choose a language from the globe menu without restarting or connecting to the Internet.
+- **Retain your work**: continue using existing results after switching, with IPv6 inputs, parameters, pagination, selection, highlighted ranges and planning content preserved.
 - **Consistent presentation**: pages, tooltips, dialogs, errors, status, table headers and offline help follow the selected language. Background completion uses the current language; the preference is restored at the next launch.
-- **Shared plans**: use the same calculation plan in either language, retaining names, notes and original list content.
+- **Shared plans**: use the same calculation plan in any of the three languages, retaining names, notes and original list content.
 - **Input experience**: retains JSON plan drops, validated replacement, unsaved-work protection and visible error indicators.
 
-- **File-window language**: Folder/type labels, sizes and dates follow the selected language. The component overview is localized; original license texts are retained.
+- **File dialog language**: Folder and file type labels, sizes and dates follow the selected language. The component overview is localized; original license texts are retained.
 
 ## 🧮 Free Space and Equivalent CIDR Aggregation
 
@@ -141,7 +141,7 @@ Existing files require overwrite confirmation. If another program changes the de
 
 ![NAT64 address conversion](docs/screenshots/nat64_en_US_light.png)
 
-![Parent prefix from demand](docs/screenshots/prefix_demand_en_US_light.png)
+![Parent prefix sizing](docs/screenshots/prefix_demand_en_US_light.png)
 
 ![Subnet reverse DNS zones](docs/screenshots/reverse_zones_en_US_light.png)
 
@@ -153,7 +153,7 @@ Existing files require overwrite confirmation. If another program changes the de
 
 ## 📦 Download and Usage
 
-Download `IPv6SubnetCalculator_V1.45.exe` directly from Assets on GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest). Run the downloaded executable; no additional runtime setup is required. Enter a network and target prefix, then click the calculation icon; the application switches to Results when complete.
+Download `IPv6SubnetCalculator_V1.46.exe` directly from Assets on GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest). Run the downloaded executable; no additional runtime setup is required. Enter a network and target subnet prefix length, then click the calculation icon. The app switches to Results after a successful calculation.
 
 Press F1 or use the top-bar information icon for built-in help, license texts and legal notices.
 
@@ -166,12 +166,12 @@ For source execution and building, see [Development Notes](docs/DEVELOPMENT.md).
 - Network relationships use normalized CIDRs. Adjacent means non-overlapping, directly contiguous ranges; it does not guarantee they form one CIDR. The gap count counts addresses between the two ranges.
 - Calculate before saving; edited parameters require recalculation. Plans store calculation state, excluding Address Tools and Subnet List contents and theme preferences.
 - Names support up to 80 characters and notes up to 2,000. Saved files include view state, but navigation alone does not trigger unsaved-change prompts.
-- The first launch uses the light theme; subsequent launches restore your choice. Hover over the theme icon to see the current theme, next theme, and shortcut. 
+- The first launch uses the light theme; subsequent launches restore your choice. Hover over the theme icon to see the current theme, next theme, and shortcut.
 
 - Summary copying uses the last successful calculation shown on the page. Recalculate after editing inputs to update it.
 - The default example network is `2026:1015:abcd::/48`.
 - IPv6 has no broadcast address; the end address is the last address in the network. Address capacity is a mathematical total, not an assignable host count.
-- Manual selection applies only to the current page and clears on page or page-size changes. Switching tabs preserves selection. Locator highlighting is counted separately.
+- Manual selection applies only to the current page and clears on page or page-size changes. Switching work areas in the sidebar preserves selection. Locator highlighting is counted separately.
 - Changing page size uses the original page's first subnet as the navigation anchor.
 - Index-range copying supports up to 5,000 records per operation; use file export for larger ranges.
 - One Excel worksheet supports up to 1,048,575 subnet records. If the export includes indices longer than 15 digits, the entire index column is stored as text to preserve every digit.

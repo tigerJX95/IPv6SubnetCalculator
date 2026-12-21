@@ -35,7 +35,12 @@ LICENSE_DOCUMENTS = (
 RELEASE_DOCUMENT = 'docs/about/RELEASE_NOTES.md'
 HELP_DOCUMENT = 'docs/about/USAGE.md'
 LEGAL_DOCUMENT = 'docs/about/LEGAL.md'
-DOCUMENT_PATHS = frozenset(path for _, path in LICENSE_DOCUMENTS) | {RELEASE_DOCUMENT, 'docs/about/RELEASE_NOTES_EN.md', HELP_DOCUMENT, LEGAL_DOCUMENT, 'docs/about/USAGE_EN.md','docs/about/LEGAL_EN.md','docs/about/COMPONENTS.md','docs/about/COMPONENTS_EN.md'}
+ABOUT_TRANSLATABLE = (RELEASE_DOCUMENT, HELP_DOCUMENT, LEGAL_DOCUMENT, 'docs/about/COMPONENTS.md')
+DOCUMENT_SUFFIXES = {'en_US': '_EN', 'zh_TW': '_ZH_HANT'}
+DOCUMENT_PATHS = frozenset(path for _, path in LICENSE_DOCUMENTS) | {
+    path.removesuffix('.md') + suffix + '.md'
+    for path in ABOUT_TRANSLATABLE for suffix in ('', *DOCUMENT_SUFFIXES.values())
+}
 
 
 def read_document(relative):
