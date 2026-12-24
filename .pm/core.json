@@ -1,0 +1,4 @@
+{"project":"IPv6SubnetCalculator","attempts":2,"tasks":[
+{"id":"prefix","checks":["tests.test_flow_prefix"],"minimum":129,"timeout":30},
+{"id":"usage","checks":["tests.test_v03_address_usage","tests.test_reverse_zones","tests.test_prefix_demand"],"minimum":27,"timeout":60},
+{"id":"export","checks":["tests.test_v02","tests.test_v04","tests.test_excel_precision"],"minimum":24,"timeout":60}]}

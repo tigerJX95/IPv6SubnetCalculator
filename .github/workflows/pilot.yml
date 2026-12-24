@@ -1,0 +1,39 @@
+name: Project memory pilot
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: tigerJX95/Project_Memory_Skill
+          ref: cebd1b98654a3d3e47af9abc8fec9fdfb638f23e
+          path: .pm/runner
+          persist-credentials: false
+      - name: Run reviewed IPv6 queue
+        shell: bash
+        run: |
+          python .pm/runner/scripts/project_memory.py flow run --source . --queue .pm/core.json --state "$RUNNER_TEMP/core.db" --limit 1
+          python .pm/runner/scripts/project_memory.py flow resume --source . --queue .pm/core.json --state "$RUNNER_TEMP/core.db"
