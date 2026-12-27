@@ -1,11 +1,12 @@
 **简体中文** | [English](README_EN.md)
 
-# 🌐 IPv6 子网计算器 V1.46
+# 🌐 IPv6 子网计算器 V1.47
 
-## V1.46 繁體中文与组播用途说明
+## V1.47 三语界面修复与导入改进
 
-- 语言菜单新增「繁體中文」，覆盖界面、离线帮助、对话框和导出标题。切换即时生效，并记住选择。
-- 依据 RFC 4291 与 RFC 10028 标识请求节点组播前缀，补充动态组 ID 说明，并更新 NAT64 与站点前缀分配的草案状态。
+- 修复英文和繁體中文界面中的简体残留，涉及子网结果表、批量候选序号、导航树和站点前缀分配表的提示或无障碍名称。校对离线帮助、菜单名称与 IPv6 专业术语。
+- 拖放计算方案时先检查路径类型。仅接受本地 JSON 方案，拖放网络路径时显示提示。
+- Windows EXE 在只读作业中构建和验证。自动追加 Release 附件前，独立发布作业重新核验 EXE 的 SHA-256。
 
 [历史更新](docs/HISTORY.md)
 
@@ -149,7 +150,7 @@ IPv6SubnetCalculator 是一款适用于 Windows 的离线 IPv6 子网计算工�
 
 ## 📦 下载与使用
 
-从 GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest) 的 Assets 中直接下载 `IPv6SubnetCalculator_V1.46.exe`，下载后即可运行，无需另行配置运行环境。输入 IPv6 网络地址与目标前缀，点击计算图标；完成后自动切换到结果页。
+从 GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest) 的 Assets 中直接下载 `IPv6SubnetCalculator_V1.47.exe`，下载后即可运行，无需另行配置运行环境。输入 IPv6 网络地址与目标前缀，点击计算图标；完成后自动切换到结果页。
 
 按 F1 或点击顶部“ⓘ”可查看内置帮助、许可原文与法律责任说明。
 

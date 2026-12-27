@@ -150,6 +150,19 @@ class ImportFeedbackTests(unittest.TestCase):
                 warn.assert_called_once();ask.assert_not_called()
             self.assertEqual(before,self.snapshot())
 
+    def test_drop_rejects_nonlocal_file_urls_before_filesystem_access(self):
+        controller = self.window.plan_drop_controller
+        for url in (QUrl('file://example.invalid/share/plan.json'),
+                    QUrl('file:////example.invalid/share/plan.json')):
+            with (
+                self.subTest(url=url),
+                patch('ui.plan_drop_controller.Path') as path,
+                patch.object(self.window.plan_controller, '_error') as feedback,
+            ):
+                self.assertFalse(controller.import_urls([url]))
+                feedback.assert_called_once()
+                path.assert_not_called()
+
     def test_drop_rejected_during_background_task_without_confirmation(self):
         before=self.snapshot()
         for service in (self.window.export_service,self.window.subnet_list_page.service):

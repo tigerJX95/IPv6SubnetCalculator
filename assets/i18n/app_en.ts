@@ -1826,11 +1826,11 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>IPv4 映射地址</source>
-      <translation>IPv4-mapped address</translation>
+      <translation>IPv4-mapped IPv6 address</translation>
     </message>
     <message>
-      <source>用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 对应策略项的默认地址选择优先级从 35 降至 20。</source>
-      <translation>Used by software interfaces to represent IPv4 addresses. RFC 10076 lowers the default address selection precedence for the IPv4 policy entry from 35 to 20.</translation>
+      <source>用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 映射地址策略项的默认地址选择优先级从 35 降至 20。</source>
+      <translation>Used by software interfaces to represent IPv4 addresses. RFC 10076 lowers the default address selection precedence for the IPv4-mapped address policy entry from 35 to 20.</translation>
     </message>
     <message>
       <source>IPv4/IPv6 转换地址</source>
@@ -1861,12 +1861,12 @@ Saved to: {1}</translation>
       <translation>For defined uses such as discarding traffic, not ordinary interconnection.</translation>
     </message>
     <message>
-      <source>虚拟示例前缀</source>
-      <translation>Dummy prefix</translation>
+      <source>IPv6 占位前缀</source>
+      <translation>Dummy IPv6 Prefix</translation>
     </message>
     <message>
-      <source>用于协议规定的虚拟用途，不应作为实际终端地址分配。</source>
-      <translation>Reserved for protocol-defined uses. Use another address for real hosts.</translation>
+      <source>用于 RFC 9780 定义的协议封装等用途，不应作为实际终端地址分配。</source>
+      <translation>Reserved for protocol encapsulation uses defined in RFC 9780. Do not assign it to end hosts.</translation>
     </message>
     <message>
       <source>旧式站点本地地址（已废弃）</source>
@@ -1922,7 +1922,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>用于段路由标识符（SID），应按相应网络架构规划，不宜作为普通地址池使用。</source>
-      <translation>For segment-routing identifiers. Plan according to the relevant architecture, not as an ordinary pool.</translation>
+      <translation>Reserved for SRv6 Segment Identifiers (SIDs). Plan their use according to the SRv6 architecture.</translation>
     </message>
     <message>
       <source>唯一本地地址空间（ULA）</source>
@@ -4556,7 +4556,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>RFC 6177 不要求所有站点统一使用 /48；请结合实际需求和已获分配的地址空间选择。</source>
-      <translation>RFC 6177 leaves the choice of prefix length to the site’s needs and the address space available to it.</translation>
+      <translation>RFC 6177 does not require a /48 for every site. Choose a prefix length based on the site’s needs and the address space available.</translation>
     </message>
     <message>
       <source>/{0}：容量 {1:,} 个站点；每站点含 {2:,} 个 /64 子网。</source>

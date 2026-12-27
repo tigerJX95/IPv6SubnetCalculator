@@ -16,13 +16,13 @@
 # along with IPv6SubnetCalculator. If not, see <https://www.gnu.org/licenses/>.
 
 """结果页负责表格、分页、定位与选择；导出任务由外部协调。"""
-from ui.localized_widgets import QLabel, QLineEdit, QComboBox
+from ui.localized_widgets import QLabel, QLineEdit, QComboBox, QTableView
 from core.localized_text import text as tx, join_text as jt
 from ui.standard_dialogs import QMessageBox
 from ui.input_feedback import bind_input, mark_invalid, clear_invalid
 from PyQt6.QtCore import Qt, pyqtSignal, QItemSelectionModel
 from PyQt6.QtGui import QKeySequence, QShortcut, QFontMetrics
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QTableView, QAbstractItemView, QHeaderView
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QAbstractItemView, QHeaderView
 from core.ipv6_core import InputError
 from core.subnet_export import page_subnets
 from core.subnet_tools import LOCATOR_MODES, resolve_locator_range, summarize_selection, MAX_COPY_RECORDS

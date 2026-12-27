@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-11-28",
+  "reviewed_on": "2026-12-27",
   "runtime_version": "6.12.1",
   "coverage": "Reviewed advisory subset; this snapshot is not a live upstream vulnerability feed.",
   "advisories": [
@@ -97,6 +97,23 @@
         "QAudioDecoder",
         "QSpatialSound",
         "QAmbientSound"
+      ]
+    },
+    {
+      "id": "CVE-2026-124650",
+      "component": "QtGui",
+      "affected_versions": [
+        "6.12.0",
+        "6.12.1"
+      ],
+      "fixed_in": "6.12.2",
+      "source": "https://www.qt.io/blog/security-advisory-cve-2026-124650-qt",
+      "resolution": "no_application_entry",
+      "symbols": [
+        "QFontDatabase",
+        "FontLoader",
+        "addApplicationFont",
+        "addApplicationFontFromData"
       ]
     }
   ]

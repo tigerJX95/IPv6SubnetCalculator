@@ -2,8 +2,8 @@
 # Copyright (C) 2026 IPv6SubnetCalculator contributors
 """One responsive navigation surface; identifiers and page objects remain stable."""
 from PyQt6.QtCore import Qt, pyqtSignal, QSignalBlocker, QRect, QSize
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QTreeWidget, QTreeWidgetItem, QMenu, QApplication, QStyledItemDelegate
-from ui.localized_widgets import QLabel, QLineEdit, QToolButton, LanguageAction
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QTreeWidgetItem, QMenu, QApplication, QStyledItemDelegate
+from ui.localized_widgets import QLabel, QLineEdit, QToolButton, QTreeWidget, LanguageAction
 from ui.line_icons import LineIconButton
 from ui.tool_catalog import TOOLS, GROUPS
 from core.localized_text import text as tx, render

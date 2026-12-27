@@ -498,7 +498,7 @@
     </message>
     <message>
       <source>例如：办公网络地址规划</source>
-      <translation>例如：辦公用網路路位址規劃</translation>
+      <translation>例如：辦公網路位址規劃</translation>
     </message>
     <message>
       <source>备注：</source>
@@ -1826,11 +1826,11 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>IPv4 映射地址</source>
-      <translation>IPv4 映射位址</translation>
+      <translation>IPv4 映射 IPv6 位址</translation>
     </message>
     <message>
-      <source>用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 对应策略项的默认地址选择优先级从 35 降至 20。</source>
-      <translation>用於在軟體介面中表示 IPv4 位址。RFC 10076 將 IPv4 對應政策項目的預設位址選擇優先順序從 35 降為 20。</translation>
+      <source>用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 映射地址策略项的默认地址选择优先级从 35 降至 20。</source>
+      <translation>用於在軟體介面中表示 IPv4 位址。RFC 10076 將 IPv4 映射位址在預設位址選擇政策中的優先順序從 35 降為 20。</translation>
     </message>
     <message>
       <source>IPv4/IPv6 转换地址</source>
@@ -1861,12 +1861,12 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
       <translation>用於丟棄流量等規定用途，不應當作一般互連位址使用。</translation>
     </message>
     <message>
-      <source>虚拟示例前缀</source>
-      <translation>虛擬示例前綴</translation>
+      <source>IPv6 占位前缀</source>
+      <translation>IPv6 佔位前綴</translation>
     </message>
     <message>
-      <source>用于协议规定的虚拟用途，不应作为实际终端地址分配。</source>
-      <translation>用於協定規定的虛擬用途，不應作為實際終端位址分配。</translation>
+      <source>用于 RFC 9780 定义的协议封装等用途，不应作为实际终端地址分配。</source>
+      <translation>用於 RFC 9780 定義的協定封裝等用途，不應分配給實際終端。</translation>
     </message>
     <message>
       <source>旧式站点本地地址（已废弃）</source>
@@ -4960,7 +4960,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>按中文、英文名称或工具编号搜索；Enter 打开首个匹配项。</source>
-      <translation>可以用简体中文、繁體中文、English 或工具編號搜尋；按 Enter 開啟第一個符合的項目。</translation>
+      <translation>可用簡體中文、繁體中文、英語的工具名稱或工具編號搜尋；按 Enter 開啟第一個符合的項目。</translation>
     </message>
     <message>
       <source>搜索导航与工具</source>
