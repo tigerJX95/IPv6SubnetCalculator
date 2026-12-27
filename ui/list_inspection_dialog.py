@@ -3,7 +3,7 @@
 """Read-only list snapshot inspection; shares existing conflict-safe text output."""
 from pathlib import Path
 from PyQt6.QtCore import Qt, QSignalBlocker, QTimer
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSpinBox, QMenu, QLayout
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QMenu, QLayout
 from core.localized_text import text as tx
 from core.ipv6_core import InputError
 from core.list_inspection import lookup_address, compare_coverage
@@ -13,7 +13,7 @@ from services.subnet_list_service import load_subnet_list
 from services.error_messages import describe_error
 from ui.standard_dialogs import QFileDialog, QMessageBox
 from core.subnet_list import validate_list_text
-from ui.localized_widgets import QDialog, QLabel, QLineEdit, QPlainTextEdit, QTextBrowser, QTabWidget, QComboBox, QToolButton, LanguageAction
+from ui.localized_widgets import QDialog, QLabel, QLineEdit, QPlainTextEdit, QTextBrowser, QTabWidget, QComboBox, QToolButton, QSpinBox, LanguageAction
 from ui.widgets import IconButton
 from ui.fonts import data_font
 from ui.input_feedback import bind_input, mark_invalid, clear_invalid

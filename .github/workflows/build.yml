@@ -45,7 +45,10 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 45
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      artifact: ${{ steps.output.outputs.artifact }}
+      sha256: ${{ steps.output.outputs.sha256 }}
     env:
       PYTHONUTF8: '1'
       QT_QPA_PLATFORM: offscreen
@@ -102,24 +105,25 @@ jobs:
           $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
           "${hash}  $filename" >> $env:GITHUB_STEP_SUMMARY
           "filename=$filename" >> $env:GITHUB_OUTPUT
-      - name: Upload single EXE without ZIP
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          "artifact=verified-windows-exe-$env:GITHUB_RUN_ATTEMPT" >> $env:GITHUB_OUTPUT
+      - name: Upload manual build as a single EXE
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           path: dist/${{ steps.output.outputs.filename }}
           archive: false
           if-no-files-found: error
-          retention-days: 7
-      - name: Recheck and attach generated EXE
+          retention-days: 3
+      - name: Transfer verified EXE to the publisher
         if: github.event_name == 'release'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_ID: ${{ github.event.release.id }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-          EXE_NAME: ${{ steps.output.outputs.filename }}
-        run: |
-          python tools/release_assets.py publish --release-id "$env:RELEASE_ID" --tag "$env:RELEASE_TAG" --package "dist/$env:EXE_NAME"
-          if ($LASTEXITCODE -ne 0) { throw 'EXE attachment failed; existing files were not replaced.' }
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.output.outputs.artifact }}
+          path: dist/${{ steps.output.outputs.filename }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
       - name: Upload verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -128,3 +132,38 @@ jobs:
           path: verification/release/
           if-no-files-found: warn
           retention-days: 7
+
+
+  publish:
+    name: Attach verified EXE to Release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Download verified EXE from this workflow run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXE_ARTIFACT: ${{ needs.build.outputs.artifact }}
+        run: |
+          test -n "$EXE_ARTIFACT"
+          gh run download "$GITHUB_RUN_ID" --name "$EXE_ARTIFACT" --dir dist
+      - name: Recheck hash and attach generated EXE
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          EXE_SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          version=$(python3 tools/release_assets.py version)
+          package="dist/IPv6SubnetCalculator_V$version.exe"
+          test "${#EXE_SHA256}" -eq 64
+          printf '%s  %s\n' "$EXE_SHA256" "$package" | sha256sum --check --strict
+          python3 tools/release_assets.py publish --release-id "$RELEASE_ID" --tag "$RELEASE_TAG" --package "$package"

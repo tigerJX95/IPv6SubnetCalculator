@@ -1,11 +1,12 @@
 [简体中文](README.md) | **English**
 
-# 🌐 IPv6 Subnet Calculator V1.46
+# 🌐 IPv6 Subnet Calculator V1.47
 
-## V1.46 Traditional Chinese and multicast guidance
+## V1.47 Localization and plan import fixes
 
-- Added Traditional Chinese to the interface, offline help, dialogs and export headers. The selected language takes effect immediately and is restored at the next launch.
-- Recognize the solicited-node multicast prefix defined by RFC 4291. The help explains dynamic multicast group IDs as specified in RFC 10028 and reflects the status of the NAT64 and end-site prefix assignment drafts.
+- Fixed untranslated hints and accessible names in the subnet results table, batch candidate selector, navigation tree and site prefix assignment table. Corrected offline help, menu labels and IPv6 terminology.
+- Drag-and-drop checks the path type before opening a calculation plan. It accepts local JSON plans and shows a message when a network path is dropped.
+- Windows EXE builds and verification run with read-only access. A separate publishing job checks the EXE SHA-256 before attaching it to a Release.
 
 [Update History](docs/HISTORY_EN.md)
 
@@ -153,7 +154,7 @@ Existing files require overwrite confirmation. If another program changes the de
 
 ## 📦 Download and Usage
 
-Download `IPv6SubnetCalculator_V1.46.exe` directly from Assets on GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest). Run the downloaded executable; no additional runtime setup is required. Enter a network and target subnet prefix length, then click the calculation icon. The app switches to Results after a successful calculation.
+Download `IPv6SubnetCalculator_V1.47.exe` directly from Assets on GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest). Run the downloaded executable; no additional runtime setup is required. Enter a network and target subnet prefix length, then click the calculation icon. The app switches to Results after a successful calculation.
 
 Press F1 or use the top-bar information icon for built-in help, license texts and legal notices.
 

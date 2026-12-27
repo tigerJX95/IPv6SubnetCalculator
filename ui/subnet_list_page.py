@@ -16,14 +16,14 @@
 # along with IPv6SubnetCalculator. If not, see <https://www.gnu.org/licenses/>.
 
 """独立清单页：文本导入、后台检查、原行号校验及精确关系统计。"""
-from ui.localized_widgets import QLabel, QPlainTextEdit, QTabWidget
+from ui.localized_widgets import QLabel, QPlainTextEdit, QTabWidget, QTableView
 from core.localized_text import text as tx, join_text as jt
 from pathlib import Path
 from ui.standard_dialogs import QFileDialog
 from ui.input_feedback import bind_input, mark_invalid, clear_invalid
 from PyQt6.QtCore import Qt, QAbstractTableModel, QModelIndex, pyqtSignal
 from PyQt6.QtGui import QColor, QKeySequence, QShortcut
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QTableView, QHeaderView, QAbstractItemView, QApplication
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QHeaderView, QAbstractItemView, QApplication
 from services.error_messages import describe_error
 from core.ipv6_core import InputError
 from core.subnet_list import MAX_RELATION_DETAILS

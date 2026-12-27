@@ -59,9 +59,11 @@ class PlanDropController(QObject):
         try:
             if len(urls)!=1:
                 raise InputError(tx('一次只能拖入一个计算方案文件。'))
-            if not urls[0].isLocalFile():
+            url = urls[0]
+            local_path = url.toLocalFile()
+            if not url.isLocalFile() or url.host() or local_path.replace('\\', '/').startswith('//'):
                 raise InputError(tx('只支持本地计算方案文件，不支持网络链接。'))
-            path=Path(urls[0].toLocalFile())
+            path = Path(local_path)
             if not path.is_file():
                 raise InputError(tx('请拖入一个现有文件，不支持文件夹。'))
             if path.suffix.lower()!='.json':

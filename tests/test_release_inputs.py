@@ -114,15 +114,18 @@ class QtNativeAdvisoryTests(unittest.TestCase):
         self.assertIs(result['all_patched'], False)
         self.assertEqual(result['coverage'], 'reviewed_snapshot_only')
         current = audit_qt(ROOT)
-        self.assertTrue(current['all_patched'])
-        self.assertTrue(all(a['status'] == 'fixed_version' for a in current['advisories']))
+        self.assertFalse(current['all_patched'])
+        residuals = {item['id']: item['status'] for item in current['advisories']
+                     if item['status'] != 'fixed_version'}
+        self.assertEqual(residuals, {'CVE-2026-124650': 'unpatched_no_application_entry_found'})
         self.assertTrue(any(r['status']=='unpatched_no_application_entry_found' for r in result['advisories']))
 
     def test_new_cbor_alias_dynamic_lookup_and_websocket_import_fail(self):
         path = self.root/'core/sample.py'
         for code in ('from PyQt6.QtCore import QCborValue as C\n',
                      'reader = getattr(module, "fromCbor")\n',
-                     'from PyQt6.QtWebSockets import QWebSocket\n'):
+                     'from PyQt6.QtWebSockets import QWebSocket\n',
+                     'from PyQt6.QtGui import QFontDatabase\n'):
             path.write_text(code)
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'affected API'):
                 audit_qt(self.root)
@@ -138,7 +141,7 @@ class QtNativeAdvisoryTests(unittest.TestCase):
             audit_qt(self.root)
         self.policy['runtime_version'] = '6.12.1'
         self.write_policy()
-        self.assertIs(audit_qt(self.root)['all_patched'], True)
+        self.assertIs(audit_qt(self.root)['all_patched'], False)
 
     def test_empty_duplicate_wrong_component_and_dropped_probes_fail(self):
         original = json.loads(json.dumps(self.policy))

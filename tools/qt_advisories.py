@@ -11,10 +11,12 @@ from tools.frozen_policy import EXCLUDES, forbidden_entry
 
 BASELINE = {'CVE-2026-105924': 'QtCore', 'CVE-2026-116337': 'QtNetwork',
             'CVE-2026-114366': 'QtWebSockets', 'CVE-2026-114369': 'QtWebSockets',
-            'CVE-2026-123706': 'QtQuick', 'CVE-2026-118968': 'QtMultimedia'}
+            'CVE-2026-123706': 'QtQuick', 'CVE-2026-118968': 'QtMultimedia',
+            'CVE-2026-124650': 'QtGui'}
 PROBES = {'QtQuick': {'QtQuick', 'VectorImage', 'QQuickView'},
           'QtMultimedia': {'QtMultimedia', 'QSoundEffect', 'QAudioDecoder'}, 'QtCore': {'QCborValue', 'fromCbor', 'toJsonValue'},
           'QtNetwork': {'QtNetwork', 'QNetworkAccessManager'},
+          'QtGui': {'QFontDatabase', 'FontLoader', 'addApplicationFont', 'addApplicationFontFromData'},
           'QtWebSockets': {'QtWebSockets', 'QWebSocket', 'QWebSocketServer'}}
 VERSION = r'[0-9]+\.[0-9]+\.[0-9]+'
 
@@ -93,7 +95,7 @@ def audit_qt(root):
                         or not forbidden_entry('PyQt6.'+component)):
                     raise ValueError('Qt executable exclusion missing: '+component)
                 status = 'unpatched_component_excluded'
-            elif resolution == 'no_application_entry' and component == 'QtCore':
+            elif resolution == 'no_application_entry' and component in ('QtCore', 'QtGui'):
                 status = 'unpatched_no_application_entry_found'
             else:
                 raise ValueError('Unreviewed Qt disposition: '+item['id'])

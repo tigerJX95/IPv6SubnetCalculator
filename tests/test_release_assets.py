@@ -104,9 +104,24 @@ class ReleaseAssetTests(unittest.TestCase):
         build=workflow['jobs']['build']
         self.assertEqual(build['if'],"needs.inspect.outputs.build == 'true'")
         steps=build['steps']
-        attach=next(s for s in steps if 'release_assets.py publish' in s.get('run',''))
-        self.assertEqual(attach['if'],"github.event_name == 'release'")
+        self.assertEqual(build['permissions'], {'contents': 'read'})
+        self.assertFalse(any('release_assets.py publish' in s.get('run', '') for s in steps))
+        publisher = workflow['jobs']['publish']
+        self.assertEqual(publisher['if'], "github.event_name == 'release'")
+        self.assertEqual(publisher['needs'], 'build')
+        self.assertEqual(publisher['permissions'], {'actions': 'read', 'contents': 'write'})
+        self.assertEqual(publisher['steps'][0]['with']['ref'], '${{ github.sha }}')
+        download = publisher['steps'][1]
+        self.assertIn('"$GITHUB_RUN_ID"', download['run'])
+        self.assertEqual(download['env']['EXE_ARTIFACT'], '${{ needs.build.outputs.artifact }}')
+        attach = publisher['steps'][-1]
+        self.assertLess(attach['run'].index('sha256sum --check --strict'), attach['run'].index('release_assets.py publish'))
+        self.assertEqual(attach['env']['EXE_SHA256'], '${{ needs.build.outputs.sha256 }}')
+        transfer = next(step for step in steps if step.get('name') == 'Transfer verified EXE to the publisher')
+        self.assertEqual(transfer['if'], "github.event_name == 'release'")
+        self.assertEqual(transfer['with']['retention-days'], '1')
         artifact=next(s for s in steps if s.get('with',{}).get('archive')=='false')
+        self.assertEqual(artifact['if'], "github.event_name == 'workflow_dispatch'")
         self.assertIn('steps.output.outputs.filename',artifact['with']['path'])
         verify=next(i for i,s in enumerate(steps) if 'tools/verify.py' in s.get('run',''))
         upload=steps.index(artifact);self.assertLess(verify,upload)

@@ -82,7 +82,7 @@ RFC 10028 revised dynamic multicast group ID allocations for MADCAP, source-spec
 
 Enter an IPv6 CIDR such as **2026:1015:abcd::/48**, then a **Target subnet prefix length** such as **64** without a slash. Source and target prefix lengths range from 0 to 128. The target prefix must be at least as long as the source prefix. Click Calculate or press Enter in either input. Uppercase hexadecimal is normalized to lowercase; host bits are normalized to the containing network.
 
-The summary contains the network range, subnet count, addresses per subnet and additional subnet bits. IPv6 has no broadcast address; the last address is the maximum address in the range. Address capacity is a mathematical count, not an assignable-host guarantee. Review address-use guidance before deployment.
+The summary contains the network range, subnet count, addresses per subnet and additional subnet bits. IPv6 has no broadcast address; the last address is the maximum address in the range. Address capacity is a mathematical count. Verify actual allocation, public routability and device configuration against your network design before deployment.
 
 ## Browse, select and locate
 
@@ -98,11 +98,11 @@ Export all subnets or an index range to TXT or Excel (XLSX). A worksheet support
 
 ## Calculation plans and drag-and-drop
 
-Save the last successful calculation, name, notes, page size, current page, range, page selection and active main page as JSON. Use Ctrl+S, Ctrl+Shift+S for Save As or Ctrl+O to open. Recalculate edited parameters before saving.
+Save the last successful calculation, plan name (up to 80 characters), notes (up to 2,000 characters), page size, current page, range, page selection and active main page as JSON. Use Ctrl+S, Ctrl+Shift+S for Save As or Ctrl+O to open. Recalculate edited parameters before saving. Calculation plans omit large subnet lists, Address Tools and Subnet List inputs and results, and the theme preference. Use the Subnet List import for standalone CIDR lists.
 
 Drop one local .json plan anywhere in the main window, including inputs and tables. Validation precedes any replacement. Save, Discard or Cancel protects unsaved work; otherwise confirm replacement. The file is checked again after confirmation. Invalid files and cancellation preserve current work. Source files are not modified by importing, and no extra calculation or export action is triggered beyond restoring the saved calculation/view.
 
-Multiple files, folders, remote links and unsupported formats are rejected. TXT/CIDR lists use Subnet List's Import icon. Finish or cancel background work before dropping a plan. Windows may block Explorer drops into an elevated application; use Open Plan in that case.
+Multiple files, folders, network links, network share paths and unsupported formats are rejected. TXT/CIDR lists use Subnet List's Import icon. Finish or cancel background work before dropping a plan. Windows may block Explorer drops into an elevated application; use Open Plan in that case.
 
 ## Address tools
 
@@ -126,7 +126,7 @@ Aggregation removes duplicate and covered networks and merges only precisely rep
 
 ## Language, themes and help
 
-The upper-right icons are **Language → Theme → About**. The globe menu offers Simplified Chinese, Traditional Chinese and English. It displays all three language names in the current interface language and shows a check mark next to the active language. Switching is immediate and preserves inputs, results, pages, selections, location highlighting and list/planning state. The language preference is saved for the next launch. Names you enter, notes, paths, input text and original third-party licenses retain their original text.
+The upper-right icons are **Language → Theme → About**. The globe menu offers Simplified Chinese, Traditional Chinese and English. It displays all three language names in the current interface language and shows a check mark next to the active language. Switching is immediate and preserves inputs, results, pages, selections, location highlighting and list/planning state. Background tasks display completion status in the active language. The language preference is saved for the next launch. If saving fails, the app displays a warning and the language change still takes effect for this session. Names you enter, notes, paths, input text and original third-party licenses retain their original text.
 
 The moon/sun icon or Ctrl+Shift+T switches Light/Dark and remembers the theme. F1 opens the reusable non-modal About window with information, this guide, third-party licenses and legal information. Esc closes dialogs. No Internet connection is required for calculation, switching languages or reading bundled documents.
 
@@ -239,7 +239,7 @@ Select entirely free, partially occupied, fully occupied, conflicting or all can
 
 ## Input and containing network
 
-In Batch Availability, “Input” retains your text and “containing network” shows the normalized CIDR. These labels do not indicate sorting or a range. For example, `2026:1051:3000:311a::/61` belongs to `2026:1051:3000:3118::/61`: the last three host bits are cleared; the fourth group spans `3118` through `311f`. Candidate records remain in input order.
+In Batch Availability, “Input” retains your text and “containing network” shows the normalized CIDR. These labels do not indicate sorting or a range. For example, `2026:1051:3000:311a::/61` belongs to `2026:1051:3000:3118::/61`: the low three bits of the fourth hextet are cleared; the fourth group spans `3118` through `311f`. Candidate records remain in input order.
 
 ## Copy address tool results
 

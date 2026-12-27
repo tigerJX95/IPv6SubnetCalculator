@@ -134,6 +134,40 @@ class I18nTests(unittest.TestCase):
             dialog.close()
             dialog.deleteLater()
 
+    def test_native_widget_hints_follow_initial_and_live_language(self):
+        from core.site_prefixes import compare_site_prefixes
+        from ui.list_inspection_dialog import BatchAvailabilityPanel
+        from ui.site_assignment_dialog import SiteAssignmentDialog
+
+        self.switch('en_US')
+        window = MainWindow()
+        batch = BatchAvailabilityPanel(window.subnet_list_page, '')
+        comparison = compare_site_prefixes('2001:db8::/48')
+        assignment = SiteAssignmentDialog(window, comparison, '', window.clipboard)
+        labels = (
+            ('en_US', 'Ctrl+click to select multiple rows', 'Select by the index',
+             'Candidate number for details', 'Page and tool navigation', 'Site prefix assignment table'),
+            ('zh_TW', '按住 Ctrl 可選取多筆', '按有效候選的輸入順序選擇',
+             '檢視詳細資料的候選序號', '頁面與工具導覽', '站點前綴分配表'),
+            ('zh_CN', 'Ctrl+单击多选', '按有效候选的输入顺序选择',
+             '查看详情的候选序号', '页面与工具导航', '站点前缀分配表'),
+        )
+        try:
+            for language, results, candidate, detail, nav, site in (*labels, labels[0]):
+                with self.subTest(language=language):
+                    if self.app.language_manager.name != language:
+                        self.app.language_manager.apply(language, persist=False)
+                    QApplication.processEvents()
+                    self.assertIn(results, window.results_page.table.toolTip())
+                    self.assertIn(candidate, batch.detail_index.toolTip())
+                    self.assertEqual(detail, batch.detail_index.accessibleName())
+                    self.assertEqual(nav, window.navigation.tree.accessibleName())
+                    self.assertEqual(site, assignment.table.accessibleName())
+        finally:
+            assignment.deleteLater()
+            batch.deleteLater()
+            window.deleteLater()
+
     def test_selection_paging_location_and_calculation_identity_preserved(self):
         page=self.window.results_page
         page.locator_mode_combo.setCurrentIndex(3);page.locator_input.setText('190-210');page.locate()

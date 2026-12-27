@@ -132,6 +132,18 @@ class QRadioButton(Localized,W.QRadioButton):
     def setText(self,value):self._bind('setText',value)
 
 
+class QSpinBox(Localized, W.QSpinBox):
+    pass
+
+
+class QTableView(Localized, W.QTableView):
+    pass
+
+
+class QTreeWidget(Localized, W.QTreeWidget):
+    pass
+
+
 class QDialog(Localized,W.QDialog):pass
 class QMainWindow(Localized,W.QMainWindow):pass
 class QToolButton(Localized,W.QToolButton):

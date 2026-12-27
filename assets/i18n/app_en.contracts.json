@@ -544,6 +544,15 @@
     },
     {
       "context": "App",
+      "source": "IPv6 占位前缀",
+      "source_sha256": "cf03f9ced4c3a4c97fc78fbfee64516430074be52d3e00b4474236a858cb68fd",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "IPv6 双网段关系分析",
       "source_sha256": "355ad297888eb420be24dc170a366ab2c6b8a94d4157addc51a30dfeba63ce35",
       "protected_tokens": [],
@@ -8573,8 +8582,8 @@
     },
     {
       "context": "App",
-      "source": "用于丢弃流量等规定用途，不应当作普通互联地址使用。",
-      "source_sha256": "f0cd44e4a7a0b5ea17abc3eb029ae38e12a51671cadf0885c5136834a7cf482d",
+      "source": "用于 RFC 9780 定义的协议封装等用途，不应作为实际终端地址分配。",
+      "source_sha256": "81499b21599dd505acf2d99b20f726369032a58d6fe8ecd4aa8d90a385ffac32",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8582,8 +8591,8 @@
     },
     {
       "context": "App",
-      "source": "用于协议规定的虚拟用途，不应作为实际终端地址分配。",
-      "source_sha256": "6427218f1f3c5be98d458f793a09a3d2a285ae22522af019da0890131e3f3af6",
+      "source": "用于丢弃流量等规定用途，不应当作普通互联地址使用。",
+      "source_sha256": "f0cd44e4a7a0b5ea17abc3eb029ae38e12a51671cadf0885c5136834a7cf482d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8627,8 +8636,8 @@
     },
     {
       "context": "App",
-      "source": "用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 对应策略项的默认地址选择优先级从 35 降至 20。",
-      "source_sha256": "e3f39fcd7ded25767cbc9678cb4382a17fb4569e61b6013f60d07f2c6104c48d",
+      "source": "用于在软件接口中表示 IPv4 地址。RFC 10076 将 IPv4 映射地址策略项的默认地址选择优先级从 35 降至 20。",
+      "source_sha256": "81cc5788f8a58b4f10e109285cf838cc380202f60af629bf135f5f276626ac4e",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -9853,15 +9862,6 @@
       "context": "App",
       "source": "范围转换报告已复制。",
       "source_sha256": "9d66c449b985dbf523415c1004896b929daec8b2fb7ec7372997876d3f1c86bd",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
-      "source": "虚拟示例前缀",
-      "source_sha256": "751724c9178d8f19c13a2578bf3036eab96cf66619462d11e6faede188c92ba1",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

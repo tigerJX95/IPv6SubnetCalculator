@@ -39,7 +39,7 @@ class SecurityCheckTests(unittest.TestCase):
         code,result=self.run_case(0)
         self.assertEqual(code,0)
         self.assertEqual(result['checks'],{'dependency_locks':'passed','qt_native':'passed','bandit':'passed','dependencies':'passed'})
-        self.assertIs(result['qt_all_patched'],True)
+        self.assertIs(result['qt_all_patched'],False)
         self.assertEqual(result['codeql'],'not_run_locally')
 
     def test_native_and_lock_failures_cannot_be_hidden_by_successful_scanners(self):

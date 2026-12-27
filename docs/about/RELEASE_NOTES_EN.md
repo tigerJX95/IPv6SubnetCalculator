@@ -1,5 +1,11 @@
 # Release Notes
 
+## V1.47 Localization and plan import fixes
+
+- Fixed untranslated hints and accessible names in the subnet results table, batch candidate selector, navigation tree and site prefix assignment table. Corrected offline help, menu labels and IPv6 terminology.
+- Drag-and-drop checks the path type before opening a calculation plan. It accepts local JSON plans and shows a message when a network path is dropped.
+- Windows EXE builds and verification run with read-only access. A separate publishing job checks the EXE SHA-256 before attaching it to a Release.
+
 ## V1.46 Traditional Chinese and multicast guidance
 
 - Added Traditional Chinese to the interface, offline help, dialogs and export headers. The selected language takes effect immediately and is restored at the next launch.
@@ -9,12 +15,5 @@
 
 - Export site prefix assignments to Excel (.xlsx) with filterable columns and a frozen header. Site IDs retain leading zeros and CIDRs remain text.
 - Swap the baseline and comparison projects to run the review again with their roles reversed. The refreshed report can be copied or saved.
-
-## V1.44 Site prefix assignment and project review · 2026-12-10
-
-- Added Project change review to the Subnet List lookup window. Compare two planning project JSON files to see changes to the parent network, target prefix and requested count, along with added or removed CIDR entries and changes in address coverage. Copy the report or save it as TXT.
-- After comparing site prefixes under Address Tools → Planning and ULA, select a prefix length and enter site names or IDs. The table assigns aligned free prefixes in input order, using occupied ranges copied from Subnet List.
-- See the remaining capacity or the exact shortfall. Copy the table or save a TXT report. Plain CIDRs can also be copied or saved separately for reimport.
-- Corrected the V1.42 date to 2026-12-07 in the English and Chinese update histories, including the copies bundled with the app. The sidebar defaults to expanded, remembers manual choices and can still collapse automatically in narrow windows.
 
 [View full update history](https://github.com/tigerJX95/IPv6SubnetCalculator/blob/main/docs/HISTORY_EN.md)
