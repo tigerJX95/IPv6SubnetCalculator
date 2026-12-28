@@ -29,6 +29,9 @@ from services.language_service import display
 from core.ipv6_core import (InputError, calculate, validate_ipv6_address,
                             validate_subnet_index, subnet_at_index)
 from core.address_range import range_to_cidrs
+from core.export_estimate import (CONFIRM_ROWS, WARN_ROWS, TYPE_CONFIRM_ROWS,
+                                  estimate_export_range, exceeds_file_limit, format_size_range)
+from core.subnet_export import XLSX_MAX_RECORDS
 from core.subnet_tools import (MAX_COPY_RECORDS, validate_copy_range, subnet_range_text,
                                 adjacent_subnet_index)
 from ui.widgets import IconButton, value_label, FeedbackLabel
@@ -339,10 +342,11 @@ class SubnetDetailDialog(AppDialog):
 
 
 class ExportRangeDialog(AppDialog):
-    def __init__(self, total, parent=None):
+    def __init__(self, total, parent=None, *, result=None):
         super().__init__(tx('选择子网导出范围'), parent)
         self.total, self.span = total, None
-        self.resize(640, 320)
+        self.subnets = result
+        self.resize(680, 412)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(22, 20, 22, 16)
         layout.setSpacing(12)
@@ -351,7 +355,6 @@ class ExportRangeDialog(AppDialog):
         layout.addWidget(summary)
         self.all_radio = QRadioButton(tx('导出全部子网'))
         self.range_radio = QRadioButton(tx('按序号范围导出（包含起止项）'))
-        self.all_radio.setChecked(True)
         layout.addWidget(self.all_radio)
         layout.addWidget(self.range_radio)
         form = QFormLayout()
@@ -373,6 +376,9 @@ class ExportRangeDialog(AppDialog):
         layout.addWidget(self.input_feedback)
         self.range_radio.toggled.connect(self.start_input.setEnabled)
         self.range_radio.toggled.connect(self.end_input.setEnabled)
+        self.estimate_label = QLabel()
+        self.estimate_label.setWordWrap(True)
+        layout.addWidget(self.estimate_label)
         actions = QHBoxLayout()
         actions.addStretch()
         self.confirm_button = IconButton('confirm_small', tx('确认导出范围（Enter）'))
@@ -382,26 +388,113 @@ class ExportRangeDialog(AppDialog):
         actions.addWidget(self.confirm_button)
         actions.addWidget(cancel)
         layout.addLayout(actions)
+        self.range_radio.toggled.connect(self.refresh_estimate)
+        self.start_input.textChanged.connect(self.refresh_estimate)
+        self.end_input.textChanged.connect(self.refresh_estimate)
+        if total > CONFIRM_ROWS:
+            self.range_radio.setChecked(True)
+        else:
+            self.all_radio.setChecked(True)
+            self.refresh_estimate()
+
+    def selected_span(self):
+        if self.all_radio.isChecked():
+            return 1, self.total
+        first = validate_subnet_index(self.start_input.text(), self.total)
+        last = validate_subnet_index(self.end_input.text(), self.total)
+        if last < first:
+            raise InputError(tx('结束序号不能小于起始序号。'))
+        return first, last
+
+    def refresh_estimate(self, *_):
+        self.estimate_label.clear()
+        self.input_feedback.hide()
+        self.confirm_button.setEnabled(True)
+        try:
+            start, end = self.selected_span()
+        except InputError as exc:
+            self.input_feedback.set_message(exc.args[0], 'error')
+            self.input_feedback.show()
+            return
+        count = end - start + 1
+        if exceeds_file_limit(count, self.subnets.target_prefix if self.subnets else 0):
+            self.confirm_button.setEnabled(False)
+            self.input_feedback.set_message(tx('所选范围超出单个文件可支持的大小，请缩小范围。'), 'error')
+            self.input_feedback.show()
+            return
+
+        if self.subnets is None:
+            self.estimate_label.setText(tx('本次选中 {0:,} 个子网。', count))
+            return
+
+        def size(fmt):
+            bounds = estimate_export_range(self.subnets.network, self.subnets.target_prefix, fmt, count, start - 1)
+            return format_size_range(*bounds)
+
+        if count > XLSX_MAX_RECORDS:
+            preview = tx('已选 {0:,} 条。预计 TXT 大小 {1}，超出 Excel 单表上限。', count, size('txt'))
+        else:
+            preview = tx('已选 {0:,} 条。预计文件大小为 TXT {1}，Excel {2}。', count, size('txt'), size('xlsx'))
+        self.estimate_label.setText(preview)
+        if count > WARN_ROWS:
+            warning = tx('超大范围导出会长时间占用处理器和磁盘。建议缩小范围或分批导出。')
+            if count > TYPE_CONFIRM_ROWS:
+                warning += '\n' + tx('开始前还需输入确认文字。')
+            self.input_feedback.set_message(warning, 'error')
+            self.input_feedback.show()
 
     def confirm(self):
-        for field in (self.start_input,self.end_input):clear_invalid(field)
+        if not self.confirm_button.isEnabled():
+            return
+        for field in (self.start_input, self.end_input):
+            clear_invalid(field)
         try:
-            if self.all_radio.isChecked():
-                span = (1, self.total)
-            else:
-                first = validate_subnet_index(self.start_input.text(), self.total)
-                last = validate_subnet_index(self.end_input.text(), self.total)
-                if last < first:
-                    raise InputError(tx('结束序号不能小于起始序号。'))
-                span = (first, last)
+            span = self.selected_span()
         except InputError as exc:
-            for field in (self.start_input,self.end_input):mark_invalid(field,str(exc))
-            self.input_feedback.set_message(str(exc),'error')
+            for field in (self.start_input, self.end_input):
+                mark_invalid(field, exc.args[0])
+            self.input_feedback.set_message(exc.args[0], 'error')
             self.input_feedback.show()
-            QMessageBox.warning(self, tx('导出范围错误'), str(exc))
+            QMessageBox.warning(self, tx('导出范围错误'), exc.args[0])
             return
         self.span = span
         self.accept()
+
+
+class LargeExportDialog(AppDialog):
+    """Require an explicit, language-independent acknowledgement for this export."""
+    TOKEN = 'EXPORT'
+
+    def __init__(self, start, end, size, parent=None):
+        super().__init__(tx('确认超大范围导出'), parent)
+        self.resize(620, 255)
+        layout = QVBoxLayout(self)
+        warning = FeedbackLabel()
+        warning.set_message(tx('将导出序号 {0:,}～{1:,}，共 {2:,} 条，预计占用 {3}。此操作可能长时间占用处理器和磁盘。',
+                               start, end, end - start + 1, size), 'error')
+        layout.addWidget(warning)
+        prompt = tx('如要继续，请输入大写的 {0}。', self.TOKEN)
+        layout.addWidget(QLabel(prompt))
+        self.entry = QLineEdit()
+        self.entry.setAccessibleName(prompt)
+        layout.addWidget(self.entry)
+        buttons = QHBoxLayout()
+        buttons.addStretch()
+        self.confirm_button = IconButton('confirm_small', tx('确认导出'))
+        self.confirm_button.setEnabled(False)
+        self.entry.textChanged.connect(lambda value: self.confirm_button.setEnabled(value == self.TOKEN))
+        self.entry.returnPressed.connect(self.confirm_button.click)
+        self.confirm_button.clicked.connect(self.accept)
+        cancel = IconButton('close_small', tx('取消（Esc）'))
+        cancel.clicked.connect(self.reject)
+        buttons.addWidget(self.confirm_button)
+        buttons.addWidget(cancel)
+        layout.addLayout(buttons)
+        self.entry.setFocus()
+
+    def accept(self):
+        if self.entry.text() == self.TOKEN:
+            super().accept()
 
 
 class ExportProgressDialog(AppDialog):

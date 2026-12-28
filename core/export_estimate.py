@@ -24,6 +24,15 @@ from .ipv6_core import validate_subnet_parameters
 
 GIB = 1024 ** 3
 MIB = 1024 ** 2
+CONFIRM_ROWS = 100_000
+WARN_ROWS = 10_000_000
+TYPE_CONFIRM_ROWS = 100_000_000
+MAX_FILE_BYTES = (1 << 63) - 1
+
+
+def exceeds_file_limit(count: int, prefix: int) -> bool:
+    """Even the shortest TXT line needs ::, a slash, the prefix and LF."""
+    return count * (4 + len(str(prefix))) > MAX_FILE_BYTES
 
 
 def estimate_export_range(network: IPv6Network, prefix: int, fmt: str, count: int, start_index: int = 0) -> tuple[int, int]:
@@ -47,11 +56,17 @@ def estimate_export_range(network: IPv6Network, prefix: int, fmt: str, count: in
         # XLSX 使用压缩的 XML 内容，压缩比例受数据影响。
         # 采用较宽的区间，避免将压缩后容量误认为精确值。
         raw = count * (average + 105)
-        lower = int(raw * 0.2)
-        upper = int(raw * 1.1) + 65536
+        # Repeated XML tags compress well. Include the fixed ZIP members even
+        # for a one-row workbook and leave room for long, text-only indices.
+        lower = 1024 + int(raw * 0.05)
+        upper = 4096 + int(raw * 0.30)
     return max(0, lower), max(lower, upper)
 
 
 def format_size_range(low: int, high: int) -> str:
+    if high < 1024:
+        return tx('{0:,}～{1:,} B', low, high)
+    if high < 256 * 1024:
+        return tx('{0:,.2f}～{1:,.2f} KiB', low / 1024, high / 1024)
     unit, divisor = ('GiB', GIB) if high >= GIB else ('MiB', MIB)
     return tx('{0:,.2f}～{1:,.2f} {2}', low / divisor, high / divisor, unit)

@@ -129,13 +129,17 @@ def validate_list_text(text, *, allow_empty=False, limit_message=None):
 def parse_subnet_records(text, *, stop=None, allow_empty=False):
     _check_stop(stop)
     records = []
+    # Scoped to this bounded input. Keep each row and its original line number.
+    parsed = {}
     for line, value in validate_list_text(text, allow_empty=allow_empty):
         _check_stop(stop)
         try:
             if len(value) > 200:
                 raise InputError(tx('单条网段不能超过 200 个字符。'))
-            result = calculate(value, '128', preview_limit=0)
-            record = ListRecord(line, value, result.network, result.normalized)
+            if value not in parsed:
+                result = calculate(value, '128', preview_limit=0)
+                parsed[value] = result.network, result.normalized
+            record = ListRecord(line, value, *parsed[value])
         except InputError as exc:
             record = ListRecord(line, value, error=str(exc))
         records.append(record)

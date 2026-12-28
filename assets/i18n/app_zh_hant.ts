@@ -5314,6 +5314,62 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
       <source>此链路本地组播范围供邻居发现使用，由单播或任播地址的低 24 位确定。RFC 10028 将对应的动态组 ID 范围列为请求节点用途。</source>
       <translation>此鏈路本地多播範圍用於鄰居探索，由單播或任播位址的低 24 位元決定。RFC 10028 將相應的動態多播群組識別碼（Group ID）範圍列為請求節點多播用途。</translation>
     </message>
+    <message>
+      <source>{0:,}～{1:,} B</source>
+      <translation>{0:,}～{1:,} B</translation>
+    </message>
+    <message>
+      <source>{0:,.2f}～{1:,.2f} KiB</source>
+      <translation>{0:,.2f}～{1:,.2f} KiB</translation>
+    </message>
+    <message>
+      <source>如要继续，请输入大写的 {0}。</source>
+      <translation>若要繼續，請輸入大寫的 {0}。</translation>
+    </message>
+    <message>
+      <source>已选 {0:,} 条。预计 TXT 大小 {1}，超出 Excel 单表上限。</source>
+      <translation>已選取 {0:,} 筆。預估 TXT 檔案大小為 {1}，筆數超過 Excel 單一工作表的上限。</translation>
+    </message>
+    <message>
+      <source>已选 {0:,} 条。预计文件大小为 TXT {1}，Excel {2}。</source>
+      <translation>已選取 {0:,} 筆。預估檔案大小為 TXT {1}，Excel {2}。</translation>
+    </message>
+    <message>
+      <source>超大范围导出会长时间占用处理器和磁盘。建议缩小范围或分批导出。</source>
+      <translation>匯出大量資料會長時間占用處理器與磁碟。建議縮小範圍或分批匯出。</translation>
+    </message>
+    <message>
+      <source>确认超大范围导出</source>
+      <translation>確認匯出大量資料</translation>
+    </message>
+    <message>
+      <source>将导出序号 {0:,}～{1:,}，共 {2:,} 条，预计占用 {3}。此操作可能长时间占用处理器和磁盘。</source>
+      <translation>將匯出序號 {0:,}～{1:,}，共 {2:,} 筆，預估占用 {3}。此操作可能長時間占用處理器與磁碟。</translation>
+    </message>
+    <message>
+      <source>所选范围超出单个文件可支持的大小，请缩小范围。</source>
+      <translation>所選範圍超過單一檔案可支援的大小，請縮小範圍。</translation>
+    </message>
+    <message>
+      <source>本次选中 {0:,} 个子网。</source>
+      <translation>已選取 {0:,} 個子網。</translation>
+    </message>
+    <message>
+      <source>开始前还需输入确认文字。</source>
+      <translation>開始前還需輸入確認文字。</translation>
+    </message>
+    <message>
+      <source>磁盘空间不足</source>
+      <translation>磁碟空間不足</translation>
+    </message>
+    <message>
+      <source>可用空间低于预计文件大小的下限（预计范围 {0}）。请缩小导出范围或更换保存位置。</source>
+      <translation>可用空間低於預估檔案大小的下限（預估範圍 {0}）。請縮小匯出範圍或更換儲存位置。</translation>
+    </message>
+    <message>
+      <source>无法核实目标磁盘的可用空间。请更换保存位置或将范围缩小至 {0:,} 条以内。</source>
+      <translation>無法確認目標磁碟的可用空間。請更換儲存位置或將範圍縮小至 {0:,} 筆以內。</translation>
+    </message>
   </context>
   <context>
     <name>Export</name>

@@ -57,7 +57,7 @@ def subnet_at(network: IPv6Network, target_prefix: int, index: int) -> IPv6Netwo
     if isinstance(index, bool) or not isinstance(index, int) or not 0 <= index < total:
         raise IndexError(tx('子网序号超出范围'))
     step = 1 << (128 - target_prefix)
-    return IPv6Network((IPv6Address(int(network.network_address) + index * step), target_prefix))
+    return IPv6Network((int(network.network_address) + index * step, target_prefix))
 
 
 def page_subnets(network: IPv6Network, target_prefix: int, page: int, page_size: int) -> list[tuple[int, str]]:
@@ -70,22 +70,43 @@ def page_subnets(network: IPv6Network, target_prefix: int, page: int, page_size:
     begin = (page - 1) * page_size
     if begin >= total:
         raise ValueError(tx('页码超出范围'))
-    return [(i + 1, str(subnet_at(network, target_prefix, i))) for i in range(begin, min(begin + page_size, total))]
+    count = min(page_size, total - begin)
+    return list(enumerate(_iter_subnets(network, target_prefix, count, None, begin), begin + 1))
 
 
 def _iter_subnets(network: IPv6Network, target_prefix: int, total: int, stop: Event | None, start_index: int = 0) -> Iterator[str]:
-    first = int(network.network_address)
     step = 1 << (128 - target_prefix)
-    for i in range(total):
+    first = int(network.network_address) + start_index * step
+    suffix = f'/{target_prefix}'
+    # The lowest hextet containing prefix bits varies fastest. Its trailing
+    # groups are all zero. While it stays nonzero, the compressed zero runs
+    # stay identical until a carry changes a higher group.
+    shift = (128 - target_prefix) // 16 * 16
+    previous_block = None
+    # Validated bounds and a subnet-sized step guarantee network alignment.
+    for address in range(first, first + total * step, step):
         if stop is not None and stop.is_set():
             raise ExportCancelled()
-        yield str(IPv6Network((IPv6Address(first + (start_index + i) * step), target_prefix)))
+        block, word = divmod(address >> shift, 1 << 16)
+        # Let ipaddress handle zero-run changes and IPv4-mapped notation.
+        if not word or address >> 32 == 0xffff:
+            yield str(IPv6Address(address)) + suffix
+            continue
+        if block != previous_block:
+            # This is always the last nonzero hextet in standard IPv6 text.
+            left, _, right = str(IPv6Address(address)).rpartition(f'{word:x}')
+            tail = right + suffix
+            previous_block = block
+        yield f'{left}{word:x}{tail}'
 
 
 def _write_txt(file, network, prefix, total, stop, progress, start_index=0):
+    rows = []
     for index, address in enumerate(_iter_subnets(network, prefix, total, stop, start_index), 1):
-        file.write((address + '\n').encode('utf-8'))
-        if index % BATCH_SIZE == 0 or index == total:
+        rows.append(address)
+        if len(rows) == BATCH_SIZE or index == total:
+            file.write(('\n'.join(rows) + '\n').encode('utf-8'))
+            rows.clear()
             progress(index, total)
 
 
@@ -106,13 +127,16 @@ def _write_xlsx(file, network, prefix, total, stop, progress, start_index=0, lab
             output.write(('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'
                           f'<col min="1" max="1" width="{index_width}" customWidth="1"/>'
                           f'<col min="2" max="2" width="48" customWidth="1"/></cols><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>{escape(labels.index_header)}</t></is></c><c r="B1" t="inlineStr"><is><t>{escape(labels.subnet_header)}</t></is></c></row>').encode())
+            rows = []
             for index, address in enumerate(_iter_subnets(network, prefix, total, stop, start_index), 1):
                 row = index + 1
                 number = index + start_index
                 index_cell = (f'<c r="A{row}" t="inlineStr"><is><t>{number}</t></is></c>'
                               if indices_as_text else f'<c r="A{row}"><v>{number}</v></c>')
-                output.write(f'<row r="{row}">{index_cell}<c r="B{row}" t="inlineStr"><is><t>{escape(address)}</t></is></c></row>'.encode())
-                if index % BATCH_SIZE == 0 or index == total:
+                rows.append(f'<row r="{row}">{index_cell}<c r="B{row}" t="inlineStr"><is><t>{escape(address)}</t></is></c></row>')
+                if len(rows) == BATCH_SIZE or index == total:
+                    output.write(''.join(rows).encode('utf-8'))
+                    rows.clear()
                     progress(index, total)
             output.write(b'</sheetData></worksheet>')
 

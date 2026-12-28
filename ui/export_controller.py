@@ -24,9 +24,10 @@ from pathlib import Path
 from ui.standard_dialogs import QFileDialog, QMessageBox
 from PyQt6.QtCore import QObject, pyqtSignal, QTimer
 from core.subnet_export import XLSX_MAX_RECORDS
-from core.export_estimate import estimate_export_range, format_size_range
+from core.export_estimate import (CONFIRM_ROWS, WARN_ROWS, TYPE_CONFIRM_ROWS, MAX_FILE_BYTES,
+                                  estimate_export_range, exceeds_file_limit, format_size_range)
 from core.formatting import determine_export_format
-from ui.dialogs import ExportRangeDialog, ExportProgressDialog
+from ui.dialogs import ExportRangeDialog, ExportProgressDialog, LargeExportDialog
 
 
 class ExportController(QObject):
@@ -43,11 +44,17 @@ class ExportController(QObject):
     def request_export(self, result):
         if result is None or self.service.busy:
             return
-        selector = ExportRangeDialog(result.subnet_count, self.window)
-        if selector.exec() != QDialog.DialogCode.Accepted:
-            return
-        start, end = selector.span
+        selector = ExportRangeDialog(result.subnet_count, self.window, result=result)
+        try:
+            if selector.exec() != QDialog.DialogCode.Accepted:
+                return
+            start, end = selector.span
+        finally:
+            selector.deleteLater()
         count = end-start+1
+        if exceeds_file_limit(count, result.target_prefix):
+            self._file_limit_warning()
+            return
         oversized = count > XLSX_MAX_RECORDS
         if oversized and not self._confirm(tx('超出 Excel 限制'),
                 tx('本次选中的 {0:,} 个子网超过 Excel 单工作表最多 {1:,} 条的限制。\n\n如需继续保存选定范围，只能使用 TXT 格式。是否继续？', count, XLSX_MAX_RECORDS)):
@@ -70,24 +77,61 @@ class ExportController(QObject):
             return
         lower, upper = estimate_export_range(result.network, result.target_prefix, fmt, count, start-1)
         disk_hint = format_size_range(lower, upper)
-        if count > 100_000 and not self._confirm(tx('确认导出'),
-                tx('将导出序号 {0:,}～{1:,}，共 {2:,} 个子网。\n预计占用磁盘空间约 {3}（范围估算）。\n实际大小取决于地址长度、压缩格式及文件内容。\n数据量较大，导出可能耗时较长。\n\n是否继续？', start, end, count, disk_hint)):
+        if lower > MAX_FILE_BYTES:
+            self._file_limit_warning()
             return
-        try:expected=capture_file(path)
-        except (OSError,ValueError) as exc:
+        if not self._check_space(path, count, lower, upper, disk_hint):
+            return
+        if count > TYPE_CONFIRM_ROWS:
+            dialog = LargeExportDialog(start, end, disk_hint, self.window)
+            try:
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return
+            finally:
+                dialog.deleteLater()
+        elif count > CONFIRM_ROWS:
+            message = tx('将导出序号 {0:,}～{1:,}，共 {2:,} 个子网。\n预计占用磁盘空间约 {3}（范围估算）。\n实际大小取决于地址长度、压缩格式及文件内容。\n数据量较大，导出可能耗时较长。\n\n是否继续？', start, end, count, disk_hint)
+            if count > WARN_ROWS:
+                if QMessageBox.warning(self.window, tx('确认超大范围导出'), message,
+                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                        QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
+                    return
+            elif not self._confirm(tx('确认导出'), message):
+                return
+        try:
+            expected = capture_file(path)
+        except (OSError, ValueError) as exc:
             from services.error_messages import describe_error
-            QMessageBox.warning(self.window,tx('保存目标错误'),describe_error(exc));return
+            QMessageBox.warning(self.window, tx('保存目标错误'), describe_error(exc))
+            return
         if expected.exists and not self._confirm(tx('覆盖确认'), tx('文件已存在，是否覆盖？\n{0}', path)):
             return
+        # Free space may have changed while the user reviewed the confirmations.
+        if count > CONFIRM_ROWS and not self._check_space(path, count, lower, upper, disk_hint, recheck=True):
+            return
+        self.start_export(path, fmt, result, start, end, expected=expected)
+
+    def _file_limit_warning(self):
+        QMessageBox.warning(self.window, tx('导出范围错误'), tx('所选范围超出单个文件可支持的大小，请缩小范围。'))
+
+    def _check_space(self, path, count, lower, upper, disk_hint, *, recheck=False):
         try:
             usage = shutil.disk_usage(path.parent)
-            reserve = max(256*1024**2, usage.total//100)
-            if upper+reserve > usage.free and not self._confirm(tx('磁盘空间提醒'),
-                    tx('可用空间约 {0:.2f} GiB。\n预计文件大小约 {1}，另需预留安全空间。\n磁盘空间可能不足，是否仍尝试导出？', usage.free / 1024 ** 3, disk_hint)):
-                return
         except OSError:
-            pass
-        self.start_export(path, fmt, result, start, end,expected=expected)
+            if count > CONFIRM_ROWS:
+                QMessageBox.warning(self.window, tx('磁盘空间提醒'),
+                    tx('无法核实目标磁盘的可用空间。请更换保存位置或将范围缩小至 {0:,} 条以内。', CONFIRM_ROWS))
+                return False
+            return True
+        if usage.free < lower:
+            QMessageBox.warning(self.window, tx('磁盘空间不足'),
+                tx('可用空间低于预计文件大小的下限（预计范围 {0}）。请缩小导出范围或更换保存位置。', disk_hint))
+            return False
+        reserve = max(256*1024**2, usage.total//100)
+        if not recheck and upper + reserve > usage.free:
+            return self._confirm(tx('磁盘空间提醒'),
+                tx('可用空间约 {0:.2f} GiB。\n预计文件大小约 {1}，另需预留安全空间。\n磁盘空间可能不足，是否仍尝试导出？', usage.free / 1024 ** 3, disk_hint))
+        return True
 
     def _confirm(self, title, text):
         return QMessageBox.question(self.window, title, text,
