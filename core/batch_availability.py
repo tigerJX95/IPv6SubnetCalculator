@@ -162,13 +162,19 @@ class BatchAvailability:
         headers = tuple(render(label) for label in (
             tx('候选序号'), tx('原始行号'), tx('原始输入'), tx('规范化网段'), tx('可用性'),
             tx('占用地址数'), tx('空闲地址数'), tx('重叠候选记录数（全部候选）'), tx('主机位规范化')))
+        # Resolve labels once per export, using the language at save time.
+        normalized_labels = (render(tx('否')), render(tx('是')))
+        statuses = {}
         rows = []
         for ordinal in ordinals:
             entry = self.entries[ordinal-1]
             record = entry.record
-            rows.append((ordinal, record.line, record.original, str(record.network), render(entry.status),
-                         entry.occupied, entry.available, entry.overlaps,
-                         render(tx('是') if record.normalized else tx('否'))))
+            available = entry.available
+            key = bool(entry.occupied), bool(available)
+            if key not in statuses:
+                statuses[key] = render(entry.status)
+            rows.append((ordinal, record.line, record.original, str(record.network), statuses[key],
+                         entry.occupied, available, entry.overlaps, normalized_labels[record.normalized]))
         return headers, tuple(rows)
 
     def range_as_csv(self, category, render=str, **filters):

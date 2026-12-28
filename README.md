@@ -1,12 +1,12 @@
 **简体中文** | [English](README_EN.md)
 
-# 🌐 IPv6 子网计算器 V1.47
+# 🌐 IPv6 子网计算器 V1.48
 
-## V1.47 三语界面修复与导入改进
+## V1.48 子网计算与批量导出提速
 
-- 修复英文和繁體中文界面中的简体残留，涉及子网结果表、批量候选序号、导航树和站点前缀分配表的提示或无障碍名称。校对离线帮助、菜单名称与 IPv6 专业术语。
-- 拖放计算方案时先检查路径类型。仅接受本地 JSON 方案，拖放网络路径时显示提示。
-- Windows EXE 在只读作业中构建和验证。自动追加 Release 附件前，独立发布作业重新核验 EXE 的 SHA-256。
+- 加快子网预览、按序号定位和结果翻页。连续生成子网时复用地址中不变的部分。
+- TXT 和 Excel 分批写入子网，缩短大范围导出的等待时间。保留完整序号，取消导出时原文件保持不变。
+- 加快含重复网段的清单检查，保留每条记录的原始行号和重复统计。批量导出候选网段时，按保存时的界面语言生成状态标签。
 
 [历史更新](docs/HISTORY.md)
 
@@ -150,7 +150,7 @@ IPv6SubnetCalculator 是一款适用于 Windows 的离线 IPv6 子网计算工�
 
 ## 📦 下载与使用
 
-从 GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest) 的 Assets 中直接下载 `IPv6SubnetCalculator_V1.47.exe`，下载后即可运行，无需另行配置运行环境。输入 IPv6 网络地址与目标前缀，点击计算图标；完成后自动切换到结果页。
+从 GitHub [Releases](https://github.com/tigerJX95/IPv6SubnetCalculator/releases/latest) 的 Assets 中直接下载 `IPv6SubnetCalculator_V1.48.exe`，下载后即可运行，无需另行配置运行环境。输入 IPv6 网络地址与目标前缀，点击计算图标；完成后自动切换到结果页。
 
 按 F1 或点击顶部“ⓘ”可查看内置帮助、许可原文与法律责任说明。
 

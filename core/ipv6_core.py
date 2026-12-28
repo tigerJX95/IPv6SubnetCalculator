@@ -112,13 +112,14 @@ def calculate(network_text: str, target_text: str, *, preview_limit: int = MAX_P
     if target_prefix < original_prefix:
         raise InputError(tx('目标子网前缀不能小于原始网络前缀。'), field="target")
     ip = validate_ipv6_address(addr)
-    net = IPv6Network((ip, original_prefix), strict=False)
+    # Passing an IPv6Address object here makes ipaddress format and reparse it.
+    net = IPv6Network((int(ip), original_prefix), strict=False)
     if isinstance(preview_limit, bool) or not isinstance(preview_limit, int) or not 0 <= preview_limit <= MAX_PREVIEW:
         raise ValueError(tx('preview_limit must be an integer from 0 to {0}', MAX_PREVIEW))
     count = 1 << (target_prefix - original_prefix)
     step = 1 << (128 - target_prefix)
     first = int(net.network_address)
-    preview = tuple(IPv6Network((IPv6Address(first + i * step), target_prefix)) for i in range(min(count, preview_limit)))
+    preview = tuple(IPv6Network((first + i * step, target_prefix)) for i in range(min(count, preview_limit)))
     return SubnetResult(net, target_prefix, ip != net.network_address, count, step, preview)
 
 
@@ -175,7 +176,7 @@ def subnet_at_index(network: IPv6Network, target_prefix: int, index: int) -> IPv
     if isinstance(index, bool) or not isinstance(index, int) or not 1 <= index <= total:
         raise InputError(tx('子网序号必须在 1～{0:,} 之间。', total))
     start = int(network.network_address) + (index - 1) * (1 << (128 - target_prefix))
-    return IPv6Network((IPv6Address(start), target_prefix))
+    return IPv6Network((start, target_prefix))
 
 
 def validate_subnet_index(text: str, total: int) -> int:
