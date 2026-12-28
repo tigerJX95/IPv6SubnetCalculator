@@ -7,6 +7,7 @@
 - Subnet previews, lookups by index and page changes are faster. Consecutive subnets reuse the parts of the address that stay the same.
 - TXT and Excel exports now write subnets in batches to speed up large exports. Index values retain their full precision, and cancelling an export leaves the original file intact.
 - Lists with duplicate subnets are faster to check. Each entry keeps its original line number, and duplicate counts are unchanged. Batch exports of candidate subnets reuse status labels in the language selected when saving.
+- When there are more than 100,000 subnets, the export dialog selects the first 1,000 by default. Size estimates update as you edit the range. Very large exports require extra confirmation. The app blocks exports when free space falls below the estimated minimum.
 
 ## V1.47 Localization and plan import fixes
 

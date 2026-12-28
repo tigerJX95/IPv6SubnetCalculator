@@ -1249,6 +1249,15 @@
     },
     {
       "context": "App",
+      "source": "{0:,.2f}～{1:,.2f} KiB",
+      "source_sha256": "28c7be22e2522248a258a37047a4e3d5d3fcfd4e9d7210f76a59a97859b46fd0",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "{0:,.2f}～{1:,.2f} {2}",
       "source_sha256": "f0f639784ec3c2c866eeeeb1aa53771548eb599541e8001b56231b95e2212994",
       "protected_tokens": [],
@@ -1269,6 +1278,15 @@
       "context": "App",
       "source": "{0:,} / {1:,} 项（{2:.2f}%）",
       "source_sha256": "3d940cfe6fd2c5585ff4057890da31260fb0c97a87992ae01e59211fc172eb20",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "{0:,}～{1:,} B",
+      "source_sha256": "909fde30495db625b7ef39f4a950b0d263014cc54993fae301721f9e06131e9a",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -3680,6 +3698,15 @@
     },
     {
       "context": "App",
+      "source": "可用空间低于预计文件大小的下限（预计范围 {0}）。请缩小导出范围或更换保存位置。",
+      "source_sha256": "7540ca8c97470fed98cb5d6df2fb10098ce7b86beb4f89f8e93cfeca8d722c40",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "可用空间约 {0:.2f} GiB。\n预计文件大小约 {1}，另需预留安全空间。\n磁盘空间可能不足，是否仍尝试导出？",
       "source_sha256": "5b06a47ba8d6b66616dad7395ff0dc72c51d45197192cfe68f86d90871502eb0",
       "protected_tokens": [],
@@ -4591,6 +4618,15 @@
     },
     {
       "context": "App",
+      "source": "如要继续，请输入大写的 {0}。",
+      "source_sha256": "8744f7e530cee59d177b7d819f7bc9e6d124c3c0c6bf4ff5dd7bc8d6b79894f0",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "子网序号",
       "source_sha256": "07c301cf710703ffdbfe27f9c99bbb3ccb2feea4bd7340d8987f79475002a06e",
       "protected_tokens": [],
@@ -5295,6 +5331,15 @@
     },
     {
       "context": "App",
+      "source": "将导出序号 {0:,}～{1:,}，共 {2:,} 条，预计占用 {3}。此操作可能长时间占用处理器和磁盘。",
+      "source_sha256": "c70f1b775b6050f5cd411d9065e7b62f1716657ec3f34fd38f2ba94c940a0bdd",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "将工具方案另存为新的 JSON 文件",
       "source_sha256": "f5473adaf6f9b92a4c346fe3766e3bc0bc317018429b567aa3dcf4d40ec9dcdf",
       "protected_tokens": [],
@@ -5739,6 +5784,24 @@
     },
     {
       "context": "App",
+      "source": "已选 {0:,} 条。预计 TXT 大小 {1}，超出 Excel 单表上限。",
+      "source_sha256": "6b739ceafc7489805b3ef3648872e35fbb7f367e48ff205dea37190b0911e5b3",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "已选 {0:,} 条。预计文件大小为 TXT {1}，Excel {2}。",
+      "source_sha256": "0d4338bce7cea955caea6bbf8c4590da6145d2b0220b2ef790d1f37c9de2d456",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "常用前缀",
       "source_sha256": "d364a76bec9727c00b0164c421dd2468a6f5f71fc00b692d333a03bff8d79226",
       "protected_tokens": [],
@@ -5822,6 +5885,15 @@
       "context": "App",
       "source": "建议数量：{0:,}",
       "source_sha256": "39c2eba39f56f8a86028605140cc17ee4563d11e2b0ce219d1fe6bb60acf1138",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "开始前还需输入确认文字。",
+      "source_sha256": "ac33a9ea37ede6130daf312f19d225c3ba869b7a5c6c30b4e6a589c9877464a9",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -6051,6 +6123,15 @@
       "context": "App",
       "source": "所选结果为空，没有可输出的 CIDR。",
       "source_sha256": "bb22bddb9472b0e64ae1bcf7b43e1535bc3dcb4ba47a0bb7d934b34642a598cb",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "所选范围超出单个文件可支持的大小，请缩小范围。",
+      "source_sha256": "0e0d4103e15e849c6222aec8f42c8129daa15d53fdfdee43b99943f9e269f379",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -7159,6 +7240,15 @@
     },
     {
       "context": "App",
+      "source": "无法核实目标磁盘的可用空间。请更换保存位置或将范围缩小至 {0:,} 条以内。",
+      "source_sha256": "4a03c5b64c663583e41f624d72f1ce0e06b810912881973e3008cfaeaa9b9af1",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "无法规划：",
       "source_sha256": "1bfdb8644fd0e0f3308e584e517423e1b97b8c132680962724e63aa1ff9af056",
       "protected_tokens": [],
@@ -7503,6 +7593,15 @@
       "context": "App",
       "source": "本次连续分配范围：{0} → {1}",
       "source_sha256": "87a8d1e13586dea0a4ecd4731f949b67c8afd2e1fae7b28293ffe8cbe721c57e",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "本次选中 {0:,} 个子网。",
+      "source_sha256": "c302e5c703395ce8965bbd498775e7439367d61c1e6adf68769329fe45507e7d",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8924,6 +9023,15 @@
     },
     {
       "context": "App",
+      "source": "确认超大范围导出",
+      "source_sha256": "380ec93976ff280b4dd87b0bda1188789a0d0329fe1629ff9c817c508bed6c71",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "磁盘上的工具方案已变化，请重新打开或另存。",
       "source_sha256": "bb90888b71bdf01e102980daa0bb9342316e914dbaf0d3506cd77508f264a7ad",
       "protected_tokens": [],
@@ -8935,6 +9043,15 @@
       "context": "App",
       "source": "磁盘上的方案已变化，请重新打开方案或另存为其他文件。",
       "source_sha256": "dd3ccbdc0904a97fbde933b3cebda0d0cf11137e89f4c9992011e9103279d8c4",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "磁盘空间不足",
+      "source_sha256": "a53a70aab1ebeb3527e6200f1fb6df1c94e2ba32a7a57e92579e0ef849897b75",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10744,6 +10861,15 @@
       "context": "App",
       "source": "超出 Excel 限制",
       "source_sha256": "04446eb27b7e7bc85e2b542841fe8bf7d4b04522726225ca7f76b32a9594c86c",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "超大范围导出会长时间占用处理器和磁盘。建议缩小范围或分批导出。",
+      "source_sha256": "2080b6a06a06523e879e59a0522815f16a0913f70d283389a7fc39c471e8b625",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

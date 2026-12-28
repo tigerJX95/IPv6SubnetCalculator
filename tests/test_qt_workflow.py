@@ -1477,9 +1477,14 @@ class QtWorkflowTests(unittest.TestCase):
         self.assertIn(f'{2**64:,}', QApplication.clipboard().text())
 
     def test_export_range_all_and_huge_indices(self):
-        dialog = ExportRangeDialog(2**128, self.window)
+        dialog = ExportRangeDialog(65536, self.window)
         dialog.confirm()
-        self.assertEqual(dialog.span, (1, 2**128))
+        self.assertEqual(dialog.span, (1, 65536))
+        dialog = ExportRangeDialog(2**128, self.window)
+        dialog.all_radio.setChecked(True)
+        dialog.confirm()
+        self.assertFalse(dialog.confirm_button.isEnabled())
+        self.assertIsNone(dialog.span)
         dialog = ExportRangeDialog(2**128, self.window)
         dialog.range_radio.setChecked(True)
         dialog.start_input.setText(str(2**128-1))
@@ -1662,7 +1667,7 @@ class QtWorkflowTests(unittest.TestCase):
         self.assertFalse(self.window.export_service.busy)
 
     def test_oversized_export_confirmation_can_cancel_before_file_selection(self):
-        result = calculate('::/0', '128', preview_limit=0)
+        result = calculate('::/0', '21', preview_limit=0)
         with patch('ui.export_controller.ExportRangeDialog') as selector, \
                 patch('ui.export_controller.QFileDialog.getSaveFileName') as save, \
                 patch.object(self.window.export_controller, '_confirm', return_value=False):

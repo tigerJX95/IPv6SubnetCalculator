@@ -94,7 +94,13 @@ Locate an IPv6 address, subnet index, address range or index range. Ranges inclu
 
 Copy selected subnets, the entire page, a bounded index range, exact statistics or the calculation summary using the relevant icons. Tooltips explain each action. Range copying is limited to 5,000 records per operation; export larger sets.
 
-Export all subnets or an index range to TXT or Excel (XLSX). A worksheet supports 1,048,575 data rows plus its header. Use TXT above this limit. Review size estimates and available space before very large exports. Cancelling removes incomplete temporary files and preserves an existing destination. When the export range includes an index with more than 15 digits, the index column is saved as text. Excel headers and the worksheet name use the interface language at export start. English output uses “No.” and “IPv6 Subnet” as column headers and “IPv6 Subnets” as the worksheet name. Simplified and Traditional Chinese use their respective localized labels. Switching languages during export does not change that file. TXT contains one CIDR per line. Addresses, selected ranges and exact index values are unchanged.
+On the Results page, choose all subnets or an inclusive index range. If there are more than 100,000 subnets, the first 1,000 are selected by default. Editing the range updates the selected count and the estimated TXT and Excel file sizes. Only the TXT estimate appears above the Excel row limit.
+
+- More than 100,000 selected rows require confirmation. Above 10,000,000 rows, a warning highlights CPU and disk usage. Above 100,000,000 rows, type `EXPORT` in uppercase to continue.
+- The app blocks exports that exceed the maximum size of a single file or when free space falls below the estimated minimum. If the app cannot check disk space, select another location or limit the export to 100,000 rows.
+- Actual size varies with address length and compression. You can export in batches or press Esc to cancel. The original file is replaced only after a successful write.
+
+A worksheet supports 1,048,575 data rows plus its header. Use TXT above this limit. Review size estimates and available space before very large exports. Cancelling removes incomplete temporary files and preserves an existing destination. When the export range includes an index with more than 15 digits, the index column is saved as text. Excel headers and the worksheet name use the interface language at export start. English output uses “No.” and “IPv6 Subnet” as column headers and “IPv6 Subnets” as the worksheet name. Simplified and Traditional Chinese use their respective localized labels. Switching languages during export does not change that file. TXT contains one CIDR per line. Addresses, selected ranges and exact index values are unchanged.
 
 ## Calculation plans and drag-and-drop
 

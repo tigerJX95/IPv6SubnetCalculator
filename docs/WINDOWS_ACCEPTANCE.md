@@ -1,3 +1,8 @@
+## V1.48 操作验收 / Operation checks
+
+- 将 `2001:db8::/32` 划分到 `/64`，检查导出默认选取 1～1,000。分别输入结束序号 100,000、100,001、10,000,001 和 100,000,001，核对容量估算、警告与确认级别。大范围测试请在确认时取消，无需写入大文件。 / Split `2001:db8::/32` into `/64` subnets. Verify the default range of 1–1,000. Try end indices 100,000, 100,001, 10,000,001 and 100,000,001. Check size estimates and warnings. Cancel large exports at confirmation.
+- 在空间充足的目标盘检查超过一亿条时输入小写 `export` 不能确认，大写 `EXPORT` 才启用确认按钮。按 Esc 退出。对 `::/0` 划分至 `/128`，检查无法导出全部且仍可选取末尾两条。 / On a drive with sufficient space, verify that only uppercase `EXPORT` enables confirmation above 100 million rows. Press Esc. For `::/0` split into `/128`, verify that exporting all is blocked and selecting the final two entries still works.
+
 ## V1.46 操作验收 / Operation checks
 
 - 安装或启动后打开地球菜单，在简体中文、繁體中文、English 之间切换。检查计算结果和输入保持原样，重启后恢复所选语言。/ Switch among all three languages and verify that inputs and results survive, and the selection persists after restarting.

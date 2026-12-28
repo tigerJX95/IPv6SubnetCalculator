@@ -5314,6 +5314,62 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
       <source>此链路本地组播范围供邻居发现使用，由单播或任播地址的低 24 位确定。RFC 10028 将对应的动态组 ID 范围列为请求节点用途。</source>
       <translation>Neighbor Discovery uses this link-local multicast range. Each solicited-node address incorporates the low-order 24 bits of a unicast or anycast address. RFC 10028 records the corresponding dynamic group ID range for solicited-node use.</translation>
     </message>
+    <message>
+      <source>{0:,}～{1:,} B</source>
+      <translation>{0:,}–{1:,} B</translation>
+    </message>
+    <message>
+      <source>{0:,.2f}～{1:,.2f} KiB</source>
+      <translation>{0:,.2f}–{1:,.2f} KiB</translation>
+    </message>
+    <message>
+      <source>如要继续，请输入大写的 {0}。</source>
+      <translation>To continue, type {0} in uppercase.</translation>
+    </message>
+    <message>
+      <source>已选 {0:,} 条。预计 TXT 大小 {1}，超出 Excel 单表上限。</source>
+      <translation>{0:,} rows selected. Estimated TXT size is {1}. This exceeds the row limit for one Excel worksheet.</translation>
+    </message>
+    <message>
+      <source>已选 {0:,} 条。预计文件大小为 TXT {1}，Excel {2}。</source>
+      <translation>{0:,} rows selected. Estimated file sizes are {1} for TXT and {2} for Excel.</translation>
+    </message>
+    <message>
+      <source>超大范围导出会长时间占用处理器和磁盘。建议缩小范围或分批导出。</source>
+      <translation>An export this large can keep the CPU and disk busy for a long time. Select a smaller range or export in batches.</translation>
+    </message>
+    <message>
+      <source>确认超大范围导出</source>
+      <translation>Confirm large export</translation>
+    </message>
+    <message>
+      <source>将导出序号 {0:,}～{1:,}，共 {2:,} 条，预计占用 {3}。此操作可能长时间占用处理器和磁盘。</source>
+      <translation>Exporting indices {0:,}–{1:,} ({2:,} rows) will use an estimated {3}. This may keep the CPU and disk busy for a long time.</translation>
+    </message>
+    <message>
+      <source>所选范围超出单个文件可支持的大小，请缩小范围。</source>
+      <translation>The selected range exceeds the maximum size of a single file. Select a smaller range.</translation>
+    </message>
+    <message>
+      <source>本次选中 {0:,} 个子网。</source>
+      <translation>{0:,} subnets selected.</translation>
+    </message>
+    <message>
+      <source>开始前还需输入确认文字。</source>
+      <translation>You will need to type a confirmation before the export starts.</translation>
+    </message>
+    <message>
+      <source>磁盘空间不足</source>
+      <translation>Insufficient disk space</translation>
+    </message>
+    <message>
+      <source>可用空间低于预计文件大小的下限（预计范围 {0}）。请缩小导出范围或更换保存位置。</source>
+      <translation>Free space is below the minimum estimated file size (estimated range {0}). Select a smaller range or a different destination.</translation>
+    </message>
+    <message>
+      <source>无法核实目标磁盘的可用空间。请更换保存位置或将范围缩小至 {0:,} 条以内。</source>
+      <translation>Unable to check free space on the destination drive. Choose a different location or select at most {0:,} rows.</translation>
+    </message>
   </context>
   <context>
     <name>Export</name>
