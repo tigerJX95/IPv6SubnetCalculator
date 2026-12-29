@@ -68,11 +68,11 @@
     </message>
     <message>
       <source>DNS-SD 服务注册协议任播地址</source>
-      <translation>DNS-SD 服務登錄協定任播位址</translation>
+      <translation>DNS-SD 服務註冊協定任播位址</translation>
     </message>
     <message>
       <source>用于发现 DNS-SD 服务注册协议的注册服务，不应用作普通地址池。</source>
-      <translation>用於尋找 DNS-SD 服務登錄協定的登錄服務，不應作為一般位址池。</translation>
+      <translation>用於尋找 DNS-SD 服務註冊協定的註冊服務，不應作為一般位址池。</translation>
     </message>
     <message>
       <source>AMT 自动组播隧道地址</source>
@@ -308,7 +308,7 @@
     </message>
     <message>
       <source>按序号范围导出（包含起止项）</source>
-      <translation>依序號範圍匯出（包含第一筆與最後一筆）</translation>
+      <translation>依序號範圍匯出（含起訖序號）</translation>
     </message>
     <message>
       <source>输入子网序号，最小为 1。</source>
@@ -316,7 +316,7 @@
     </message>
     <message>
       <source>最大为 {0:,}，包含此项。</source>
-      <translation>最大為 {0:,}，包含此項。</translation>
+      <translation>最大序號為 {0:,}（含）。</translation>
     </message>
     <message>
       <source>结束序号：</source>
@@ -1424,7 +1424,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>Excel 工作簿 (*.xlsx);;文本文件 (*.txt)</source>
-      <translation>Excel 工作簿 (*.xlsx);;文字檔案 (*.txt)</translation>
+      <translation>Excel 活頁簿 (*.xlsx);;文字檔案 (*.txt)</translation>
     </message>
     <message>
       <source>导出 IPv6 子网</source>
@@ -1946,7 +1946,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>适合内部 IPv6 网络及 VPN 站点互联，全球不可达，建议随机生成 ULA /48 前缀。支持 RFC 10076 的主机可依据接口地址或路由器通告识别已知本地前缀，并优先选择源和目的地址均匹配的 ULA 地址对。</source>
-      <translation>適用於內部 IPv6 網路和 VPN 站點互連，無法在全球網路上到達。建議隨機產生 ULA /48 前綴。支援 RFC 10076 的主機可依介面位址或路由器公告辨識已知的本地前綴，並優先選擇來源與目的位址皆符合政策的 ULA 位址配對。</translation>
+      <translation>適用於內部 IPv6 網路和 VPN 站點互連，無法在全球網路上到達。建議隨機產生 ULA /48 前綴。支援 RFC 10076 的主機可依介面位址或路由器通告辨識已知的本地前綴，並優先選擇來源與目的位址皆符合已知本地前綴的 ULA 位址配對。</translation>
     </message>
     <message>
       <source>信息</source>
@@ -1993,8 +1993,8 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
       <translation>非 ULA 位址（00fd 前綴）</translation>
     </message>
     <message>
-      <source>该地址以 00fd 开头，而 ULA 的本地分配范围以 fd00 开头；例如 fd:1000:: 实际为 00fd:1000::，并非 fd00:1000::。如用于内部网络，请核实是否输入有误；部署前可核对 IANA。</source>
-      <translation>該位址以 00fd 開頭，而 ULA 的本地分配範圍以 fd00 開頭；例如 fd:1000:: 實際為 00fd:1000::，並非 fd00:1000::。如用於內部網路，請查證是否輸入有誤；部署前可核對 IANA。</translation>
+      <source>该地址展开后的第一组为 00fd。本地分配的 ULA 属于 fd00::/8，首字节必须为 fd。例如 fd:1000:: 展开后以 00fd:1000 开头，与 fd00:1000:: 不同。如用于内部网络，请核实输入，部署前可核对 IANA 登记。</source>
+      <translation>此位址展開後的第一組為 00fd。本地分配的 ULA 位於 fd00::/8，第一個位元組必須為 fd。例如 fd:1000:: 展開後以 00fd:1000 開頭，與 fd00:1000:: 不同。如用於內部網路，請確認輸入內容，部署前可查閱 IANA 登記資料。</translation>
     </message>
     <message>
       <source>全球单播地址范围</source>
@@ -2786,7 +2786,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>保存有效去重 CIDR 为 TXT</source>
-      <translation>儲存有效去除重複項目 CIDR 為 TXT</translation>
+      <translation>將有效且不重複的 CIDR 儲存為 TXT</translation>
     </message>
     <message>
       <source>保存检查报告为 TXT</source>
@@ -2874,7 +2874,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>Excel 工作簿</source>
-      <translation>Excel 工作簿</translation>
+      <translation>Excel 活頁簿</translation>
     </message>
     <message>
       <source>ZIP 压缩文件</source>
@@ -3727,8 +3727,8 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
       <translation>檢視最後一個候選詳細資料</translation>
     </message>
     <message>
-      <source>序号：</source>
-      <translation>序號：</translation>
+      <source>原始序号：</source>
+      <translation>原始序號：</translation>
     </message>
     <message>
       <source>输入候选序号后按 Enter 或点击跳转按钮。</source>
@@ -3739,8 +3739,8 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
       <translation>跳轉到指定候選（Enter）</translation>
     </message>
     <message>
-      <source>共 {0:,} 项</source>
-      <translation>共 {0:,} 項</translation>
+      <source>匹配第 {0:,} / {1:,} 项</source>
+      <translation>符合第 {0:,} / {1:,} 筆</translation>
     </message>
     <message>
       <source>候选序号须为 1～{0:,} 的整数。</source>
@@ -4399,8 +4399,8 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
       <translation>只會產生區域名稱，不會查詢 DNS 或建立 PTR 記錄，也不代表已取得委派權限。</translation>
     </message>
     <message>
-      <source>依据 RFC 6052 第 3.1 节，该 IPv4 地址非全球可达，不应使用知名前缀进行实际部署。</source>
-      <translation>依據 RFC 6052 第 3.1 節，此 IPv4 位址無法從全球網路到達，實際部署時不應使用知名前綴。</translation>
+      <source>该 IPv4 地址非全球可达。依据 RFC 6052 第 3.1 节，实际部署时不得使用知名前缀表示该地址。</source>
+      <translation>此 IPv4 位址無法從全球網路到達。依據 RFC 6052 第 3.1 節，實際部署時不得使用知名前綴來表示此位址。</translation>
     </message>
     <message>
       <source>保存前缀需求规划报告为 TXT</source>
@@ -4456,7 +4456,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>按 RFC 3596 生成区域名，最多 8 个；纯清单可复制或保存为 TXT。</source>
-      <translation>按 RFC 3596 產生區網域名稱，最多 8 個；純清單可複製或儲存為 TXT。</translation>
+      <translation>依 RFC 3596 產生最多 8 個反向 DNS 區域名稱。可複製清單或儲存為 TXT。</translation>
     </message>
     <message>
       <source>按需求反推父前缀</source>
@@ -5064,7 +5064,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>优先分配地址块较大的网段；同规格按需求行顺序取最低可用地址。</source>
-      <translation>優先分配位址範圍較大的網段。前綴長度相同時，依各行需求的輸入順序分配，從最小的可用位址開始。</translation>
+      <translation>優先為較大的網段提供分配建議。前綴長度相同時，依需求輸入順序選取最低的可用位址。</translation>
     </message>
     <message>
       <source>第 {0} 行需求不能超过 200 个字符。</source>
@@ -5072,7 +5072,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>第 {0} 行需要填写前缀和数量。</source>
-      <translation>第 {0} 行需要填寫前綴和數量。</translation>
+      <translation>請在第 {0} 行填寫前綴長度與子網數量。</translation>
     </message>
     <message>
       <source>第 {0} 行：{1}</source>
@@ -5216,7 +5216,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>对比项目：{0}</source>
-      <translation>比較項目：{0}</translation>
+      <translation>比較專案：{0}</translation>
     </message>
     <message>
       <source>规划参数变化</source>
@@ -5260,7 +5260,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>对比项目</source>
-      <translation>比較項目</translation>
+      <translation>比較專案</translation>
     </message>
     <message>
       <source>请求数量</source>
@@ -5276,7 +5276,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>选择对比项目</source>
-      <translation>選擇比較項目</translation>
+      <translation>選擇比較專案</translation>
     </message>
     <message>
       <source>尚未选择文件</source>
@@ -5328,7 +5328,7 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     </message>
     <message>
       <source>已选 {0:,} 条。预计 TXT 大小 {1}，超出 Excel 单表上限。</source>
-      <translation>已選取 {0:,} 筆。預估 TXT 檔案大小為 {1}，筆數超過 Excel 單一工作表的上限。</translation>
+      <translation>已選取 {0:,} 筆，超過 Excel 單一工作表的筆數上限。預估 TXT 檔案大小為 {1}。</translation>
     </message>
     <message>
       <source>已选 {0:,} 条。预计文件大小为 TXT {1}，Excel {2}。</source>
@@ -5369,6 +5369,18 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
     <message>
       <source>无法核实目标磁盘的可用空间。请更换保存位置或将范围缩小至 {0:,} 条以内。</source>
       <translation>無法確認目標磁碟的可用空間。請更換儲存位置或將範圍縮小至 {0:,} 筆以內。</translation>
+    </message>
+    <message>
+      <source>目标前缀过长，最多 {0} 个字符（含斜杠）。</source>
+      <translation>目標前綴過長，最多 {0} 個字元（含斜線）。</translation>
+    </message>
+    <message>
+      <source>请求数量过长，最多 {0} 个字符。</source>
+      <translation>要求的數量過長，最多 {0} 個字元。</translation>
+    </message>
+    <message>
+      <source>候选搜索条件不能超过 200 个字符。</source>
+      <translation>候選網段的搜尋條件不得超過 200 個字元。</translation>
     </message>
   </context>
   <context>

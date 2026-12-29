@@ -18,8 +18,7 @@
 """子网导出磁盘占用的参考区间，并非容量保证。"""
 from __future__ import annotations
 from core.localized_text import text as tx, join_text as jt
-from ipaddress import IPv6Network
-from .subnet_export import subnet_at
+from ipaddress import IPv6Address, IPv6Network
 from .ipv6_core import validate_subnet_parameters
 
 GIB = 1024 ** 3
@@ -37,30 +36,37 @@ def exceeds_file_limit(count: int, prefix: int) -> bool:
 
 def estimate_export_range(network: IPv6Network, prefix: int, fmt: str, count: int, start_index: int = 0) -> tuple[int, int]:
     """在子网序号范围内分布采样，返回近似容量区间。"""
+    if fmt not in ('txt', 'xlsx'):
+        raise ValueError(tx('导出估算参数无效'))
+    return estimate_export_sizes(network, prefix, count, start_index)[fmt]
+
+
+def estimate_export_sizes(network: IPv6Network, prefix: int, count: int, start_index: int = 0) -> dict[str, tuple[int, int]]:
+    """Share one bounded set of address samples across the two format estimates."""
     validate_subnet_parameters(network, prefix)
-    total = 1 << (prefix-network.prefixlen)
+    total = 1 << (prefix - network.prefixlen)
     if (isinstance(count, bool) or isinstance(start_index, bool) or
             not isinstance(count, int) or not isinstance(start_index, int) or
-            count <= 0 or start_index < 0 or start_index+count > total or fmt not in ('txt', 'xlsx')):
+            count <= 0 or start_index < 0 or start_index + count > total):
         raise ValueError(tx('导出估算参数无效'))
+
     sample_count = min(128, count)
-    indices = {(i * (count - 1)) // max(sample_count - 1, 1) for i in range(sample_count)}
-    lengths = [len(str(subnet_at(network, prefix, start_index + i)).encode('utf-8')) + 2 for i in indices]
-    average = sum(lengths) / len(lengths)
-    if fmt == 'txt':
-        # Windows 导出采用 UTF-8 编码和换行符，同时预留余量以应对
-        # 不同地址段压缩形式造成的长度变化。
-        lower = int(count * average * 0.8)
-        upper = int(count * average * 1.3) + 1024
-    else:
-        # XLSX 使用压缩的 XML 内容，压缩比例受数据影响。
-        # 采用较宽的区间，避免将压缩后容量误认为精确值。
-        raw = count * (average + 105)
-        # Repeated XML tags compress well. Include the fixed ZIP members even
-        # for a one-row workbook and leave room for long, text-only indices.
-        lower = 1024 + int(raw * 0.05)
-        upper = 4096 + int(raw * 0.30)
-    return max(0, lower), max(lower, upper)
+    denominator = max(sample_count - 1, 1)
+    shift = 128 - prefix
+    base = int(network.network_address) + (start_index << shift)
+    # IPv6 text and the prefix suffix are ASCII. Keep the existing two-byte
+    # newline allowance so the disk guard uses the same estimates as before.
+    suffix_bytes = len(str(prefix)) + 3
+    address_bytes = sum(
+        len(str(IPv6Address(base + ((i * (count - 1) // denominator) << shift))))
+        for i in range(sample_count)
+    )
+    average = (suffix_bytes * sample_count + address_bytes) / sample_count
+    raw = count * (average + 105)
+    return {
+        'txt': (int(count * average * 0.8), int(count * average * 1.3) + 1024),
+        'xlsx': (1024 + int(raw * 0.05), 4096 + int(raw * 0.30)),
+    }
 
 
 def format_size_range(low: int, high: int) -> str:

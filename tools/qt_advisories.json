@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-12-27",
+  "reviewed_on": "2026-12-29",
   "runtime_version": "6.12.1",
   "coverage": "Reviewed advisory subset; this snapshot is not a live upstream vulnerability feed.",
   "advisories": [
@@ -113,7 +113,56 @@
         "QFontDatabase",
         "FontLoader",
         "addApplicationFont",
-        "addApplicationFontFromData"
+        "addApplicationFontFromData",
+        "QRawFont"
+      ]
+    },
+    {
+      "id": "CVE-2026-124632",
+      "component": "QtGui",
+      "affected_versions": [
+        "6.12.0",
+        "6.12.1"
+      ],
+      "fixed_in": "6.12.2",
+      "source": "https://www.qt.io/blog/security-advisory-cve-2026-124632-qt",
+      "resolution": "no_application_entry",
+      "symbols": [
+        "QFontDatabase",
+        "FontLoader",
+        "addApplicationFont",
+        "addApplicationFontFromData",
+        "QRawFont"
+      ]
+    },
+    {
+      "id": "CVE-2026-124670",
+      "component": "QtGui",
+      "affected_versions": [
+        "6.12.0"
+      ],
+      "fixed_in": "6.12.1",
+      "source": "https://www.qt.io/blog/security-advisory-cve-2026-124670-qt",
+      "resolution": "no_application_entry",
+      "symbols": [
+        "QFontDatabase",
+        "FontLoader",
+        "addApplicationFont",
+        "addApplicationFontFromData",
+        "QRawFont"
+      ]
+    },
+    {
+      "id": "CVE-2026-131915",
+      "component": "QtCore",
+      "affected_versions": [
+        "6.12.0"
+      ],
+      "fixed_in": "6.12.1",
+      "source": "https://www.qt.io/blog/security-advisory-cve-2026-131915-qt",
+      "resolution": "no_application_entry",
+      "symbols": [
+        "QXmlStreamReader"
       ]
     }
   ]

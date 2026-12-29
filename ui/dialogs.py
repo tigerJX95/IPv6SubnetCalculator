@@ -30,7 +30,7 @@ from core.ipv6_core import (InputError, calculate, validate_ipv6_address,
                             validate_subnet_index, subnet_at_index)
 from core.address_range import range_to_cidrs
 from core.export_estimate import (CONFIRM_ROWS, WARN_ROWS, TYPE_CONFIRM_ROWS,
-                                  estimate_export_range, exceeds_file_limit, format_size_range)
+                                  estimate_export_sizes, exceeds_file_limit, format_size_range)
 from core.subnet_export import XLSX_MAX_RECORDS
 from core.subnet_tools import (MAX_COPY_RECORDS, validate_copy_range, subnet_range_text,
                                 adjacent_subnet_index)
@@ -252,7 +252,6 @@ class RangeCopyDialog(AppDialog):
         self.end_input = QLineEdit(str(last))
         for field in (self.start_input, self.end_input):
             bind_input(field)
-            field.setMaxLength(42)
             field.returnPressed.connect(self.perform)
         form = QFormLayout()
         form.setSpacing(12)
@@ -363,7 +362,6 @@ class ExportRangeDialog(AppDialog):
         for field in (self.start_input, self.end_input):
             field.setEnabled(False)
             bind_input(field)
-            field.setMaxLength(42)
             field.returnPressed.connect(self.confirm)
         self.start_input.setToolTip(tx('输入子网序号，最小为 1。'))
         self.end_input.setToolTip(tx('最大为 {0:,}，包含此项。', total))
@@ -400,13 +398,19 @@ class ExportRangeDialog(AppDialog):
     def selected_span(self):
         if self.all_radio.isChecked():
             return 1, self.total
-        first = validate_subnet_index(self.start_input.text(), self.total)
+        try:
+            first = validate_subnet_index(self.start_input.text(), self.total)
+        except InputError as exc:
+            raise InputError(exc.args[0], field='start') from exc
         last = validate_subnet_index(self.end_input.text(), self.total)
         if last < first:
             raise InputError(tx('结束序号不能小于起始序号。'))
         return first, last
 
     def refresh_estimate(self, *_):
+        for field in (self.start_input, self.end_input):
+            if field.property('invalid'):
+                clear_invalid(field)
         self.estimate_label.clear()
         self.input_feedback.hide()
         self.confirm_button.setEnabled(True)
@@ -427,9 +431,10 @@ class ExportRangeDialog(AppDialog):
             self.estimate_label.setText(tx('本次选中 {0:,} 个子网。', count))
             return
 
+        estimates = estimate_export_sizes(self.subnets.network, self.subnets.target_prefix, count, start - 1)
+
         def size(fmt):
-            bounds = estimate_export_range(self.subnets.network, self.subnets.target_prefix, fmt, count, start - 1)
-            return format_size_range(*bounds)
+            return format_size_range(*estimates[fmt])
 
         if count > XLSX_MAX_RECORDS:
             preview = tx('已选 {0:,} 条。预计 TXT 大小 {1}，超出 Excel 单表上限。', count, size('txt'))
@@ -451,8 +456,8 @@ class ExportRangeDialog(AppDialog):
         try:
             span = self.selected_span()
         except InputError as exc:
-            for field in (self.start_input, self.end_input):
-                mark_invalid(field, exc.args[0])
+            field = self.start_input if exc.field == 'start' else self.end_input
+            mark_invalid(field, exc.args[0])
             self.input_feedback.set_message(exc.args[0], 'error')
             self.input_feedback.show()
             QMessageBox.warning(self, tx('导出范围错误'), exc.args[0])

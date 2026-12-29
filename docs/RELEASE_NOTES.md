@@ -1,19 +1,25 @@
 # 版本更新 / Release Notes
 
-## V1.48 子网计算与批量导出提速
+## V1.49 分配输入、候选筛选与导出修复
 
-- 加快子网预览、按序号定位和结果翻页。连续生成子网时复用地址中不变的部分。
-- TXT 和 Excel 分批写入子网，缩短大范围导出的等待时间。保留完整序号，取消导出时原文件保持不变。
-- 加快含重复网段的清单检查，保留每条记录的原始行号和重复统计。批量导出候选网段时，按保存时的界面语言生成状态标签。
-- 子网总数超过 10 万时，默认选取前 1,000 条，并随范围变化显示文件大小估算。超大范围导出需额外确认，磁盘可用空间低于估算下限时阻止写入。
+- 单一规格分配会提示前缀或请求数量过长，避免按截断后的数值生成建议或保存项目。页码、复制和导出范围也会校验完整输入。 (#36, #44)
+- 批量候选详情分别显示原始序号和筛选后的位置。搜索条件超过 200 个字符时提示错误，并暂停复制和导出筛选结果。 (#37, #38)
+- 按序号导出时只标记出错的输入框，修正后刷新 TXT 和 Excel 的大小估算。两种格式共用一次采样。大范围导出确认期间若可用空间下降，写入前会重新检查并在空间可能不足时提醒。 (#39, #40)
+- 切换语言时保留离线帮助的滚动位置，减少重复排版。修正三语帮助中的筛选示例、反向 DNS 术语和 ULA、NAT64 部署说明。 (#41, #42)
+- 发布自检现在会完整核对英文和繁体中文译文及其编译资源。 (#42)
+
+Qt 原生运行库仍为 6.12.1。#30 和 #43 继续跟踪，本版更新了安全公告检查。
 
 [历史更新](HISTORY.md)
 
-## V1.48 Faster subnet calculations and bulk exports
+## V1.49 Fixes for allocation inputs, candidate filters and exports
 
-- Subnet previews, lookups by index and page changes are faster. Consecutive subnets reuse the parts of the address that stay the same.
-- TXT and Excel exports now write subnets in batches to speed up large exports. Index values retain their full precision, and cancelling an export leaves the original file intact.
-- Lists with duplicate subnets are faster to check. Each entry keeps its original line number, and duplicate counts are unchanged. Batch exports of candidate subnets reuse status labels in the language selected when saving.
-- When there are more than 100,000 subnets, the export dialog selects the first 1,000 by default. Size estimates update as you edit the range. Very large exports require extra confirmation. The app blocks exports when free space falls below the estimated minimum.
+- When requesting subnets of a single size, you’ll see a warning if the prefix length or requested count is too long. The app no longer generates suggestions or saves projects using truncated values. It also checks the entire input for page numbers and ranges to copy or export. (#36, #44)
+- Candidate details show the original index separately from the position in the filtered results. Search terms longer than 200 characters trigger an error and prevent copying or exporting the filtered results. (#37, #38)
+- The export dialog highlights only the invalid field and refreshes size estimates after corrections. TXT and Excel estimates share one sample. If free disk space drops while you confirm a large export, the app checks again and warns you before writing if space may be insufficient. (#39, #40)
+- Offline help keeps its scroll position when you switch languages and avoids redundant layout work. Corrections cover filter examples, reverse DNS terminology and deployment guidance for ULAs and NAT64 in all three languages. (#41, #42)
+- The release self-check now verifies both the English and Traditional Chinese translation catalogs against their compiled resources. (#42)
+
+The native Qt runtime remains at 6.12.1. This release updates the advisory checks. Issues #30 and #43 remain open.
 
 [Update History](HISTORY_EN.md)

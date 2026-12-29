@@ -1,3 +1,9 @@
+## V1.49 操作验收 / Operation checks
+
+- 单一规格分配中分别粘贴 `/00640` 与数量 `0001234`。确认提示输入过长，修正前无法生成或保存截断的值。 / Paste `/00640` and `0001234` into the prefix and count fields in separate trials. Check that neither can be used to generate or save a truncated value.
+- 基准分两行输入 `::/127` 和 `::3/128`，候选依次为 `::3/126`、`::4/126`、`::3/126`、`::/127`。选择“部分占用”，翻到第二项，核对三语界面均显示原始序号 3、匹配位置 2/2。 / Use `::/127` and `::3/128` as the baseline with those four candidates in order. In the partially occupied subset, verify original index 3 and match 2 of 2 in all three languages.
+- 将 `2001:db8::/32` 划分到 `/64`，按序号范围导出。输入非法起始序号后确认，再改回 1，检查错误标记和容量估算。测试时取消保存。 / Split `2001:db8::/32` into `/64` subnets. Choose an index range, confirm an invalid first index, then restore 1. Check the field marker and size estimates. Cancel before saving.
+
 ## V1.48 操作验收 / Operation checks
 
 - 将 `2001:db8::/32` 划分到 `/64`，检查导出默认选取 1～1,000。分别输入结束序号 100,000、100,001、10,000,001 和 100,000,001，核对容量估算、警告与确认级别。大范围测试请在确认时取消，无需写入大文件。 / Split `2001:db8::/32` into `/64` subnets. Verify the default range of 1–1,000. Try end indices 100,000, 100,001, 10,000,001 and 100,000,001. Check size estimates and warnings. Cancel large exports at confirmation.
@@ -19,7 +25,7 @@
 
 - 计算 `2001:1::3/128`，检查中英文任播名称、IANA 属性和复制摘要；改为 `2001::/23`，确认显示混合范围且不沿用单项登记。 / Calculate `2001:1::3/128` and check the anycast name, IANA attributes and copied summary in both languages. Change to `2001::/23` and check that the mixed range does not show single-entry attributes.
 
-## V1.34 操作验收 / Operation checks · 2026-11-19
+## V1.34 操作验收 / Operation checks · 2026-11-15
 
 - 筛选 `::3 - ::8`，检查起止地址均计入、复制与保存的交集一致；反向范围、缺少端点或无匹配时，禁用复制和保存交集。 / Filter by `::3 - ::8`. Check that both endpoints count and that copied and saved overlaps agree. Reversed, incomplete, or unmatched ranges disable exact copy and save.
 

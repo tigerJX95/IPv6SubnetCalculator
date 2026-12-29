@@ -80,7 +80,8 @@ class ExportController(QObject):
         if lower > MAX_FILE_BYTES:
             self._file_limit_warning()
             return
-        if not self._check_space(path, count, lower, upper, disk_hint):
+        free_before = self._check_space(path, count, lower, upper, disk_hint)
+        if free_before is None:
             return
         if count > TYPE_CONFIRM_ROWS:
             dialog = LargeExportDialog(start, end, disk_hint, self.window)
@@ -107,31 +108,35 @@ class ExportController(QObject):
         if expected.exists and not self._confirm(tx('覆盖确认'), tx('文件已存在，是否覆盖？\n{0}', path)):
             return
         # Free space may have changed while the user reviewed the confirmations.
-        if count > CONFIRM_ROWS and not self._check_space(path, count, lower, upper, disk_hint, recheck=True):
+        if count > CONFIRM_ROWS and self._check_space(
+                path, count, lower, upper, disk_hint, previous_free=free_before) is None:
             return
         self.start_export(path, fmt, result, start, end, expected=expected)
 
     def _file_limit_warning(self):
         QMessageBox.warning(self.window, tx('导出范围错误'), tx('所选范围超出单个文件可支持的大小，请缩小范围。'))
 
-    def _check_space(self, path, count, lower, upper, disk_hint, *, recheck=False):
+    def _check_space(self, path, count, lower, upper, disk_hint, *, previous_free=None):
+        """Return available bytes, or None to stop. Small exports may proceed without a reading."""
         try:
             usage = shutil.disk_usage(path.parent)
         except OSError:
             if count > CONFIRM_ROWS:
                 QMessageBox.warning(self.window, tx('磁盘空间提醒'),
                     tx('无法核实目标磁盘的可用空间。请更换保存位置或将范围缩小至 {0:,} 条以内。', CONFIRM_ROWS))
-                return False
-            return True
+                return None
+            return 0  # No second check for small exports.
         if usage.free < lower:
             QMessageBox.warning(self.window, tx('磁盘空间不足'),
                 tx('可用空间低于预计文件大小的下限（预计范围 {0}）。请缩小导出范围或更换保存位置。', disk_hint))
-            return False
+            return None
         reserve = max(256*1024**2, usage.total//100)
-        if not recheck and upper + reserve > usage.free:
-            return self._confirm(tx('磁盘空间提醒'),
-                tx('可用空间约 {0:.2f} GiB。\n预计文件大小约 {1}，另需预留安全空间。\n磁盘空间可能不足，是否仍尝试导出？', usage.free / 1024 ** 3, disk_hint))
-        return True
+        # Do not repeat an accepted warning unless the available space dropped.
+        if upper + reserve > usage.free and (previous_free is None or usage.free < previous_free):
+            if not self._confirm(tx('磁盘空间提醒'),
+                tx('可用空间约 {0:.2f} GiB。\n预计文件大小约 {1}，另需预留安全空间。\n磁盘空间可能不足，是否仍尝试导出？', usage.free / 1024 ** 3, disk_hint)):
+                return None
+        return usage.free
 
     def _confirm(self, title, text):
         return QMessageBox.question(self.window, title, text,

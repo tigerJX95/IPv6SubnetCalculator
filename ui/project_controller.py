@@ -105,7 +105,7 @@ class ProjectController:
         self.page.feedback.emit(tx('规划项目操作失败：{0}', describe_error(exc)), 'error')
 
     def save(self):
-        if self.page.service.busy:
+        if self.page.service.busy or not self.page.planning.allocation.validate_input_lengths():
             return False
         before = self.snapshot()
         selected, _ = QFileDialog.getSaveFileName(self.page, tx('保存规划项目'),

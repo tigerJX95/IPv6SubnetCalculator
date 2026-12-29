@@ -25,7 +25,7 @@ from PyQt6.QtCore import QSettings,QCoreApplication,QEvent,Qt,QTimer,QLocale
 from PyQt6.QtWidgets import QApplication,QLabel,QLineEdit,QDialog
 from PyQt6.QtTest import QTest
 from app import create_application
-from app_info import APP_NAME,APP_VERSION
+from app_info import APP_NAME,APP_VERSION,resource_path
 from core.localized_text import text,join_text,Text
 from services.language_service import display
 from services.plan_storage import save_plan,load_plan
@@ -129,7 +129,17 @@ class I18nTests(unittest.TestCase):
         dialog = AboutDialog(self.window)
         try:
             self.assertIn('使用說明', dialog.usage.toPlainText())
-            self.assertIn('繁體中文與多播用途說明', dialog.release_notes.toPlainText())
+            # Use the current Traditional Chinese history, not a fixed release
+            # title that drops out of the three-version window on the next bump.
+            history = resource_path('docs/HISTORY_ZH_HANT.md').read_text(encoding='utf-8')
+            expected = [line[3:] for line in history.splitlines() if line.startswith('## V')][:3]
+            self.assertEqual(len(expected), 3)
+            self.assertTrue(expected[0].startswith(f'V{APP_VERSION} '))
+            visible = dialog.release_notes.toPlainText().splitlines()
+            self.assertEqual(visible[0], '版本更新')
+            self.assertEqual([line for line in visible if re.match(r'^V[0-9]', line)], expected)
+            self.assertIn('檢視完整更新歷史', visible)
+            self.assertIn('繁體中文與多播用途說明', history)
         finally:
             dialog.close()
             dialog.deleteLater()

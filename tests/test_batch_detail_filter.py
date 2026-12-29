@@ -51,6 +51,40 @@ class BatchFilterUiTests(unittest.TestCase):
     def choose(self,d,category):
         d.browse_filter.setCurrentIndex(d.browse_filter.findData(category))
 
+    def test_original_ordinal_and_filtered_position_are_independent(self):
+        _, d = self.prepare()
+        self.choose(d, 'partial_candidates')
+        d.next_button.click()
+        for lang, label in [('en_US', 'Match 2 of 2'), ('zh_TW', '符合第 2 / 2 筆'),
+                            ('zh_CN', '匹配第 2 / 2 项')]:
+            self.app.language_manager.apply(lang, persist=False)
+            self.assertEqual(d.index_input.text(), '3')
+            self.assertEqual(d.count_label.text(), label)
+        for text in ('+1', '0_1', '１', '0' * 41 + '1', '1' + ' ' * 41 + 'x'):
+            d.index_input.setText(text)
+            d.jump()
+            self.assertTrue(d.index_input.property('invalid'))
+            self.assertEqual(d.ordinal, 3)
+        d.search_input.setText('no matching candidate')
+        self.assertFalse(d.count_label.text())
+        d.apply_browse_filter()
+        self.assertFalse(d.count_label.text())
+        self.assertFalse(d.index_input.isEnabled())
+
+    def test_oversized_filter_must_not_export_a_truncated_match(self):
+        _, d = self.prepare()
+        query = '::4' + ' ' * 197 + 'bad'
+        d.search_input.setText(query)
+        d.apply_browse_filter()
+        self.assertEqual(d.search_input.text(), query)
+        self.assertTrue(d.search_input.property('invalid'))
+        self.assertFalse(d.range_current())
+        self.assertFalse(d.save_range_xlsx_action.isEnabled())
+        d.search_input.setText('::4')
+        d.apply_browse_filter()
+        self.assertEqual(d.ordinals, (2,))
+        self.assertTrue(d.range_current())
+
     def test_filtered_navigation_and_jump_keep_original_numbers_and_categories(self):
         p,d=self.prepare();report=p.report.toPlainText();batch=p.result
         d.panel.category.setCurrentIndex(1)

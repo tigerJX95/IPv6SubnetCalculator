@@ -79,8 +79,8 @@ class Nat64CoreTests(unittest.TestCase):
 
     def test_well_known_prefix_conversion_does_not_claim_deployment_validity(self):
         result = convert_nat64('192.0.2.33')
-        self.assertIn('不应使用知名前缀', result.as_text())
-        self.assertNotIn('不应使用知名前缀', convert_nat64('8.8.8.8').as_text())
+        self.assertIn('不得使用知名前缀', result.as_text())
+        self.assertNotIn('不得使用知名前缀', convert_nat64('8.8.8.8').as_text())
 
 
 class Nat64UiTests(unittest.TestCase):

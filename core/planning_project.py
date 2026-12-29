@@ -23,6 +23,17 @@ from core.subnet_list import validate_list_text
 
 PROJECT_FORMAT = 'IPv6SubnetCalculator.planning'
 PROJECT_VERSION = 1
+PREFIX_MAX_CHARS = 5
+COUNT_MAX_CHARS = 6
+
+
+def validate_request_lengths(prefix: str, count: str) -> None:
+    """Enforce the existing project limits without truncating user input."""
+    if len(prefix) > PREFIX_MAX_CHARS:
+        raise InputError(tx('目标前缀过长，最多 {0} 个字符（含斜杠）。', PREFIX_MAX_CHARS), field='prefix')
+    if len(count) > COUNT_MAX_CHARS:
+        raise InputError(tx('请求数量过长，最多 {0} 个字符。', COUNT_MAX_CHARS), field='count')
+
 
 @dataclass(frozen=True)
 class PlanningProject:
@@ -39,7 +50,7 @@ def project_from_payload(payload):
         raise InputError(tx('这不是有效的 IPv6 规划项目。'))
     if type(payload['version']) is not int or payload['version'] != PROJECT_VERSION:
         raise InputError(tx('规划项目格式版本不支持。'))
-    for key, limit in (('text', 1048576), ('parent', 200), ('prefix', 5), ('count', 6)):
+    for key, limit in (('text', 1048576), ('parent', 200), ('prefix', PREFIX_MAX_CHARS), ('count', COUNT_MAX_CHARS)):
         value = payload[key]
         if not isinstance(value, str) or len(value) > limit or '\x00' in value:
             raise InputError(tx('规划项目包含无效字段。'))

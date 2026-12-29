@@ -12,12 +12,15 @@ from tools.frozen_policy import EXCLUDES, forbidden_entry
 BASELINE = {'CVE-2026-105924': 'QtCore', 'CVE-2026-116337': 'QtNetwork',
             'CVE-2026-114366': 'QtWebSockets', 'CVE-2026-114369': 'QtWebSockets',
             'CVE-2026-123706': 'QtQuick', 'CVE-2026-118968': 'QtMultimedia',
-            'CVE-2026-124650': 'QtGui'}
+            'CVE-2026-124650': 'QtGui', 'CVE-2026-124632': 'QtGui',
+            'CVE-2026-124670': 'QtGui', 'CVE-2026-131915': 'QtCore'}
 PROBES = {'QtQuick': {'QtQuick', 'VectorImage', 'QQuickView'},
           'QtMultimedia': {'QtMultimedia', 'QSoundEffect', 'QAudioDecoder'}, 'QtCore': {'QCborValue', 'fromCbor', 'toJsonValue'},
           'QtNetwork': {'QtNetwork', 'QNetworkAccessManager'},
-          'QtGui': {'QFontDatabase', 'FontLoader', 'addApplicationFont', 'addApplicationFontFromData'},
+          'QtGui': {'QFontDatabase', 'QRawFont', 'FontLoader', 'addApplicationFont', 'addApplicationFontFromData'},
           'QtWebSockets': {'QtWebSockets', 'QWebSocket', 'QWebSocketServer'}}
+# Different QtCore advisories cover independent APIs. Keep each probe mandatory.
+ADVISORY_PROBES = {'CVE-2026-131915': {'QXmlStreamReader'}}
 VERSION = r'[0-9]+\.[0-9]+\.[0-9]+'
 
 
@@ -77,7 +80,7 @@ def audit_qt(root):
                 or any(not isinstance(v, str) or not re.fullmatch(VERSION, v) for v in affected)
                 or not isinstance(probes, list) or not probes
                 or any(not isinstance(s, str) or not s.isidentifier() for s in probes)
-                or not PROBES[component].issubset(probes)
+                or not ADVISORY_PROBES.get(item['id'], PROBES[component]).issubset(probes)
                 or (item['id'] in BASELINE and BASELINE[item['id']] != component)):
             raise ValueError('Incomplete Qt advisory: '+item['id'])
         if pins[0] not in affected:

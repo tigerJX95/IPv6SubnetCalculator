@@ -88,7 +88,9 @@ class BatchAvailability:
             raise ValueError('Unknown batch availability category')
         if overlap not in ('all', 'with_overlap', 'without_overlap'):
             raise ValueError('Unknown candidate overlap filter')
-        if not isinstance(query, str) or len(query) > 200:
+        if isinstance(query, str) and len(query) > 200:
+            raise InputError(tx('候选搜索条件不能超过 200 个字符。'))
+        if not isinstance(query, str):
             raise ValueError('Invalid candidate search text')
         if query_mode not in ('text', 'address', 'network'):
             raise ValueError('Unknown candidate query mode')

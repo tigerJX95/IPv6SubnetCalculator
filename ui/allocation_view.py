@@ -26,6 +26,7 @@ from ui.standard_dialogs import QMessageBox
 from core.localized_text import text as tx, join_text as jt
 from core.ipv6_core import InputError
 from core.subnet_allocation import suggest_subnets
+from core.planning_project import validate_request_lengths
 from core.subnet_list import parse_subnet_records
 
 
@@ -52,13 +53,11 @@ class AllocationView(QWidget):
         single_row.setContentsMargins(0, 0, 0, 0)
         single_row.addWidget(QLabel(tx('目标前缀：')))
         self.prefix_input = QLineEdit('64')
-        self.prefix_input.setMaxLength(5)
         self.prefix_input.setMaximumWidth(100)
         self.prefix_input.setToolTip(tx('填写目标前缀（例如 64 或 /64），不得短于父网段前缀。'))
         single_row.addWidget(self.prefix_input)
         single_row.addWidget(QLabel(tx('请求数量：')))
         self.count_input = QLineEdit('1')
-        self.count_input.setMaxLength(6)
         self.count_input.setMaximumWidth(100)
         self.count_input.setToolTip(tx('单次建议 1 至 5,000 个子网；容量统计保留精确整数。'))
         single_row.addWidget(self.count_input)
@@ -145,6 +144,17 @@ class AllocationView(QWidget):
         if output is not None:
             output.refresh()
 
+    def validate_input_lengths(self):
+        # QLineEdit.setMaxLength silently changes a pasted /00640 into /0064.
+        try:
+            validate_request_lengths(self.prefix_input.text(), self.count_input.text())
+        except InputError as exc:
+            field = self.prefix_input if exc.field == 'prefix' else self.count_input
+            mark_invalid(field, exc.args[0])
+            self.owner.feedback.emit(exc.args[0], 'error')
+            return False
+        return True
+
     def generate(self):
         if self.owner.service.busy or self.planning.free_result is None:
             return
@@ -156,6 +166,8 @@ class AllocationView(QWidget):
             return
         for edit in (self.prefix_input,self.count_input):
             clear_invalid(edit)
+        if not self.validate_input_lengths():
+            return
         try:
             result = suggest_subnets(self.planning.free_result,self.prefix_input.text(),self.count_input.text())
         except InputError as exc:

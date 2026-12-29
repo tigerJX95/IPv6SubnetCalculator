@@ -6,7 +6,7 @@
 
 | 页面／设置 | 内容 | 示例 |
 |---|---|---|
-| 程序信息 | 图标、实际版本、项目网站、功能、版权、致谢及运行组件版本 | 显示 V1.40 与实际运行 Qt 版本 |
+| 程序信息 | 图标、实际版本、项目网站、功能、版权、致谢及运行组件版本 | 显示当前应用版本和 Qt 运行库版本 |
 | 项目主页 | 可选择复制的 HTTPS 超链接，点击时交给系统默认浏览器 | `https://github.com/tigerJX95/IPv6SubnetCalculator` |
 | 下载正式版 | 指向 Releases 的超链接，供下载发布的 EXE | `https://github.com/tigerJX95/IPv6SubnetCalculator/releases` |
 | 版本更新 | 最近三个版本的改动摘要，跟随界面语言 | 每版都有具体改动条目 |
@@ -26,6 +26,6 @@
 
 点击“查看完整更新历史”，用系统浏览器打开项目对应语言的历史文档。
 
-发版时在 [中文版摘要](about/RELEASE_NOTES.md) 和 [英文版摘要](about/RELEASE_NOTES_EN.md) 顶部加入本版具体改动，各保留最近三个版本，并把新版本加入项目的中英文历史。
+发版时在 [简体中文摘要](about/RELEASE_NOTES.md)、[繁體中文摘要](about/RELEASE_NOTES_ZH_HANT.md) 和 [英文版摘要](about/RELEASE_NOTES_EN.md) 顶部加入本版具体改动，各保留最近三个版本，并把新版本加入对应语言的完整更新历史。
 
 [最近版本更新](about/RELEASE_NOTES.md) · [历史更新](HISTORY.md)

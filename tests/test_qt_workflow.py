@@ -1397,6 +1397,33 @@ class QtWorkflowTests(unittest.TestCase):
         self.assertEqual(self.page.selected_indices(), [])
         self.assertIn('本页高亮 56 条', self.page.range_label.text())
 
+    def test_pasted_index_suffix_is_not_discarded(self):
+        # The former 42-character widget limit hid a bad suffix after whitespace.
+        bad = '2' + ' ' * 41 + 'x'
+        QApplication.clipboard().setText(bad)
+        self.page.page_input.selectAll()
+        self.page.page_input.paste()
+        with patch('ui.results_page.QMessageBox.warning') as warning:
+            self.page.jump()
+            self.assertEqual(self.page.page, 1)
+            warning.assert_called_once()
+        copy = RangeCopyDialog(self.window.result, self.window.clipboard, (1, 3), self.window)
+        export = ExportRangeDialog(self.window.result.subnet_count, self.window, result=self.window.result)
+        export.range_radio.setChecked(True)
+        export.end_input.setText('3')
+        for dialog in (copy, export):
+            dialog.start_input.selectAll()
+            dialog.start_input.paste()
+            self.assertEqual(dialog.start_input.text(), bad)
+        with patch.object(self.window.clipboard, 'copy_text') as write, patch('ui.dialogs.QMessageBox.warning') as warning:
+            copy.perform()
+            write.assert_not_called()
+            export.confirm()
+            self.assertEqual(warning.call_count, 2)
+            self.assertTrue(export.start_input.property('invalid'))
+            self.assertFalse(export.end_input.property('invalid'))
+            self.assertEqual(export.result(), QDialog.DialogCode.Rejected)
+
     def test_page_jump_valid_and_invalid(self):
         self.page.page_input.setText('300')
         self.page.jump()

@@ -316,7 +316,7 @@
     </message>
     <message>
       <source>最大为 {0:,}，包含此项。</source>
-      <translation>Maximum index: {0:,}</translation>
+      <translation>Maximum index (inclusive): {0:,}</translation>
     </message>
     <message>
       <source>结束序号：</source>
@@ -1922,7 +1922,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>用于段路由标识符（SID），应按相应网络架构规划，不宜作为普通地址池使用。</source>
-      <translation>Reserved for SRv6 Segment Identifiers (SIDs). Plan their use according to the SRv6 architecture.</translation>
+      <translation>Reserved for SRv6 Segment Identifiers (SIDs). Plan their use according to the SRv6 architecture and avoid using this range as a general-purpose address pool.</translation>
     </message>
     <message>
       <source>唯一本地地址空间（ULA）</source>
@@ -1958,7 +1958,7 @@ Saved to: {1}</translation>
     </message>
     <message>
       <source>用于单链路上的通信，不应作为跨路由器或公网互联的地址资源。</source>
-      <translation>Use on a single link. These addresses are scoped to the link.</translation>
+      <translation>Use these addresses only on a single link. Do not use them for communication across routers or over the public Internet.</translation>
     </message>
     <message>
       <source>IPv6 组播地址</source>
@@ -1993,8 +1993,8 @@ Saved to: {1}</translation>
       <translation>Not ULA (00fd prefix)</translation>
     </message>
     <message>
-      <source>该地址以 00fd 开头，而 ULA 的本地分配范围以 fd00 开头；例如 fd:1000:: 实际为 00fd:1000::，并非 fd00:1000::。如用于内部网络，请核实是否输入有误；部署前可核对 IANA。</source>
-      <translation>This address starts with 00fd, while local ULA allocation starts with fd00. For example, fd:1000:: expands to 00fd:1000::, not fd00:1000::. Check for an input mistake if intended for an internal network and consult IANA before deployment.</translation>
+      <source>该地址展开后的第一组为 00fd。本地分配的 ULA 属于 fd00::/8，首字节必须为 fd。例如 fd:1000:: 展开后以 00fd:1000 开头，与 fd00:1000:: 不同。如用于内部网络，请核实输入，部署前可核对 IANA 登记。</source>
+      <translation>The first hextet expands to 00fd. Locally assigned ULAs fall within fd00::/8, so their first byte must be fd. For example, fd:1000:: expands to an address beginning with 00fd:1000, which differs from fd00:1000::. Check the input if you intended an internal address and consult the IANA registry before deployment.</translation>
     </message>
     <message>
       <source>全球单播地址范围</source>
@@ -3727,8 +3727,8 @@ Click a link to open your default browser; a network connection is used only whe
       <translation>Last candidate details</translation>
     </message>
     <message>
-      <source>序号：</source>
-      <translation>Index:</translation>
+      <source>原始序号：</source>
+      <translation>Original index:</translation>
     </message>
     <message>
       <source>输入候选序号后按 Enter 或点击跳转按钮。</source>
@@ -3739,8 +3739,8 @@ Click a link to open your default browser; a network connection is used only whe
       <translation>Go to candidate (Enter)</translation>
     </message>
     <message>
-      <source>共 {0:,} 项</source>
-      <translation>of {0:,}</translation>
+      <source>匹配第 {0:,} / {1:,} 项</source>
+      <translation>Match {0:,} of {1:,}</translation>
     </message>
     <message>
       <source>候选序号须为 1～{0:,} 的整数。</source>
@@ -3864,7 +3864,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>基于本次全部候选，包含当前浏览范围之外的候选；此处不是基准清单占用，也不表示已经分配。</source>
-      <translation>Compares against all candidates, including those outside the current filter. Check the separate availability report for overlap with occupied space in the baseline.</translation>
+      <translation>The comparison includes all candidates, even those outside the current filter. Overlap between candidates does not indicate occupancy in the baseline list or an existing allocation.</translation>
     </message>
     <message>
       <source>相同网段</source>
@@ -4300,7 +4300,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>该 IPv4 地址非全球可达地址，不应使用知名前缀进行实际部署。</source>
-      <translation>This IPv4 address is not globally reachable. Avoid the Well-Known Prefix for deployment.</translation>
+      <translation>This IPv4 address is not globally reachable. Deployments must not use the Well-Known Prefix to represent it.</translation>
     </message>
     <message>
       <source>仅进行地址格式换算，不检查连通性，也不配置 NAT64 或 DNS64 服务。</source>
@@ -4399,8 +4399,8 @@ Click a link to open your default browser; a network connection is used only whe
       <translation>Generates reverse DNS zone names. It does not look up DNS records, create PTR records or establish delegation authority.</translation>
     </message>
     <message>
-      <source>依据 RFC 6052 第 3.1 节，该 IPv4 地址非全球可达，不应使用知名前缀进行实际部署。</source>
-      <translation>This IPv4 address is not globally reachable. RFC 6052, Section 3.1, prohibits the Well-Known Prefix for this use.</translation>
+      <source>该 IPv4 地址非全球可达。依据 RFC 6052 第 3.1 节，实际部署时不得使用知名前缀表示该地址。</source>
+      <translation>This IPv4 address is not globally reachable. Under RFC 6052 Section 3.1, deployments must not use the Well-Known Prefix to represent this address.</translation>
     </message>
     <message>
       <source>保存前缀需求规划报告为 TXT</source>
@@ -5064,7 +5064,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>优先分配地址块较大的网段；同规格按需求行顺序取最低可用地址。</source>
-      <translation>Larger blocks are allocated first. For requests of the same prefix length, follow input order and use the lowest available addresses.</translation>
+      <translation>The planner considers larger blocks first. For requests with the same prefix length, it suggests the lowest available addresses in input order.</translation>
     </message>
     <message>
       <source>第 {0} 行需求不能超过 200 个字符。</source>
@@ -5072,7 +5072,7 @@ Click a link to open your default browser; a network connection is used only whe
     </message>
     <message>
       <source>第 {0} 行需要填写前缀和数量。</source>
-      <translation>Enter a prefix and count on line {0}.</translation>
+      <translation>Enter a prefix length and a subnet count on line {0}.</translation>
     </message>
     <message>
       <source>第 {0} 行：{1}</source>
@@ -5328,7 +5328,7 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
     </message>
     <message>
       <source>已选 {0:,} 条。预计 TXT 大小 {1}，超出 Excel 单表上限。</source>
-      <translation>{0:,} rows selected. Estimated TXT size is {1}. This exceeds the row limit for one Excel worksheet.</translation>
+      <translation>{0:,} rows selected, exceeding the row limit for a single Excel worksheet. Estimated TXT file size: {1}.</translation>
     </message>
     <message>
       <source>已选 {0:,} 条。预计文件大小为 TXT {1}，Excel {2}。</source>
@@ -5369,6 +5369,18 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
     <message>
       <source>无法核实目标磁盘的可用空间。请更换保存位置或将范围缩小至 {0:,} 条以内。</source>
       <translation>Unable to check free space on the destination drive. Choose a different location or select at most {0:,} rows.</translation>
+    </message>
+    <message>
+      <source>目标前缀过长，最多 {0} 个字符（含斜杠）。</source>
+      <translation>The target prefix length field accepts at most {0} characters, including the optional slash.</translation>
+    </message>
+    <message>
+      <source>请求数量过长，最多 {0} 个字符。</source>
+      <translation>The requested count exceeds the limit of {0} characters.</translation>
+    </message>
+    <message>
+      <source>候选搜索条件不能超过 200 个字符。</source>
+      <translation>The candidate search is limited to 200 characters.</translation>
     </message>
   </context>
   <context>

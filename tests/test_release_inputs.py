@@ -117,7 +117,10 @@ class QtNativeAdvisoryTests(unittest.TestCase):
         self.assertFalse(current['all_patched'])
         residuals = {item['id']: item['status'] for item in current['advisories']
                      if item['status'] != 'fixed_version'}
-        self.assertEqual(residuals, {'CVE-2026-124650': 'unpatched_no_application_entry_found'})
+        self.assertEqual(residuals, {'CVE-2026-124650': 'unpatched_no_application_entry_found',
+                                     'CVE-2026-124632': 'unpatched_no_application_entry_found'})
+        for cve in ('CVE-2026-124670', 'CVE-2026-131915'):
+            self.assertIn(cve, {r['id'] for r in current['advisories'] if r['status'] == 'fixed_version'})
         self.assertTrue(any(r['status']=='unpatched_no_application_entry_found' for r in result['advisories']))
 
     def test_new_cbor_alias_dynamic_lookup_and_websocket_import_fail(self):
@@ -125,10 +128,24 @@ class QtNativeAdvisoryTests(unittest.TestCase):
         for code in ('from PyQt6.QtCore import QCborValue as C\n',
                      'reader = getattr(module, "fromCbor")\n',
                      'from PyQt6.QtWebSockets import QWebSocket\n',
+                     'from PyQt6.QtCore import QXmlStreamReader\n',
+                     'from PyQt6.QtGui import QRawFont\n',
                      'from PyQt6.QtGui import QFontDatabase\n'):
             path.write_text(code)
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'affected API'):
                 audit_qt(self.root)
+
+    def test_dropping_a_required_font_advisory_or_xml_probe_fails(self):
+        xml = next(r for r in self.policy['advisories'] if r['id'] == 'CVE-2026-131915')
+        xml['symbols'] = ['QCborValue', 'fromCbor', 'toJsonValue']
+        self.write_policy()
+        with self.assertRaisesRegex(ValueError, 'Incomplete Qt advisory'):
+            audit_qt(self.root)
+        xml['symbols'] = ['QXmlStreamReader']
+        self.policy['advisories'] = [r for r in self.policy['advisories'] if r['id'] != 'CVE-2026-124632']
+        self.write_policy()
+        with self.assertRaisesRegex(ValueError, 'coverage is incomplete'):
+            audit_qt(self.root)
 
     def test_comments_do_not_count_as_executable_api_calls(self):
         (self.root/'core/sample.py').write_text('# QCborValue fromCbor QWebSocket\n')

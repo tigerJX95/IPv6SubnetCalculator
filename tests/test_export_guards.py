@@ -174,6 +174,36 @@ class ExportGuardTests(TestCase):
         self.assertIn('磁盘空间提醒', str(question.call_args.args[1]))
         start.assert_not_called()
 
+    def test_disk_warning_if_margin_lost_while_confirming(self):
+        enough = SimpleNamespace(total=2**40, free=2**39)
+        margin = SimpleNamespace(total=2**40, free=2**28)
+        start, _, question, _ = self.request(1000000, [enough, margin], proceed=True)
+        self.assertEqual(question.call_count, 2)
+        self.assertIn('磁盘空间提醒', str(question.call_args.args[1]))
+        start.assert_called_once()
+        start, _, question, _ = self.request(1000000, [margin, margin], proceed=True)
+        self.assertEqual(question.call_count, 2)
+        start.assert_called_once()
+
+    def test_declining_new_disk_warning_aborts_before_write(self):
+        enough = SimpleNamespace(total=2**40, free=2**39)
+        margin = SimpleNamespace(total=2**40, free=2**28)
+        with patch.object(self.controller, '_confirm', side_effect=[True, False]):
+            start, _, _, _ = self.request(1000000, [enough, margin])
+        start.assert_not_called()
+
+    def test_valid_correction_clears_stale_range_error(self):
+        d = self.selector(self.result)
+        d.start_input.setText('bad')
+        with patch('ui.dialogs.QMessageBox.warning'):
+            d.confirm()
+        self.assertTrue(d.start_input.property('invalid'))
+        self.assertFalse(d.end_input.property('invalid'))
+        d.start_input.setText('1')
+        self.assertFalse(d.input_feedback.isVisible())
+        self.assertFalse(d.end_input.property('invalid'))
+        self.assertTrue(d.confirm_button.isEnabled())
+
     def test_size_estimates_include_generated_workbooks(self):
         for net, prefix in [('2001:db8::/32', 64), ('::/0', 128)]:
             result = calculate(net, str(prefix))
