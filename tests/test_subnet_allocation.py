@@ -205,6 +205,25 @@ class AllocationUiTests(unittest.TestCase):
         self.page.cancel();self.wait_idle()
         self.assertFalse(self.page.action_bar.isVisible())
 
+    def test_oversized_paste_cannot_become_a_different_allocation(self):
+        for field, bad, good in ((self.v.prefix_input, '/00640', '/64'),
+                                 (self.v.count_input, '0001234', '2')):
+            with self.subTest(value=bad):
+                self.app.clipboard().setText(bad)
+                field.selectAll()
+                field.paste()
+                self.v.generate()
+                self.assertEqual(field.text(), bad)
+                self.assertIsNone(self.v.result)
+                self.assertTrue(field.property('invalid'))
+                self.assertFalse(self.v.append_button.isEnabled())
+                with patch('ui.project_controller.QFileDialog.getSaveFileName') as save:
+                    self.assertFalse(self.page.project_controller.save())
+                    save.assert_not_called()
+                field.setText(good)
+                self.v.generate()
+                self.assertEqual(len(self.v.result.cidrs), 2)
+
     def test_request_edit_invalidates_suggestions(self):
         self.v.prefix_input.setText('65')
         self.assertIsNone(self.v.result);self.assertEqual(self.v.model.rowCount(),0)

@@ -35,6 +35,26 @@ class AboutLinkTests(unittest.TestCase):
             block=block.next()
         return links
 
+    def test_language_change_preserves_help_position_and_original_license(self):
+        d = self.dialog
+        d.show()
+        d.tabs.setCurrentIndex(1)
+        d.license_selector.setCurrentIndex(1)
+        self.app.processEvents()
+        original = d.licenses.toPlainText()
+        scroll = d.usage.verticalScrollBar()
+        self.assertGreater(scroll.maximum(), 280)
+        scroll.setValue(280)
+        with patch.object(d.licenses, 'display_document', wraps=d.licenses.display_document) as reload_license:
+            for language, expected in [('zh_TW', '使用說明'), ('en_US', 'User Guide'), ('zh_CN', '使用说明')]:
+                self.app.language_manager.apply(language, persist=False)
+                self.app.processEvents()
+                self.assertIn(expected, d.usage.toPlainText())
+                self.assertEqual(scroll.value(), 280)
+                self.assertEqual(d.licenses.toPlainText(), original)
+                self.assertTrue(d.usage.document().isLayoutEnabled())
+            reload_license.assert_not_called()
+
     def test_bilingual_real_hyperlinks_survive_language_switch(self):
         for language in ('zh_CN','en_US'):
             self.app.language_manager.apply(language,persist=False)

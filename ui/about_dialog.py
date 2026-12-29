@@ -16,11 +16,11 @@
 # along with IPv6SubnetCalculator. If not, see <https://www.gnu.org/licenses/>.
 
 """程序信息、离线帮助、许可证及法律说明的独立窗口。"""
-from ui.localized_widgets import QLabel, QTabWidget, QComboBox, QTextBrowser
+from ui.localized_widgets import QLabel, QTabWidget, QComboBox, Localized
 from core.localized_text import text as tx, join_text as jt
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QDesktopServices, QColor, QPalette, QTextCursor, QTextCharFormat, QIcon
-from PyQt6.QtWidgets import QVBoxLayout, QWidget, QApplication
+from PyQt6.QtWidgets import QVBoxLayout, QWidget, QApplication, QTextBrowser
 from app_info import APP_NAME, APP_VERSION, resource_path
 from services.about_content import (HELP_DOCUMENT, RELEASE_DOCUMENT, LEGAL_DOCUMENT, LICENSE_DOCUMENTS,
                                     read_document, program_information, project_links, ABOUT_TRANSLATABLE, DOCUMENT_SUFFIXES)
@@ -28,35 +28,37 @@ from ui.dialogs import AppDialog
 from ui.theme import current_colors
 
 
-class OfflineBrowser(QTextBrowser):
+class OfflineBrowser(Localized, QTextBrowser):
     """Display bundled text only; open HTTPS links exclusively on user action."""
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setOpenLinks(False)
         self.setOpenExternalLinks(False)
         self.setObjectName('AboutText')
-        self._document_path=None
+        self._document_path = None
         self.anchorClicked.connect(self.open_link)
-        language=getattr(QApplication.instance(),"language_manager",None)
-        if language is not None:language.changed.connect(self._language_changed)
         self.setAccessibleName(tx('关于窗口内容，可选择并复制文本'))
         manager = getattr(QApplication.instance(), 'theme_manager', None)
         if manager is not None:
             manager.changed.connect(self._refresh_links)
 
     def retranslate(self, *_args):
+        # File-backed translations already contain localized Markdown. Rendering
+        # the old language before reading the new file resets the scroll bars.
+        v, h = self.verticalScrollBar().value(), self.horizontalScrollBar().value()
         super().retranslate(*_args)
-        self._format_titles(plain=getattr(self, "_plain_document", False))
+        if self._document_path is None:
+            self._format_titles()
+            self._refresh_links()
+        elif self._document_path in ABOUT_TRANSLATABLE or self._document_path == 'THIRD_PARTY_NOTICES.md':
+            self.display_document(self._document_path)
+        self.verticalScrollBar().setValue(v)
+        self.horizontalScrollBar().setValue(h)
 
     def setMarkdown(self, text):
-        self._plain_document = False
-        super().setMarkdown(text)
+        # Program information is a structured, translatable string.
+        self._bind('setMarkdown', text)
         self._format_titles()
-
-    def setPlainText(self, text):
-        self._plain_document = True
-        super().setPlainText(text)
-        self._format_titles(plain=True)
 
     def _format_titles(self, plain=False):
         """Keep source/license text intact; style document titles consistently."""
@@ -105,18 +107,10 @@ class OfflineBrowser(QTextBrowser):
             if not QDesktopServices.openUrl(url):
                 self.setToolTip(tx('无法打开系统浏览器，请复制链接后手动打开：')+url.toString())
 
-    def _language_changed(self,*_args):
-        if self._document_path is None:
-            self._refresh_links()
-            return
-        v,h=self.verticalScrollBar().value(),self.horizontalScrollBar().value()
-        self.display_document(self._document_path)
-        self.verticalScrollBar().setValue(v)
-        self.horizontalScrollBar().setValue(h)
-
     def display_document(self, relative):
-        self._document_path=relative
-        language=QApplication.instance().language_manager.name
+        self._document_path = relative
+        self._localized.pop('setPlainText', None)
+        language = QApplication.instance().language_manager.name
         if relative == 'THIRD_PARTY_NOTICES.md':
             relative = 'docs/about/COMPONENTS.md'
         if relative in ABOUT_TRANSLATABLE:
@@ -124,13 +118,21 @@ class OfflineBrowser(QTextBrowser):
         try:
             text = read_document(relative)
         except RuntimeError as exc:
-            self.setPlainText(str(exc))
+            self._bind('setPlainText', exc.args[0])
             return
-        if relative.endswith('.md'):
-            self.setMarkdown(text)
-        else:
-            self.setPlainText(text)
-        self._refresh_links()
+        document = self.document()
+        layout_enabled = document.isLayoutEnabled()
+        document.setLayoutEnabled(False)
+        try:
+            plain = not relative.endswith('.md')
+            if plain:
+                super().setPlainText(text)
+            else:
+                super().setMarkdown(text)
+            self._format_titles(plain=plain)
+            self._refresh_links()
+        finally:
+            document.setLayoutEnabled(layout_enabled)
         self.verticalScrollBar().setValue(0)
         self.horizontalScrollBar().setValue(0)
 

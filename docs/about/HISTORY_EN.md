@@ -1,5 +1,13 @@
 # Update History
 
+## V1.49 Fixes for allocation inputs, candidate filters and exports
+
+- When requesting subnets of a single size, you’ll see a warning if the prefix length or requested count is too long. The app no longer generates suggestions or saves projects using truncated values. It also checks the entire input for page numbers and ranges to copy or export.
+- Candidate details show the original index separately from the position in the filtered results. Search terms longer than 200 characters trigger an error and prevent copying or exporting the filtered results.
+- The export dialog highlights only the invalid field and refreshes size estimates after corrections. TXT and Excel estimates share one sample. If free disk space drops while you confirm a large export, the app checks again and warns you before writing if space may be insufficient.
+- Offline help keeps its scroll position when you switch languages and avoids redundant layout work. Corrections cover filter examples, reverse DNS terminology and deployment guidance for ULAs and NAT64 in all three languages.
+- The release self-check now verifies both the English and Traditional Chinese translation catalogs against their compiled resources.
+
 ## V1.48 Faster subnet calculations and bulk exports
 
 - Subnet previews, lookups by index and page changes are faster. Consecutive subnets reuse the parts of the address that stay the same.
@@ -88,7 +96,7 @@
 
 [Back to current release](RELEASE_NOTES.md)
 
-## V1.34 Filter two-network CIDRs by address range and copy matches · 2026-11-19
+## V1.34 Filter two-network CIDRs by address range and copy matches · 2026-11-15
 
 - Filter two-network CIDR details by an inclusive IPv6 address range such as `::3 - ::8`. The match count and exact TXT export include only addresses in the overlap.
 - Copy the exact matching CIDRs directly into Subnet List. This works with single-address, CIDR, and address-range filters.

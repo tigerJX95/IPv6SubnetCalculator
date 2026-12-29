@@ -106,9 +106,10 @@ class ReleaseCheck(QObject):
         self.schedule(self.check_resources_and_boundaries)
 
     def check_resources_and_boundaries(self):
-        from services.translation_catalog import audit_catalog
-        catalog = audit_catalog(resource_path('.'))
-        self.require(not catalog['errors'], 'Translation catalog checks failed: '+'; '.join(catalog['errors']))
+        from services.translation_catalog import CATALOGS, audit_catalog
+        for language in CATALOGS:
+            catalog = audit_catalog(resource_path('.'), language=language)
+            self.require(not catalog['errors'], f'Translation catalog checks failed ({language}): '+'; '.join(catalog['errors']))
         self.checks.append('translation_catalog_integrity_and_templates')
         from ui.widgets import IconButton
         self.window.show()

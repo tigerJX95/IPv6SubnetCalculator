@@ -5,7 +5,7 @@ from pathlib import Path
 from PyQt6.QtCore import Qt, QSignalBlocker, QTimer
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QMenu, QLayout
 from core.localized_text import text as tx
-from core.ipv6_core import InputError
+from core.ipv6_core import InputError, validate_subnet_index
 from core.list_inspection import lookup_address, compare_coverage
 from services.language_service import display
 from services.project_storage import load_project
@@ -464,7 +464,6 @@ class BatchCandidateDialog(QDialog):
             self.search_mode.addItem(label, key)
         extra_filters.addWidget(self.search_mode)
         self.search_input = QLineEdit()
-        self.search_input.setMaxLength(200)
         self.search_input.setAccessibleName(tx('候选查找条件'))
         bind_input(self.search_input)
         self.search_input.setPlaceholderText(tx('搜索原始输入或规范化 CIDR'))
@@ -486,10 +485,9 @@ class BatchCandidateDialog(QDialog):
         for button in (self.first_button, self.previous_button, self.next_button, self.last_button):
             navigation.addWidget(button)
         navigation.addSpacing(9)
-        navigation.addWidget(QLabel(tx('序号：')))
+        navigation.addWidget(QLabel(tx('原始序号：')))
         self.index_input = QLineEdit(str(ordinal))
         bind_input(self.index_input)
-        self.index_input.setMaxLength(42)
         self.index_input.setMinimumWidth(65)
         self.index_input.setMaximumWidth(120)
         self.index_input.setAccessibleName(tx('查看详情的候选序号'))
@@ -501,7 +499,7 @@ class BatchCandidateDialog(QDialog):
         self.jump_button.setFixedWidth(80)
         navigation.addWidget(self.jump_button)
         navigation.addStretch()
-        self.count_label = QLabel(tx('共 {0:,} 项', len(self.batch_result.entries)))
+        self.count_label = QLabel('')
         navigation.addWidget(self.count_label)
         layout.addLayout(navigation)
         self.first_button.clicked.connect(lambda: self.go_to(self.ordinals[0]) if self.ordinals else None)
@@ -585,7 +583,8 @@ class BatchCandidateDialog(QDialog):
 
     def refresh_counts(self):
         self.filter_status.setText(tx('匹配 {0:,} / 总计 {1:,}', len(self.ordinals), len(self.batch_result.entries)))
-        self.count_label.setText(tx('共 {0:,} 项', len(self.ordinals)))
+        if self.search_timer.isActive() or not self.ordinals:
+            self.count_label.clear()
         available = self.range_current()
         self.range_report_button.setEnabled(available)
         self.copy_range_action.setEnabled(available)
@@ -662,6 +661,7 @@ class BatchCandidateDialog(QDialog):
         clear_invalid(self.index_input)
         self.index_input.setText(str(ordinal))
         position = self.ordinals.index(ordinal)
+        self.count_label.setText(tx('匹配第 {0:,} / {1:,} 项', position + 1, len(self.ordinals)))
         self.first_button.setEnabled(position > 0)
         self.previous_button.setEnabled(position > 0)
         self.next_button.setEnabled(position < len(self.ordinals)-1)
@@ -682,10 +682,8 @@ class BatchCandidateDialog(QDialog):
             return
         total = len(self.batch_result.entries)
         try:
-            ordinal = int(self.index_input.text().strip())
-            if not 1 <= ordinal <= total:
-                raise ValueError
-        except ValueError:
+            ordinal = validate_subnet_index(self.index_input.text(), total)
+        except InputError:
             mark_invalid(self.index_input, tx('候选序号须为 1～{0:,} 的整数。', total))
             self.index_input.setFocus()
             self.index_input.selectAll()

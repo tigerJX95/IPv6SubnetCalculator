@@ -137,7 +137,7 @@ def describe_network(network: IPv6Network) -> AddressUsage:
     # 00fd:xxxx 不是 fd00:xxxx。单独提醒易混淆的书写形式，避免误称为 ULA。
     if network.network_address.packed[0] == 0 and (int(network.network_address) >> 112) == 0xfd and network.prefixlen >= 16:
         return AddressUsage(tx('非 ULA 地址（00fd 前缀）'),
-            tx('该地址以 00fd 开头，而 ULA 的本地分配范围以 fd00 开头；例如 fd:1000:: 实际为 00fd:1000::，并非 fd00:1000::。如用于内部网络，请核实是否输入有误；部署前可核对 IANA。'),
+            tx('该地址展开后的第一组为 00fd。本地分配的 ULA 属于 fd00::/8，首字节必须为 fd。例如 fd:1000:: 展开后以 00fd:1000 开头，与 fd00:1000:: 不同。如用于内部网络，请核实输入，部署前可核对 IANA 登记。'),
             'RFC 4291 / RFC 4193 / IANA', tx('注意'))
     if network.subnet_of(_GLOBAL_UNICAST):
         return AddressUsage(tx('全球单播地址范围'),

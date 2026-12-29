@@ -182,7 +182,9 @@ def subnet_at_index(network: IPv6Network, target_prefix: int, index: int) -> IPv
 def validate_subnet_index(text: str, total: int) -> int:
     """严格校验子网序号，拒绝小数、负数及超出范围的数值。"""
     value = text.strip()
-    if not value.isascii() or not value.isdecimal() or len(value) > 40:
+    # Validate the raw text before accepting a trimmed index. QLineEdit would
+    # otherwise silently discard a suffix after its former 42-character limit.
+    if len(text) > 42 or len(value) > 40 or not value.isascii() or not value.isdecimal():
         raise InputError(tx('请输入有效的正整数子网序号。'))
     index = int(value)
     if not 1 <= index <= total:

@@ -118,6 +118,10 @@ class UsageTests(unittest.TestCase):
         info = describe_network(IPv6Network('fd:1000:a12b::/48'))
         self.assertIn('非 ULA', info.name)
         self.assertIn('00fd', info.guidance)
+        self.assertIn('fd00::/8', info.guidance)
+        self.assertNotIn('以 fd00 开头', info.guidance)
+        for leading in ('fd00', 'fd12', 'fdff'):
+            self.assertIn('唯一本地地址', describe_network(IPv6Network(leading+'::/48')).name)
 
     def test_calculation_unchanged(self):
         for net in ('2002::/32', '2001:db8::/32', 'fd12:3456:789a::/48'):

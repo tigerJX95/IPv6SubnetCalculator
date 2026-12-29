@@ -53,7 +53,7 @@ class Nat64Result:
         if self.ipv4.is_multicast:
             lines.append(tx('该 IPv4 地址属于组播范围，不能作为普通 NAT64 单播目标。'))
         if self.prefix == WELL_KNOWN and (not self.ipv4.is_global or self.ipv4.is_multicast):
-            lines.append(tx('依据 RFC 6052 第 3.1 节，该 IPv4 地址非全球可达，不应使用知名前缀进行实际部署。'))
+            lines.append(tx('该 IPv4 地址非全球可达。依据 RFC 6052 第 3.1 节，实际部署时不得使用知名前缀表示该地址。'))
         lines.append(tx('仅进行地址格式换算，不检查连通性，也不配置 NAT64 或 DNS64 服务。'))
         return jt('\n', lines)
 

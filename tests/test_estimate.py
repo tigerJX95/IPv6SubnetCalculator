@@ -17,7 +17,7 @@
 
 import unittest
 from ipaddress import IPv6Network
-from core.export_estimate import estimate_export_range, format_size_range
+from core.export_estimate import estimate_export_range, estimate_export_sizes, format_size_range
 
 class EstimateTests(unittest.TestCase):
     def test_txt_range_contains_actual_small_file(self):
@@ -37,6 +37,22 @@ class EstimateTests(unittest.TestCase):
         n=IPv6Network('2026:1015:abcd::/120')
         low,high=estimate_export_range(n,128,'xlsx',256)
         self.assertLess(low,high)
+
+    def test_shared_samples_preserve_both_estimates_at_boundaries(self):
+        from core.subnet_export import subnet_at
+        for text, prefix, count, offset in (
+            ('::/0', 0, 1, 0), ('::/0', 128, 2, 2**128 - 2),
+            ('::ffff:0:0/96', 127, 129, 32767), ('2001:db8::/32', 64, 100000, 17),
+        ):
+            network = IPv6Network(text)
+            n = min(128, count)
+            lengths = [len(str(subnet_at(network, prefix, offset + i*(count-1)//max(n-1, 1)))) + 2
+                       for i in range(n)]
+            avg = sum(lengths) / n
+            raw = count * (avg + 105)
+            estimates = estimate_export_sizes(network, prefix, count, offset)
+            self.assertEqual(estimates['txt'], (int(count*avg*0.8), int(count*avg*1.3) + 1024))
+            self.assertEqual(estimates['xlsx'], (1024 + int(raw*0.05), 4096 + int(raw*0.30)))
 
     def test_units(self):
         self.assertIn('MiB',format_size_range(0,1000000))

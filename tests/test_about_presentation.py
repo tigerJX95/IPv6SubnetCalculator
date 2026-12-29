@@ -28,12 +28,16 @@ class AboutPresentationTests(unittest.TestCase):
             block = block.next()
         return releases
 
-    def test_v142_history_matches_published_release_date(self):
-        for filename in ('docs/HISTORY.md', 'docs/HISTORY_EN.md', 'docs/DEVELOPMENT_HISTORY.md'):
-            headings = [line for line in resource_path(filename).read_text(encoding='utf-8').splitlines()
-                        if line.startswith('## V1.42 ')]
-            self.assertTrue(headings, filename)
-            self.assertTrue(all(line.endswith('2026-12-07') for line in headings), filename)
+    def test_history_matches_published_release_dates(self):
+        paths = [f'docs/{folder}HISTORY{suffix}.md' for folder in ('', 'about/')
+                 for suffix in ('', '_EN', '_ZH_HANT')]
+        paths.append('docs/DEVELOPMENT_HISTORY.md')
+        for filename in paths:
+            lines = resource_path(filename).read_text(encoding='utf-8').splitlines()
+            for version, date in [('V1.34', '2026-11-15'), ('V1.42', '2026-12-07')]:
+                headings = [line for line in lines if line.startswith('## '+version+' ')]
+                self.assertTrue(headings, (filename, version))
+                self.assertTrue(all(line.endswith(date) for line in headings), (filename, version))
 
     def test_all_documents_titles_and_language_theme_switches(self):
         d=AboutDialog()

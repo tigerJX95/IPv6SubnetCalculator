@@ -1989,15 +1989,6 @@
     },
     {
       "context": "App",
-      "source": "依据 RFC 6052 第 3.1 节，该 IPv4 地址非全球可达，不应使用知名前缀进行实际部署。",
-      "source_sha256": "78d92ca14571b1ec58f7211ef3e080b26d4b6c9cfd0d4cca319e5051a1936527",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
       "source": "依据 RFC 7050 与 RFC 6052 检查 192.0.0.170／192.0.0.171 的六种标准布局；歧义样本不用于推断。",
       "source_sha256": "03591acbec46fd9e6e7110e3e3191895e5d021547d44ad8490e08431d87f4f2e",
       "protected_tokens": [],
@@ -2642,6 +2633,15 @@
     },
     {
       "context": "App",
+      "source": "候选搜索条件不能超过 200 个字符。",
+      "source_sha256": "b9d73ca036c8abdcee09bbcdcbe41fa498c15da988e3932816633b48b96d5f26",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "候选查找条件",
       "source_sha256": "e0d8fc818f315f04855345fd283232257a5da46c425c361a19dc7266ce216316",
       "protected_tokens": [],
@@ -2896,15 +2896,6 @@
       "context": "App",
       "source": "共 {0:,} 条 CIDR，超过 5,000 条；请保存完整范围报告。",
       "source_sha256": "7f17a3361b3e90e3c0a8a5cbab85d7678dc32270ce1805db1a4bae2a44b862da",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
-      "source": "共 {0:,} 项",
-      "source_sha256": "030cf2f8525095494cd4acc0c6c966ad24f432b74460bb96823924b18d65ccc4",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -3287,6 +3278,15 @@
     },
     {
       "context": "App",
+      "source": "匹配第 {0:,} / {1:,} 项",
+      "source_sha256": "e47f47a259a4a8876eaa007d87641c122ec8788501706345b1058fcee20699c0",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "匹配网段 CIDR（去重，保留包含项）",
       "source_sha256": "e347a91c8d1982593621afe8007eec7276c563981f8be613af20368483669538",
       "protected_tokens": [],
@@ -3451,6 +3451,15 @@
       "context": "App",
       "source": "原前缀未按四位边界对齐，已拆成精确覆盖原网段的区域，没有扩大范围。",
       "source_sha256": "df61ec7db6aced89f084da69aa59f1a0f2501c1c55020b685fd74eef54d81e89",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "原始序号：",
+      "source_sha256": "70c5111686a1c38dc2e428faeb6bee94c917f1fcdcade12315bb6a707d0b9ddd",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -5822,15 +5831,6 @@
       "context": "App",
       "source": "序号",
       "source_sha256": "1fc12f2e417b63b2af2c61d2aa3839ee8f918b68a5275ad5b5d68c18d1bd147e",
-      "protected_tokens": [],
-      "filter_patterns": [],
-      "structured_lines": false,
-      "opaque": false
-    },
-    {
-      "context": "App",
-      "source": "序号：",
-      "source_sha256": "d880489134870486982080f36d6cae101333cf4d7d694c10a46910708062ffde",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -8852,6 +8852,15 @@
     },
     {
       "context": "App",
+      "source": "目标前缀过长，最多 {0} 个字符（含斜杠）。",
+      "source_sha256": "7d6f51ab4a8ee032a3dcce9e7e81a6758a3dab904be58fffbd216a8d8e03df2f",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "目标前缀须为 /{0} 至 /128 的整数。",
       "source_sha256": "33f02923de84dfd3a4e7ab2bc536144a26c47519fac03288f1143580a0c116db",
       "protected_tokens": [],
@@ -10382,6 +10391,15 @@
     },
     {
       "context": "App",
+      "source": "该 IPv4 地址非全球可达。依据 RFC 6052 第 3.1 节，实际部署时不得使用知名前缀表示该地址。",
+      "source_sha256": "1326b1087a50771211e2160c132ada22645fb9d8885b350023e27ab43748434a",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "该 IPv4 地址非全球可达地址，不应使用知名前缀进行实际部署。",
       "source_sha256": "574f13bc613f30a370bc922e17a549a8f7ca57e481f9d25f2bc30420955681fc",
       "protected_tokens": [],
@@ -10400,8 +10418,8 @@
     },
     {
       "context": "App",
-      "source": "该地址以 00fd 开头，而 ULA 的本地分配范围以 fd00 开头；例如 fd:1000:: 实际为 00fd:1000::，并非 fd00:1000::。如用于内部网络，请核实是否输入有误；部署前可核对 IANA。",
-      "source_sha256": "51a2238c0e6f08240f2cbbf625d5e6e12501c55090de7e9bfdefd38e19759924",
+      "source": "该地址展开后的第一组为 00fd。本地分配的 ULA 属于 fd00::/8，首字节必须为 fd。例如 fd:1000:: 展开后以 00fd:1000 开头，与 fd00:1000:: 不同。如用于内部网络，请核实输入，部署前可核对 IANA 登记。",
+      "source_sha256": "cc3043ed977fa6451c1f540d21a1588adf926f3cb52bfa000fcee8ab269c79ba",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,
@@ -10555,6 +10573,15 @@
       "context": "App",
       "source": "请求数量",
       "source_sha256": "6ca7c8316117589257778e8989d114559ff6af1e6bf2b144aeb902df3110d38d",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "请求数量过长，最多 {0} 个字符。",
+      "source_sha256": "d6bdb330b6bf12af9d9fb4406d7073c4bbe8ed1dbab1de7941cada933f4ced21",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

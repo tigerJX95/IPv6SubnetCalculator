@@ -109,7 +109,6 @@ class ResultsPage(QWidget):
         paging.addWidget(QLabel(tx('页码：')))
         self.page_input = QLineEdit('1')
         bind_input(self.page_input)
-        self.page_input.setMaxLength(42)
         self.page_input.setMinimumWidth(90)
         self.page_input.setMaximumWidth(220)
         self.page_input.setToolTip(tx('输入完整页码后按 Enter；支持巨大 IPv6 结果集。'))
@@ -281,8 +280,9 @@ class ResultsPage(QWidget):
     def jump(self):
         if not self.result:
             return
-        text = self.page_input.text().strip()
-        if not text.isascii() or not text.isdecimal() or len(text) > 42 or not 1 <= int(text) <= self.total_pages:
+        raw = self.page_input.text()
+        text = raw.strip()
+        if len(raw) > 42 or not text.isascii() or not text.isdecimal() or not 1 <= int(text) <= self.total_pages:
             message=tx('请输入 1 至 {0:,} 之间的页码。', self.total_pages)
             self.page_input.setText(str(self.page))
             mark_invalid(self.page_input,message)
