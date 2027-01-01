@@ -16,10 +16,23 @@
 # along with IPv6SubnetCalculator. If not, see <https://www.gnu.org/licenses/>.
 
 """文件列表展示跟随应用语言，避免平台返回的类型说明混入其他语言。"""
+import os
+import stat
 from PyQt6.QtCore import QIdentityProxyModel,Qt,QLocale
 from PyQt6.QtWidgets import QApplication,QAbstractItemView
 from core.localized_text import text as tx
 from services.language_service import display
+
+
+def _link_label(path):
+    """Inspect the entry itself for display only. This is never a file access check."""
+    try:
+        entry = os.lstat(path)
+    except (OSError, ValueError):
+        return False
+    # IO_REPARSE_TAG_MOUNT_POINT is available only on Windows.
+    return (stat.S_ISLNK(entry.st_mode) or
+            getattr(entry, 'st_reparse_tag', 0) == getattr(stat, 'IO_REPARSE_TAG_MOUNT_POINT', 0xA0000003))
 
 
 class LocalizedFileSystemModel(QIdentityProxyModel):
@@ -43,8 +56,8 @@ class LocalizedFileSystemModel(QIdentityProxyModel):
             if index.column()==3:
                 modified=info.lastModified()
                 return QLocale().toString(modified,QLocale.FormatType.ShortFormat) if modified.isValid() else ''
-            if info.isSymLink():return display(tx('快捷方式'))
             if info.isRoot():return display(tx('磁盘驱动器'))
+            if _link_label(info.filePath()):return display(tx('快捷方式'))
             if info.isDir():return display(tx('文件夹'))
             suffix=info.suffix().lower()
             labels={'txt':tx('文本文档'),'cidr':tx('IPv6 CIDR 清单'),'json':tx('JSON 文档'),

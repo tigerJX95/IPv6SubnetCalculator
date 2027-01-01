@@ -39,7 +39,6 @@ from ui.widgets import IconButton, value_label
 
 def _input(text, tooltip):
     widget = QLineEdit(text)
-    widget.setMaxLength(200)
     widget.setFont(data_font())
     widget.setToolTip(tooltip)
     return widget

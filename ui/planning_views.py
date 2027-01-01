@@ -40,7 +40,6 @@ class PlanningViews:
         self.parent_input=QLineEdit(DEFAULT_NETWORK)
         bind_input(self.parent_input)
         self.parent_input.setFont(data_font())
-        self.parent_input.setMaxLength(200)
         self.parent_input.setToolTip(tx('占用清单必须全部位于此父网段内；空清单表示父网段尚无占用。'))
         controls.addWidget(self.parent_input,1)
         self.free_button=IconButton('free_space',tx('计算父网段减去当前占用清单后的空闲空间'))

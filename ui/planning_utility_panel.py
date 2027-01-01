@@ -34,7 +34,6 @@ class PlanningUtilityPanel(QGroupBox):
             label.setWordWrap(True)
             label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             field = QLineEdit(value)
-            field.setMaxLength(100)
             field.setFont(data_font())
             field.setAccessibleName(caption)
             field.setToolTip(tip)

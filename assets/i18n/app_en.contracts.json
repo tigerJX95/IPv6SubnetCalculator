@@ -907,6 +907,15 @@
     },
     {
       "context": "App",
+      "source": "JSON 结构超出文件格式允许的范围，请检查嵌套层数和条目数量。",
+      "source_sha256": "2102181458683799a32e48abef69045d4e429511d06fa64e9ab17e3de3f1f030",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
       "source": "Markdown 文档",
       "source_sha256": "7907b1e051a78f99d88f483b38852ec93dc708c928ae02d256e59977fa427077",
       "protected_tokens": [],
@@ -11059,6 +11068,15 @@
       "context": "App",
       "source": "输入一个 IPv6 地址，查询基准清单中所有包含它的网段。",
       "source_sha256": "cb700d592d75acac8bc35db6942e37db95c59eedd302f31366afee1e8902782a",
+      "protected_tokens": [],
+      "filter_patterns": [],
+      "structured_lines": false,
+      "opaque": false
+    },
+    {
+      "context": "App",
+      "source": "输入不能超过 {0} 个字符（含空格）。",
+      "source_sha256": "b43ce01525b48338b15e45390cf6249fae5ff11934a8bde5ff48e77c69edd6c3",
       "protected_tokens": [],
       "filter_patterns": [],
       "structured_lines": false,

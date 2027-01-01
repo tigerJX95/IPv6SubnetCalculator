@@ -141,7 +141,6 @@ class ResultsPage(QWidget):
         locator.addWidget(self.locator_mode_combo)
         self.locator_input = QLineEdit()
         bind_input(self.locator_input)
-        self.locator_input.setMaxLength(250)
         locator.addWidget(self.locator_input, 1)
         self.locator_button = IconButton('locate_small', tx('定位（Enter）\n范围高亮跨页保留，定位时只选中首条。'))
         self.clear_range_button = IconButton('clear_highlight_small', tx('清除定位高亮\n保留本页手动选择。'))

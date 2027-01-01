@@ -40,4 +40,6 @@ def convert_address(text: str) -> AddressFormats:
     # 明确输出 8 组十六进制，避免不同 Python 版本对 IPv4 映射尾部的显示差异。
     hexadecimal = tx('{0:032x}', int(address))
     expanded = jt(':', (hexadecimal[index:index + 4] for index in range(0, 32, 4)))
-    return AddressFormats(address.compressed, expanded, tx('{0:0128b}', int(address)))
+    mapped = address.ipv4_mapped
+    compressed = f'::ffff:{mapped}' if mapped is not None else address.compressed
+    return AddressFormats(compressed, expanded, tx('{0:0128b}', int(address)))

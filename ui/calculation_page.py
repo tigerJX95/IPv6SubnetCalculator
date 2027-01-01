@@ -90,7 +90,6 @@ class CalculationPage(QWidget):
         self.network_input = QLineEdit(DEFAULT_NETWORK)
         self.network_input.setObjectName('network_input')
         self.network_input.setFont(data_font())
-        self.network_input.setMaxLength(200)
         self.network_input.setToolTip(tx('填写 IPv6 网络地址及 CIDR 前缀，例如 2026:1015:abcd::/48。'))
         grid.addWidget(self.network_input, 1, 0)
         prefix_area = QHBoxLayout()
@@ -124,7 +123,6 @@ class CalculationPage(QWidget):
         plan_grid = QGridLayout(plan_box)
         plan_grid.addWidget(QLabel(tx('方案名称：')), 0, 0)
         self.plan_name_input = QLineEdit()
-        self.plan_name_input.setMaxLength(80)
         self.plan_name_input.setPlaceholderText(tx('例如：办公网络地址规划'))
         plan_grid.addWidget(self.plan_name_input, 0, 1)
         plan_grid.addWidget(QLabel(tx('备注：')), 1, 0, alignment=Qt.AlignmentFlag.AlignTop)
@@ -202,8 +200,8 @@ class CalculationPage(QWidget):
 
     def _update_shortcuts(self):
         choices = ()
-        source = self.network_input.text().strip()
-        if source.count('/') == 1:
+        source = self.network_input.text()
+        if len(source) <= 200 and source.count('/') == 1:
             address, prefix = (part.strip() for part in source.split('/'))
             if prefix.isascii() and prefix.isdecimal() and len(prefix) <= 3:
                 try:

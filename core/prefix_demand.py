@@ -3,12 +3,12 @@
 """Exact demand-to-prefix sizing, without selecting or assigning address space."""
 from dataclasses import dataclass
 import re
-from core.ipv6_core import InputError
+from core.ipv6_core import checked_input, InputError
 from core.localized_text import text as tx, join_text as jt
 
 
 def _integer(text, field, maximum, message, minimum=0):
-    value = text.strip()
+    value = checked_input(text, 100, field=field)
     if not re.fullmatch(r'[0-9]{1,39}', value):
         raise InputError(message, field=field)
     number = int(value)

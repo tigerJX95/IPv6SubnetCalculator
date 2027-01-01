@@ -37,7 +37,6 @@ class Nat64Panel(QGroupBox):
             ('address', tx('待换算地址'), '192.0.2.33', tx('按照所选方向输入单个 IPv4 或 IPv6 地址；输入框内按 Enter 换算。')),
         ), 1):
             field = QLineEdit(value)
-            field.setMaxLength(100)
             field.setFont(data_font())
             field.setAccessibleName(label)
             field.setToolTip(tip)

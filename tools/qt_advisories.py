@@ -13,14 +13,20 @@ BASELINE = {'CVE-2026-105924': 'QtCore', 'CVE-2026-116337': 'QtNetwork',
             'CVE-2026-114366': 'QtWebSockets', 'CVE-2026-114369': 'QtWebSockets',
             'CVE-2026-123706': 'QtQuick', 'CVE-2026-118968': 'QtMultimedia',
             'CVE-2026-124650': 'QtGui', 'CVE-2026-124632': 'QtGui',
-            'CVE-2026-124670': 'QtGui', 'CVE-2026-131915': 'QtCore'}
+            'CVE-2026-124670': 'QtGui', 'CVE-2026-131915': 'QtCore',
+            'CVE-2026-134944': 'QtCore', 'CVE-2026-149248': 'QtInterfaceFramework',
+            'CVE-2026-149259': 'QtRemoteObjects'}
 PROBES = {'QtQuick': {'QtQuick', 'VectorImage', 'QQuickView'},
           'QtMultimedia': {'QtMultimedia', 'QSoundEffect', 'QAudioDecoder'}, 'QtCore': {'QCborValue', 'fromCbor', 'toJsonValue'},
+          'QtInterfaceFramework': {'QtInterfaceFramework', 'QIfPagingModel', 'QIfFilterAndBrowseModel'},
+          'QtRemoteObjects': {'QtRemoteObjects', 'QRemoteObjectHost', 'QRemoteObjectHostBase',
+                              'QtInterfaceFramework', 'ifcodegen'},
           'QtNetwork': {'QtNetwork', 'QNetworkAccessManager'},
           'QtGui': {'QFontDatabase', 'QRawFont', 'FontLoader', 'addApplicationFont', 'addApplicationFontFromData'},
           'QtWebSockets': {'QtWebSockets', 'QWebSocket', 'QWebSocketServer'}}
 # Different QtCore advisories cover independent APIs. Keep each probe mandatory.
-ADVISORY_PROBES = {'CVE-2026-131915': {'QXmlStreamReader'}}
+ADVISORY_PROBES = {'CVE-2026-131915': {'QXmlStreamReader'},
+                   'CVE-2026-134944': {'isJunction', 'isSymLink'}}
 VERSION = r'[0-9]+\.[0-9]+\.[0-9]+'
 
 

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from ipaddress import IPv6Network
 from core.address_usage import describe_network
 from core.candidate_xlsx import table_workbook
-from core.ipv6_core import InputError
+from core.ipv6_core import checked_input, InputError
 from core.localized_text import text as tx, join_text as jt
 from core.prefix_demand import _integer
 from core.subnet_allocation import AllocationResult, suggest_subnets
@@ -49,8 +49,8 @@ class SiteComparison:
 
 
 def compare_site_prefixes(network, count='16'):
-    value = network.strip()
-    if len(value) > 100 or '/' not in value or '%' in value:
+    value = checked_input(network, 100, field='network')
+    if '/' not in value or '%' in value:
         raise InputError(tx('请输入有效的 IPv6 CIDR，不带区域标识。'), field='network')
     try:
         parent = IPv6Network(value, strict=False)

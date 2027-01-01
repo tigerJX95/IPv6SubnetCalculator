@@ -18,6 +18,18 @@ CodeQL 在 `.github/workflows/security.yml` 中配置 Python 和 Actions 两种�
 
 普通任务只读仓库；只有 CodeQL 作业额外申请上传报告所需的 security-events 写权限和 actions 读权限。Actions 使用完整提交 SHA；没有加入 pull_request_target 或自托管运行器。独立 Release 发布作业申请 contents 写权限，仅用于缺少 EXE 时新增附件。构建与验证使用只读权限，发布作业先核对构建记录的 SHA-256。见 RELEASE_BUILD.md。
 
+## 文件导入和 Qt 原生组件
+
+计算方案、工具方案和规划项目在读入 UTF-8 JSON 时共用 `services/plan_storage.py`。在各自的文件大小限制内，版本 1 最多允许三层对象或数组，结构标点最多 512 个。加载器在构造对象前检查这些上限，跳过字符串中的标点和转义引号。方案备注、清单注释和 200 项完整选择仍可保存和恢复。
+
+`tools/qt_advisories.json` 记录已逐项审查的公告。原生检查通过后仍须查看 `qt_all_patched` 和各条状态。下面的结论适用于 Qt 6.12.1。
+
+- [CVE-2026-134944](https://www.qt.io/blog/security-advisory-cve-2026-134944-qt) 涉及 NTFS 目录联接。文件选择器使用 Python 的 `os.lstat` 读取条目元数据来显示类型，文件读写权限不依赖该标签。源码检查阻止应用重新直接调用受影响的两个 Qt 方法。Qt 自身仍需更新。
+- [CVE-2026-149248](https://www.qt.io/blog/security-advisory-cve-2026-149248-qt) 和 [CVE-2026-149259](https://www.qt.io/blog/security-advisory-cve-2026-149259-qt) 涉及 Qt Interface Framework 的模型和生成的远程对象服务。程序不使用这些功能，打包检查拒绝包含 Qt Interface Framework 或 Qt Remote Objects 的成品。
+- [CVE-2026-124650](https://www.qt.io/blog/security-advisory-cve-2026-124650-qt) 和 [CVE-2026-124632](https://www.qt.io/blog/security-advisory-cve-2026-124632-qt) 涉及字体加载及渲染。当前检查未发现应用直接加载外部字体的入口，不能据此认定所有 Qt 内部调用均安全。
+
+升级时请复核 Windows x64 的 `PyQt6-Qt6` 原生库、公告清单、依赖锁和单文件程序。仅升级 Python 绑定无法证明底层 Qt 已经修复。
+
 ## 本地构建和验证
 
 ```text

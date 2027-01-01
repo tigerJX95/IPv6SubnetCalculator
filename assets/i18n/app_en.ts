@@ -5382,6 +5382,14 @@ Free addresses: {2:,} before allocation, {3:,} projected after allocation.</tran
       <source>候选搜索条件不能超过 200 个字符。</source>
       <translation>The candidate search is limited to 200 characters.</translation>
     </message>
+    <message>
+      <source>输入不能超过 {0} 个字符（含空格）。</source>
+      <translation>Enter no more than {0} characters, including spaces.</translation>
+    </message>
+    <message>
+      <source>JSON 结构超出文件格式允许的范围，请检查嵌套层数和条目数量。</source>
+      <translation>The JSON structure exceeds the limits for this file format. Check the nesting depth and the number of entries.</translation>
+    </message>
   </context>
   <context>
     <name>Export</name>

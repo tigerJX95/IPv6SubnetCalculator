@@ -2,14 +2,15 @@
 # Copyright (C) 2026 IPv6SubnetCalculator contributors
 """Offline structural candidates from pasted ipv4only.arpa AAAA samples, RFC 7050."""
 from dataclasses import dataclass
-from ipaddress import IPv6Address, IPv6Network
+from ipaddress import IPv4Address, IPv6Address, IPv6Network
 from core.ipv6_core import InputError
 from core.localized_text import text as tx, join_text as jt
-from core.nat64 import PREFIX_LENGTHS, convert_nat64, _positions
+from core.nat64 import _LAYOUTS, _extract
 
 MAX_SAMPLES = 128
 MAX_BYTES = 16384
 KNOWN = ('192.0.0.170', '192.0.0.171')
+_MARKERS = tuple(IPv4Address(value).packed for value in KNOWN)
 
 
 @dataclass(frozen=True)
@@ -72,17 +73,20 @@ def discover_pref64(text):
         except ValueError as exc:
             raise InputError(tx('第 {0} 行不是有效的单个 IPv6 AAAA 地址。', line), field='samples') from exc
         matches = []
-        for length in PREFIX_LENGTHS:
-            prefix = IPv6Network((address, length), strict=False)
-            try:
-                result = convert_nat64(str(address), str(prefix), extract=True)
-            except InputError:
+        packed = address.packed
+        # All six layouts require a zero u octet. Test bytes before constructing
+        # a network so that unrelated AAAA samples do not need six parses.
+        if packed[8] != 0:
+            observations.append((line, matches))
+            continue
+        for length, positions in _LAYOUTS.items():
+            marker_bytes = bytes(packed[i] for i in positions)
+            if marker_bytes not in _MARKERS:
                 continue
-            if str(result.ipv4) not in KNOWN:
-                continue
+            prefix = IPv6Network((int(address), length), strict=False)
+            result = _extract(address, prefix)
             # RFC 7050 requires checking for extra octet-aligned WKA occurrences.
-            positions = _positions(length)
-            extra = any(address.packed[i:i+4] == result.ipv4.packed
+            extra = any(packed[i:i+4] == marker_bytes
                         and tuple(range(i, i+4)) != positions for i in range(13))
             matches.append((result, extra))
         for marker in KNOWN:

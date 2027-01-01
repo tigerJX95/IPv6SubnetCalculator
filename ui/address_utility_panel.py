@@ -29,7 +29,7 @@ class AddressUtilityPanel(QGroupBox):
                            ('network', tx('限定网段（可选）'), '', tx('留空允许整个 IPv6 空间；填写 CIDR 后，起始和结果地址都须在该网段内。'))))
         for row, (key, label, default, tip) in enumerate(fields):
             layout.addWidget(QLabel(tx('{0}：', label)), row, 0)
-            field = QLineEdit(default);field.setMaxLength(200);field.setFont(data_font())
+            field = QLineEdit(default);field.setFont(data_font())
             field.setAccessibleName(label);field.setToolTip(tip);bind_input(field)
             self.inputs[key] = field
             layout.addWidget(field, row, 1)

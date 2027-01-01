@@ -13,6 +13,18 @@ This configuration adapts UnattendLocal V1.23 security checks to Python/PyQt. It
 
 Jobs default to read-only access. Only CodeQL additionally receives security-events write and actions read access for analysis uploads. Actions are pinned to full commit SHAs. No pull_request_target execution or self-hosted runner is added. The separate Release publisher requests contents write access to add a missing EXE attachment. Build and verification jobs use read-only access. The publisher checks the build’s SHA-256 before adding the attachment. See RELEASE_BUILD_EN.md.
 
+## JSON imports and native Qt components
+
+Calculation plans, tool workspaces and planning projects share the UTF-8 JSON loader in `services/plan_storage.py`. In addition to the file size limits, version 1 allows up to three nested objects or arrays and 512 structural punctuation marks. The loader checks these limits before building the object tree. It skips punctuation and escaped quotes inside strings, preserving notes, list comments and selections of up to 200 rows.
+
+`tools/qt_advisories.json` lists the advisories reviewed for this project. Check `qt_all_patched` and the status of each advisory even when the native checks pass. The following findings apply to Qt 6.12.1.
+
+- [CVE-2026-134944](https://www.qt.io/blog/security-advisory-cve-2026-134944-qt) concerns NTFS junctions. The file picker uses Python’s `os.lstat` for type labels. These labels have no influence on file access decisions. The source check guards against direct use of the two affected Qt methods. Qt itself still needs an update.
+- [CVE-2026-149248](https://www.qt.io/blog/security-advisory-cve-2026-149248-qt) and [CVE-2026-149259](https://www.qt.io/blog/security-advisory-cve-2026-149259-qt) concern Qt Interface Framework models and generated remote object servers. The application uses neither feature. The archive check rejects Qt Interface Framework and Qt Remote Objects components in the executable.
+- [CVE-2026-124650](https://www.qt.io/blog/security-advisory-cve-2026-124650-qt) and [CVE-2026-124632](https://www.qt.io/blog/security-advisory-cve-2026-124632-qt) concern font loading and rendering. The current checks found no direct application entry point for loading external fonts. This leaves internal Qt behavior outside the scope of the checks.
+
+When upgrading, verify the native Windows x64 `PyQt6-Qt6` libraries, advisory snapshot, dependency locks and single-file executable. The Python binding version alone cannot establish the patch level of the Qt runtime.
+
 ## Local checks
 
 Install requirements.txt and requirements-ci.txt, then run `python tools/check_security.py`. Reports are stored in verification/security. build.cmd installs check tools and runs the full local scan/audit before packaging. verify.cmd performs i18n and security preflight. Network audit failures do not silently pass. The source-only option is for the independent source-scanning job and is not a full dependency audit.

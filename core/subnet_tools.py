@@ -19,7 +19,7 @@
 from core.localized_text import text as tx, join_text as jt
 from ipaddress import IPv6Network
 from dataclasses import dataclass
-from .ipv6_core import InputError, subnet_at_index, validate_subnet_index, validate_subnet_parameters
+from .ipv6_core import checked_input, InputError, subnet_at_index, validate_subnet_index, validate_subnet_parameters
 
 MAX_COPY_RECORDS = 5000
 
@@ -62,7 +62,7 @@ def resolve_locator_range(mode: str, value: str, network: IPv6Network, prefix: i
     from .ipv6_core import locate_subnet
     validate_subnet_parameters(network, prefix)
     total = 1 << (prefix - network.prefixlen)
-    value = value.strip()
+    value = checked_input(value, 250)
     if not value:
         raise InputError(tx('请输入需要定位的地址、子网序号或范围。'))
     if mode == tx('按 IPv6 地址'):

@@ -19,6 +19,7 @@
 from core.localized_text import text as tx, join_text as jt
 import json
 import os
+import re
 import tempfile
 from core.file_commit import capture_file,commit_file,SaveConflict
 from pathlib import Path
@@ -29,11 +30,36 @@ from services.input_files import read_input_file
 MAX_PLAN_BYTES = 64 * 1024
 
 
+# Version 1 documents have at most three levels and at most 200 selected
+# rows. Bound structural work before json.loads allocates lists and mappings.
+# Quoted comments, escaped quotes and JSON-like text in notes do not count.
+_STRUCTURE = re.compile(r'["{}\[\],:]')
+
+
+def _check_structure(document):
+    position = depth = tokens = 0
+    while match := _STRUCTURE.search(document, position):
+        position = match.end()
+        token = match[0]
+        if token == '"':
+            _, position = json.decoder.scanstring(document, position)
+            continue
+        tokens += 1
+        if token in '[{':
+            depth += 1
+        elif token in ']}':
+            depth -= 1
+        if not 0 <= depth <= 3 or tokens > 512:
+            raise InputError(tx('JSON 结构超出文件格式允许的范围，请检查嵌套层数和条目数量。'))
+
+
 def _unique_object(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise InputError(tx('方案 JSON 包含重复字段：')+key)
+            # Never echo a whole imported key or its control characters in Qt.
+            label = ascii(key[:64]) + ('…' if len(key) > 64 else '')
+            raise InputError(tx('方案 JSON 包含重复字段：')+label)
         result[key] = value
     return result
 
@@ -45,7 +71,9 @@ def _invalid_constant(value):
 def _load_document(path, parser, maximum, limit_message):
     data = read_input_file(path, maximum, limit_message)
     try:
-        payload = json.loads(data.decode('utf-8-sig'), object_pairs_hook=_unique_object,
+        document = data.decode('utf-8-sig')
+        _check_structure(document)
+        payload = json.loads(document, object_pairs_hook=_unique_object,
                              parse_constant=_invalid_constant)
         return parser(payload)
     except (UnicodeError, ValueError, RecursionError) as exc:

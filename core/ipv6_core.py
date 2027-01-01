@@ -52,9 +52,16 @@ class SubnetResult:
 
 
 
+def checked_input(text: str, limit: int, *, field=None) -> str:
+    """Reject an overlong raw entry before trimming whitespace or interpreting it."""
+    if len(text) > limit:
+        raise InputError(tx('输入不能超过 {0} 个字符（含空格）。', limit), field=field)
+    return text.strip()
+
+
 def validate_ipv6_address(text: str) -> IPv6Address:
     """校验单个 IPv6 地址，并对常见输入错误给出针对性提示。"""
-    value = text.strip()
+    value = checked_input(text, 200)
     if not value:
         raise InputError(tx('请输入 IPv6 地址。'))
     if '/' in value:
@@ -92,8 +99,8 @@ def normalize_ipv6_input(text: str) -> str:
 
 def calculate(network_text: str, target_text: str, *, preview_limit: int = MAX_PREVIEW) -> SubnetResult:
     """校验 CIDR 并计算子网信息，不遍历整个 IPv6 地址空间。"""
-    source = network_text.strip()
-    target = target_text.strip()
+    source = checked_input(network_text, 200)
+    target = checked_input(target_text, 100, field='target')
     if not source:
         raise InputError(tx('请输入 IPv6 网络地址及前缀，例如 2026:1015:abcd::/48。'))
     if source.count("/") != 1:
@@ -126,7 +133,7 @@ def calculate(network_text: str, target_text: str, *, preview_limit: int = MAX_P
 def locate_subnet(network: IPv6Network, target_prefix: int, address_text: str) -> int:
     """返回指定 IPv6 地址所属子网的一基序号，计算复杂度与子网数量无关。"""
     validate_subnet_parameters(network, target_prefix)
-    text = address_text.strip()
+    text = checked_input(address_text, 200)
     if not text:
         raise InputError(tx('请输入需要定位的 IPv6 地址。'))
     address = validate_ipv6_address(text)

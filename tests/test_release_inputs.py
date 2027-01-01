@@ -118,10 +118,22 @@ class QtNativeAdvisoryTests(unittest.TestCase):
         residuals = {item['id']: item['status'] for item in current['advisories']
                      if item['status'] != 'fixed_version'}
         self.assertEqual(residuals, {'CVE-2026-124650': 'unpatched_no_application_entry_found',
-                                     'CVE-2026-124632': 'unpatched_no_application_entry_found'})
+                                     'CVE-2026-124632': 'unpatched_no_application_entry_found',
+                                     'CVE-2026-134944': 'unpatched_no_application_entry_found',
+                                     'CVE-2026-149248': 'unpatched_component_excluded',
+                                     'CVE-2026-149259': 'unpatched_component_excluded'})
         for cve in ('CVE-2026-124670', 'CVE-2026-131915'):
             self.assertIn(cve, {r['id'] for r in current['advisories'] if r['status'] == 'fixed_version'})
         self.assertTrue(any(r['status']=='unpatched_no_application_entry_found' for r in result['advisories']))
+
+    def test_file_info_and_interface_framework_apis_remain_out_of_runtime(self):
+        for code in ('entry.isSymLink()', 'entry.isJunction()', 'getattr(entry, "isJunction")',
+                     'from PyQt6.QtInterfaceFramework import QIfPagingModel',
+                     'from PyQt6.QtRemoteObjects import QRemoteObjectHost',
+                     'model = QIfFilterAndBrowseModel()'):
+            (self.root/'core/sample.py').write_text(code)
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'affected API'):
+                audit_qt(self.root)
 
     def test_new_cbor_alias_dynamic_lookup_and_websocket_import_fail(self):
         path = self.root/'core/sample.py'

@@ -4,7 +4,7 @@
 from dataclasses import dataclass
 from ipaddress import IPv6Address
 import re
-from core.ipv6_core import InputError, validate_ipv6_address, calculate
+from core.ipv6_core import checked_input, InputError, validate_ipv6_address, calculate
 from core.localized_text import text as tx, join_text as jt
 
 
@@ -20,7 +20,7 @@ class ReverseDns:
 
 
 def reverse_dns(text):
-    value = text.strip()
+    value = checked_input(text, 200, field='address')
     if ':' in value:
         address = validate_ipv6_address(value)
     else:
@@ -57,7 +57,7 @@ def offset_address(text, offset, network=''):
         address = validate_ipv6_address(text)
     except InputError as exc:
         raise InputError(exc.args[0], field='address') from exc
-    value = offset.strip()
+    value = checked_input(offset, 200, field='offset')
     if len(value) > 40 or not re.fullmatch(r'[+-]?[0-9]{1,39}', value):
         raise InputError(tx('偏移量须为带可选正负号的十进制整数，最多 39 位数字。'), field='offset')
     delta = int(value)
@@ -65,7 +65,7 @@ def offset_address(text, offset, network=''):
     if not 0 <= number < 2**128:
         raise InputError(tx('偏移结果超出 IPv6 地址范围，不会回绕到另一端。'), field='offset')
     parent = None
-    if network.strip():
+    if checked_input(network, 200, field='network'):
         try:
             parent = calculate(network, '128', preview_limit=0).network
         except InputError as exc:
