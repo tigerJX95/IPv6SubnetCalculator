@@ -9,7 +9,7 @@ UNUSED_QT_MODULES = (
     'QtNetwork', 'QtWebSockets', 'QtWebChannel', 'QtWebEngineCore', 'QtWebEngineWidgets',
     'QtWebEngineQuick', 'QtQml', 'QtQuick', 'QtQuickWidgets', 'QtMultimedia',
     'QtMultimediaWidgets', 'QtBluetooth', 'QtNfc', 'QtPositioning', 'QtLocation',
-    'QtRemoteObjects', 'QtSensors', 'QtSerialPort', 'QtSql', 'QtXml', 'QtPdf',
+    'QtRemoteObjects', 'QtInterfaceFramework', 'QtSensors', 'QtSerialPort', 'QtSql', 'QtXml', 'QtPdf',
     'QtPdfWidgets', 'QtPrintSupport', 'QtDesigner', 'QtHelp', 'QtTest',
     'QtTextToSpeech', 'Qt5Compat', 'QtCore5Compat',
 )

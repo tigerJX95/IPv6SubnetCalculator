@@ -46,7 +46,7 @@ class AddressRangePanel(QGroupBox):
             label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             grid.addWidget(label, 0, col)
         for col,field in enumerate((self.start_input,self.end_input)):
-            field.setMaxLength(200);field.setFont(data_font())
+            field.setFont(data_font())
             field.setToolTip(tx('填写单个 IPv6 地址，不带 / 前缀或 % 区域标识。'))
             grid.addWidget(field,1,col);bind_input(field)
             field.textChanged.connect(self.clear_result)

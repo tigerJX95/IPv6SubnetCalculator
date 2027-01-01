@@ -9,6 +9,8 @@ class FrozenPolicyTests(unittest.TestCase):
         for name in ('PyQt6/Qt6/bin/Qt6Network.dll', 'Qt6Network.dll',
                      r'PyQt6\Qt6\bin\Qt6WebSockets.dll', 'libQt6Network.so.6',
                      'PyQt6/QtNetwork.abi3.so', 'PyQt6/QtNetwork.pyd',
+                     'PyQt6.QtInterfaceFramework', 'Qt6InterfaceFramework.dll',
+                     'Qt6RemoteObjects.dll', 'PyQt6.QtRemoteObjects',
                      'PyQt6.QtNetwork', 'PyQt6.QtQml', 'libqvnc.so', 'qvnc.dll'):
             with self.subTest(name=name):self.assertTrue(forbidden_entry(name))
 

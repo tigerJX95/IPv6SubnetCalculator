@@ -33,7 +33,6 @@ class ToolWorkspaceController:
         row = QHBoxLayout()
         caption = QLabel(tx('工具方案'))
         self.name = QLineEdit()
-        self.name.setMaxLength(80)
         self.name.setPlaceholderText(tx('方案名称（可选）'))
         self.name.setAccessibleName(tx('工具方案名称'))
         self.name.setToolTip(tx('最多 80 个字符；填写名称或保存后，退出时会提醒未保存的工具输入。'))

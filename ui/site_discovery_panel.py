@@ -39,7 +39,6 @@ class SiteDiscoveryPanel(QGroupBox):
                 field.setFixedHeight(110)
             else:
                 field.setText(value)
-                field.setMaxLength(100)
                 field.returnPressed.connect(self.run)
             field.setFont(data_font())
             field.setAccessibleName(caption)

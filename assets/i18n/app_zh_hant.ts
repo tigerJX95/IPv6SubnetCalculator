@@ -5382,6 +5382,14 @@ Excel 最多可儲存 1,048,575 筆資料，超過此數量時請使用 TXT。</
       <source>候选搜索条件不能超过 200 个字符。</source>
       <translation>候選網段的搜尋條件不得超過 200 個字元。</translation>
     </message>
+    <message>
+      <source>输入不能超过 {0} 个字符（含空格）。</source>
+      <translation>輸入不能超過 {0} 個字元（含空格）。</translation>
+    </message>
+    <message>
+      <source>JSON 结构超出文件格式允许的范围，请检查嵌套层数和条目数量。</source>
+      <translation>JSON 結構超出檔案格式允許的範圍，請檢查巢狀層數和項目數量。</translation>
+    </message>
   </context>
   <context>
     <name>Export</name>

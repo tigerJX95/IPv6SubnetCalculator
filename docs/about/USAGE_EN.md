@@ -114,6 +114,8 @@ Multiple files, folders, network links, network share paths and unsupported form
 
 Convert one IPv6 address without a prefix or zone identifier into canonical lowercase compression, full expansion and binary. Binary is displayed in 16-bit groups and copied as 128 consecutive bits. IPv4-mapped IPv6 notation is supported.
 
+For example, `::FFFF:C000:0201` and `::ffff:192.0.2.1` represent the same IPv4-mapped IPv6 address. Following RFC 5952 Section 5, the converter displays both as `::ffff:192.0.2.1` in compressed form. The expanded form retains all eight hexadecimal groups.
+
 Two-network analysis identifies equality, containment in either direction, adjacency or separation, with exact overlapping and gap address counts. Adjacency alone does not imply the two CIDRs can merge into one. These tools do not change the calculator's parameters or result.
 
 ## Subnet lists

@@ -4,7 +4,7 @@
 from dataclasses import dataclass
 from core.ipv6_core import InputError
 from core.localized_text import text as tx, join_text as jt
-from core.nat64 import convert_nat64, _prefix
+from core.nat64 import _convert, _prefix
 
 
 @dataclass(frozen=True)
@@ -40,7 +40,7 @@ def convert_nat64_batch(text, prefix='64:ff9b::/96', *, extract=False):
     results = []
     for line, address in records:
         try:
-            result = convert_nat64(address, str(network), extract=extract)
+            result = _convert(address, network, extract=extract)
         except InputError as exc:
             raise InputError(tx('第 {0} 行换算失败：{1}', line, exc.args[0]), field='addresses') from exc
         results.append((line, result))

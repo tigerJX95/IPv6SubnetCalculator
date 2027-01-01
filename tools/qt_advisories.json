@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-12-29",
+  "reviewed_on": "2027-01-01",
   "runtime_version": "6.12.1",
   "coverage": "Reviewed advisory subset; this snapshot is not a live upstream vulnerability feed.",
   "advisories": [
@@ -163,6 +163,55 @@
       "resolution": "no_application_entry",
       "symbols": [
         "QXmlStreamReader"
+      ]
+    },
+    {
+      "id": "CVE-2026-134944",
+      "component": "QtCore",
+      "affected_versions": [
+        "6.12.0",
+        "6.12.1"
+      ],
+      "fixed_in": "6.12.2",
+      "source": "https://www.qt.io/blog/security-advisory-cve-2026-134944-qt",
+      "resolution": "no_application_entry",
+      "symbols": [
+        "isJunction",
+        "isSymLink"
+      ]
+    },
+    {
+      "id": "CVE-2026-149248",
+      "component": "QtInterfaceFramework",
+      "affected_versions": [
+        "6.12.0",
+        "6.12.1"
+      ],
+      "fixed_in": "6.12.2",
+      "source": "https://www.qt.io/blog/security-advisory-cve-2026-149248-qt",
+      "resolution": "excluded_from_executable",
+      "symbols": [
+        "QtInterfaceFramework",
+        "QIfPagingModel",
+        "QIfFilterAndBrowseModel"
+      ]
+    },
+    {
+      "id": "CVE-2026-149259",
+      "component": "QtRemoteObjects",
+      "affected_versions": [
+        "6.12.0",
+        "6.12.1"
+      ],
+      "fixed_in": "6.12.2",
+      "source": "https://www.qt.io/blog/security-advisory-cve-2026-149259-qt",
+      "resolution": "excluded_from_executable",
+      "symbols": [
+        "QtRemoteObjects",
+        "QRemoteObjectHost",
+        "QRemoteObjectHostBase",
+        "QtInterfaceFramework",
+        "ifcodegen"
       ]
     }
   ]

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from ipaddress import IPv6Network
 import re
 import secrets
-from core.ipv6_core import InputError
+from core.ipv6_core import checked_input, InputError
 from core.localized_text import text as tx, join_text as jt
 
 
@@ -33,16 +33,16 @@ class UlaSubnet:
 
 
 def locate_ula_subnet(prefix, subnet_id='0000'):
-    value = prefix.strip()
+    value = checked_input(prefix, 100, field='prefix')
     try:
-        if len(value) > 100 or '%' in value or '/' not in value:
+        if '%' in value or '/' not in value:
             raise ValueError('Invalid ULA prefix')
         network = IPv6Network(value, strict=True)
         if network.prefixlen != 48 or network.network_address.packed[0] != 0xfd:
             raise ValueError('Not a locally assigned /48')
     except ValueError as exc:
         raise InputError(tx('请输入 fd00::/8 内对齐的 ULA /48 前缀；不支持 fc00::/8 或非零主机位。'), field='prefix') from exc
-    value = subnet_id.strip()
+    value = checked_input(subnet_id, 100, field='subnet_id')
     if not re.fullmatch(r'[0-9a-fA-F]{1,4}', value):
         raise InputError(tx('Subnet ID 须为 1～4 位十六进制数（0000～ffff），不带 0x。'), field='subnet_id')
     number = int(value, 16)

@@ -1,5 +1,14 @@
 # Update History
 
+## V1.50 Input validation, file imports and faster NAT64 conversions
+
+- The app flags pasted networks, addresses and lookup values that are too long, so results cannot be calculated or copied from truncated input.
+- Calculation plan names containing supplementary characters, such as rare Chinese characters or emoji, now survive saving and reopening intact. The app flags names longer than 80 characters.
+- Before loading a calculation plan, tool workspace or planning project, the app checks JSON nesting depth and structural complexity. Duplicate field warnings shorten long field names and escape control characters.
+- Address conversion displays and copies IPv4-mapped IPv6 addresses in mixed notation, such as `::ffff:192.0.2.1`. Fully expanded and binary output remain unchanged.
+- NAT64 conversion in either direction now parses the prefix once per batch. Offline Pref64 discovery filters potential matches first, preserving line numbers, supporting evidence and ambiguity warnings.
+- Windows file dialogs now identify directory junctions correctly. Packaging checks cover additional components related to Qt Interface Framework and Qt Remote Objects.
+
 ## V1.49 Fixes for allocation inputs, candidate filters and exports
 
 - When requesting subnets of a single size, you’ll see a warning if the prefix length or requested count is too long. The app no longer generates suggestions or saves projects using truncated values. It also checks the entire input for page numbers and ranges to copy or export.

@@ -3,7 +3,7 @@
 """RFC 3596 nibble-boundary reverse zones with at most eight exact partitions."""
 from dataclasses import dataclass
 from ipaddress import IPv6Network
-from core.ipv6_core import InputError
+from core.ipv6_core import checked_input, InputError
 from core.localized_text import text as tx, join_text as jt
 
 
@@ -27,8 +27,8 @@ class ReverseZones:
 
 
 def reverse_zones(text):
-    value = text.strip()
-    if len(value) > 100 or '/' not in value or '%' in value:
+    value = checked_input(text, 100, field='network')
+    if '/' not in value or '%' in value:
         raise InputError(tx('请输入有效的 IPv6 CIDR，不带区域标识。'), field='network')
     try:
         network = IPv6Network(value, strict=False)
